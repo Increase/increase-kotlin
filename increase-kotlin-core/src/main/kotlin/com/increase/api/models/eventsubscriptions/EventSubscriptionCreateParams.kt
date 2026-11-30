@@ -1186,6 +1186,15 @@ private constructor(
                 /** Occurs whenever a Loan Distribution is created. */
                 val LOAN_DISTRIBUTION_CREATED = of("loan_distribution.created")
 
+                /** Occurs whenever a Loan Draw is created. */
+                val LOAN_DRAW_CREATED = of("loan_draw.created")
+
+                /** Occurs whenever a Loan Hold is created. */
+                val LOAN_HOLD_CREATED = of("loan_hold.created")
+
+                /** Occurs whenever a Loan Hold is updated. */
+                val LOAN_HOLD_UPDATED = of("loan_hold.updated")
+
                 /** Occurs whenever a Loan Obligation is created. */
                 val LOAN_OBLIGATION_CREATED = of("loan_obligation.created")
 
@@ -1195,11 +1204,17 @@ private constructor(
                 /** Occurs whenever a Loan Offer is updated. */
                 val LOAN_OFFER_UPDATED = of("loan_offer.updated")
 
+                /** Occurs whenever a Loan Payment is created. */
+                val LOAN_PAYMENT_CREATED = of("loan_payment.created")
+
                 /** Occurs whenever a Loan Purchase Offer is created. */
                 val LOAN_PURCHASE_OFFER_CREATED = of("loan_purchase_offer.created")
 
                 /** Occurs whenever a Loan Purchase Offer is updated. */
                 val LOAN_PURCHASE_OFFER_UPDATED = of("loan_purchase_offer.updated")
+
+                /** Occurs whenever a Loan Statement is created. */
+                val LOAN_STATEMENT_CREATED = of("loan_statement.created")
 
                 /** Occurs whenever a Lockbox is created. */
                 val LOCKBOX_CREATED = of("lockbox.created")
@@ -1533,16 +1548,26 @@ private constructor(
                 LOAN_APPLICATION_UPDATED,
                 /** Occurs whenever a Loan Distribution is created. */
                 LOAN_DISTRIBUTION_CREATED,
+                /** Occurs whenever a Loan Draw is created. */
+                LOAN_DRAW_CREATED,
+                /** Occurs whenever a Loan Hold is created. */
+                LOAN_HOLD_CREATED,
+                /** Occurs whenever a Loan Hold is updated. */
+                LOAN_HOLD_UPDATED,
                 /** Occurs whenever a Loan Obligation is created. */
                 LOAN_OBLIGATION_CREATED,
                 /** Occurs whenever a Loan Offer is created. */
                 LOAN_OFFER_CREATED,
                 /** Occurs whenever a Loan Offer is updated. */
                 LOAN_OFFER_UPDATED,
+                /** Occurs whenever a Loan Payment is created. */
+                LOAN_PAYMENT_CREATED,
                 /** Occurs whenever a Loan Purchase Offer is created. */
                 LOAN_PURCHASE_OFFER_CREATED,
                 /** Occurs whenever a Loan Purchase Offer is updated. */
                 LOAN_PURCHASE_OFFER_UPDATED,
+                /** Occurs whenever a Loan Statement is created. */
+                LOAN_STATEMENT_CREATED,
                 /** Occurs whenever a Lockbox is created. */
                 LOCKBOX_CREATED,
                 /** Occurs whenever a Lockbox is updated. */
@@ -1824,16 +1849,26 @@ private constructor(
                 LOAN_APPLICATION_UPDATED,
                 /** Occurs whenever a Loan Distribution is created. */
                 LOAN_DISTRIBUTION_CREATED,
+                /** Occurs whenever a Loan Draw is created. */
+                LOAN_DRAW_CREATED,
+                /** Occurs whenever a Loan Hold is created. */
+                LOAN_HOLD_CREATED,
+                /** Occurs whenever a Loan Hold is updated. */
+                LOAN_HOLD_UPDATED,
                 /** Occurs whenever a Loan Obligation is created. */
                 LOAN_OBLIGATION_CREATED,
                 /** Occurs whenever a Loan Offer is created. */
                 LOAN_OFFER_CREATED,
                 /** Occurs whenever a Loan Offer is updated. */
                 LOAN_OFFER_UPDATED,
+                /** Occurs whenever a Loan Payment is created. */
+                LOAN_PAYMENT_CREATED,
                 /** Occurs whenever a Loan Purchase Offer is created. */
                 LOAN_PURCHASE_OFFER_CREATED,
                 /** Occurs whenever a Loan Purchase Offer is updated. */
                 LOAN_PURCHASE_OFFER_UPDATED,
+                /** Occurs whenever a Loan Statement is created. */
+                LOAN_STATEMENT_CREATED,
                 /** Occurs whenever a Lockbox is created. */
                 LOCKBOX_CREATED,
                 /** Occurs whenever a Lockbox is updated. */
@@ -2044,11 +2079,16 @@ private constructor(
                     LOAN_APPLICATION_CREATED -> Value.LOAN_APPLICATION_CREATED
                     LOAN_APPLICATION_UPDATED -> Value.LOAN_APPLICATION_UPDATED
                     LOAN_DISTRIBUTION_CREATED -> Value.LOAN_DISTRIBUTION_CREATED
+                    LOAN_DRAW_CREATED -> Value.LOAN_DRAW_CREATED
+                    LOAN_HOLD_CREATED -> Value.LOAN_HOLD_CREATED
+                    LOAN_HOLD_UPDATED -> Value.LOAN_HOLD_UPDATED
                     LOAN_OBLIGATION_CREATED -> Value.LOAN_OBLIGATION_CREATED
                     LOAN_OFFER_CREATED -> Value.LOAN_OFFER_CREATED
                     LOAN_OFFER_UPDATED -> Value.LOAN_OFFER_UPDATED
+                    LOAN_PAYMENT_CREATED -> Value.LOAN_PAYMENT_CREATED
                     LOAN_PURCHASE_OFFER_CREATED -> Value.LOAN_PURCHASE_OFFER_CREATED
                     LOAN_PURCHASE_OFFER_UPDATED -> Value.LOAN_PURCHASE_OFFER_UPDATED
+                    LOAN_STATEMENT_CREATED -> Value.LOAN_STATEMENT_CREATED
                     LOCKBOX_CREATED -> Value.LOCKBOX_CREATED
                     LOCKBOX_UPDATED -> Value.LOCKBOX_UPDATED
                     LOCKBOX_ADDRESS_CREATED -> Value.LOCKBOX_ADDRESS_CREATED
@@ -2205,11 +2245,16 @@ private constructor(
                     LOAN_APPLICATION_CREATED -> Known.LOAN_APPLICATION_CREATED
                     LOAN_APPLICATION_UPDATED -> Known.LOAN_APPLICATION_UPDATED
                     LOAN_DISTRIBUTION_CREATED -> Known.LOAN_DISTRIBUTION_CREATED
+                    LOAN_DRAW_CREATED -> Known.LOAN_DRAW_CREATED
+                    LOAN_HOLD_CREATED -> Known.LOAN_HOLD_CREATED
+                    LOAN_HOLD_UPDATED -> Known.LOAN_HOLD_UPDATED
                     LOAN_OBLIGATION_CREATED -> Known.LOAN_OBLIGATION_CREATED
                     LOAN_OFFER_CREATED -> Known.LOAN_OFFER_CREATED
                     LOAN_OFFER_UPDATED -> Known.LOAN_OFFER_UPDATED
+                    LOAN_PAYMENT_CREATED -> Known.LOAN_PAYMENT_CREATED
                     LOAN_PURCHASE_OFFER_CREATED -> Known.LOAN_PURCHASE_OFFER_CREATED
                     LOAN_PURCHASE_OFFER_UPDATED -> Known.LOAN_PURCHASE_OFFER_UPDATED
+                    LOAN_STATEMENT_CREATED -> Known.LOAN_STATEMENT_CREATED
                     LOCKBOX_CREATED -> Known.LOCKBOX_CREATED
                     LOCKBOX_UPDATED -> Known.LOCKBOX_UPDATED
                     LOCKBOX_ADDRESS_CREATED -> Known.LOCKBOX_ADDRESS_CREATED
