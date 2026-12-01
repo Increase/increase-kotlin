@@ -785,6 +785,12 @@ private constructor(
             /** A Hold Harmless Letter. */
             val HOLD_HARMLESS_LETTER = of("hold_harmless_letter")
 
+            /**
+             * A document to be printed on pages at the front of a Checkbook. This must be a PDF
+             * whose pages are all US letter size and all have the same orientation.
+             */
+            val CHECKBOOK_LEADING_PAGES = of("checkbook_leading_pages")
+
             fun of(value: String) = Purpose(JsonField.of(value))
         }
 
@@ -885,6 +891,11 @@ private constructor(
             FUNDING_INSTRUCTIONS,
             /** A Hold Harmless Letter. */
             HOLD_HARMLESS_LETTER,
+            /**
+             * A document to be printed on pages at the front of a Checkbook. This must be a PDF
+             * whose pages are all US letter size and all have the same orientation.
+             */
+            CHECKBOOK_LEADING_PAGES,
         }
 
         /**
@@ -992,6 +1003,11 @@ private constructor(
             FUNDING_INSTRUCTIONS,
             /** A Hold Harmless Letter. */
             HOLD_HARMLESS_LETTER,
+            /**
+             * A document to be printed on pages at the front of a Checkbook. This must be a PDF
+             * whose pages are all US letter size and all have the same orientation.
+             */
+            CHECKBOOK_LEADING_PAGES,
             /** An enum member indicating that [Purpose] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -1040,6 +1056,7 @@ private constructor(
                 ACCOUNT_VERIFICATION_LETTER -> Value.ACCOUNT_VERIFICATION_LETTER
                 FUNDING_INSTRUCTIONS -> Value.FUNDING_INSTRUCTIONS
                 HOLD_HARMLESS_LETTER -> Value.HOLD_HARMLESS_LETTER
+                CHECKBOOK_LEADING_PAGES -> Value.CHECKBOOK_LEADING_PAGES
                 else -> Value._UNKNOWN
             }
 
@@ -1089,6 +1106,7 @@ private constructor(
                 ACCOUNT_VERIFICATION_LETTER -> Known.ACCOUNT_VERIFICATION_LETTER
                 FUNDING_INSTRUCTIONS -> Known.FUNDING_INSTRUCTIONS
                 HOLD_HARMLESS_LETTER -> Known.HOLD_HARMLESS_LETTER
+                CHECKBOOK_LEADING_PAGES -> Known.CHECKBOOK_LEADING_PAGES
                 else -> throw IncreaseInvalidDataException("Unknown Purpose: $value")
             }
 
