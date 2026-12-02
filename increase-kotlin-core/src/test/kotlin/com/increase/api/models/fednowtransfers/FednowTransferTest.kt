@@ -45,6 +45,7 @@ internal class FednowTransferTest {
                 .creditorAddress(
                     FednowTransfer.CreditorAddress.builder()
                         .city("New York")
+                        .country("US")
                         .line1("33 Liberty Street")
                         .postalCode("10045")
                         .state("NY")
@@ -55,6 +56,7 @@ internal class FednowTransferTest {
                 .debtorAddress(
                     FednowTransfer.DebtorAddress.builder()
                         .city("New York")
+                        .country("US")
                         .line1("33 Liberty Street")
                         .postalCode("10045")
                         .state("NY")
@@ -124,6 +126,7 @@ internal class FednowTransferTest {
             .isEqualTo(
                 FednowTransfer.CreditorAddress.builder()
                     .city("New York")
+                    .country("US")
                     .line1("33 Liberty Street")
                     .postalCode("10045")
                     .state("NY")
@@ -135,6 +138,7 @@ internal class FednowTransferTest {
             .isEqualTo(
                 FednowTransfer.DebtorAddress.builder()
                     .city("New York")
+                    .country("US")
                     .line1("33 Liberty Street")
                     .postalCode("10045")
                     .state("NY")
@@ -217,6 +221,7 @@ internal class FednowTransferTest {
                 .creditorAddress(
                     FednowTransfer.CreditorAddress.builder()
                         .city("New York")
+                        .country("US")
                         .line1("33 Liberty Street")
                         .postalCode("10045")
                         .state("NY")
@@ -227,6 +232,7 @@ internal class FednowTransferTest {
                 .debtorAddress(
                     FednowTransfer.DebtorAddress.builder()
                         .city("New York")
+                        .country("US")
                         .line1("33 Liberty Street")
                         .postalCode("10045")
                         .state("NY")
