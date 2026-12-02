@@ -50,6 +50,7 @@ internal class PhysicalCardServiceAsyncTest {
                             .schedule(PhysicalCardCreateParams.Shipment.Schedule.NEXT_DAY)
                             .build()
                     )
+                    .companyName("company_name")
                     .physicalCardProfileId("physical_card_profile_id")
                     .build()
             )
