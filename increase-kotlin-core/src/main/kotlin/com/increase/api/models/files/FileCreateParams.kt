@@ -697,6 +697,12 @@ private constructor(
             val PROOF_OF_AUTHORIZATION_REQUEST_SUBMISSION =
                 of("proof_of_authorization_request_submission")
 
+            /**
+             * A document to be printed on pages at the front of a Checkbook. This must be a PDF
+             * whose pages are all US letter size and all have the same orientation.
+             */
+            val CHECKBOOK_LEADING_PAGES = of("checkbook_leading_pages")
+
             fun of(value: String) = Purpose(JsonField.of(value))
         }
 
@@ -765,6 +771,11 @@ private constructor(
              * Submission.
              */
             PROOF_OF_AUTHORIZATION_REQUEST_SUBMISSION,
+            /**
+             * A document to be printed on pages at the front of a Checkbook. This must be a PDF
+             * whose pages are all US letter size and all have the same orientation.
+             */
+            CHECKBOOK_LEADING_PAGES,
         }
 
         /**
@@ -840,6 +851,11 @@ private constructor(
              * Submission.
              */
             PROOF_OF_AUTHORIZATION_REQUEST_SUBMISSION,
+            /**
+             * A document to be printed on pages at the front of a Checkbook. This must be a PDF
+             * whose pages are all US letter size and all have the same orientation.
+             */
+            CHECKBOOK_LEADING_PAGES,
             /** An enum member indicating that [Purpose] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -875,6 +891,7 @@ private constructor(
                 UNUSUAL_ACTIVITY_REPORT_ATTACHMENT -> Value.UNUSUAL_ACTIVITY_REPORT_ATTACHMENT
                 PROOF_OF_AUTHORIZATION_REQUEST_SUBMISSION ->
                     Value.PROOF_OF_AUTHORIZATION_REQUEST_SUBMISSION
+                CHECKBOOK_LEADING_PAGES -> Value.CHECKBOOK_LEADING_PAGES
                 else -> Value._UNKNOWN
             }
 
@@ -911,6 +928,7 @@ private constructor(
                 UNUSUAL_ACTIVITY_REPORT_ATTACHMENT -> Known.UNUSUAL_ACTIVITY_REPORT_ATTACHMENT
                 PROOF_OF_AUTHORIZATION_REQUEST_SUBMISSION ->
                     Known.PROOF_OF_AUTHORIZATION_REQUEST_SUBMISSION
+                CHECKBOOK_LEADING_PAGES -> Known.CHECKBOOK_LEADING_PAGES
                 else -> throw IncreaseInvalidDataException("Unknown Purpose: $value")
             }
 
