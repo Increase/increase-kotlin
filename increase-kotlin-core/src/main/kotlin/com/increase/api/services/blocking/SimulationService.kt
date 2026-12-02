@@ -11,6 +11,7 @@ import com.increase.api.services.blocking.simulations.CardAuthorizationExpiratio
 import com.increase.api.services.blocking.simulations.CardAuthorizationService
 import com.increase.api.services.blocking.simulations.CardBalanceInquiryService
 import com.increase.api.services.blocking.simulations.CardDisputeService
+import com.increase.api.services.blocking.simulations.CardFinancialService
 import com.increase.api.services.blocking.simulations.CardFuelConfirmationService
 import com.increase.api.services.blocking.simulations.CardIncrementService
 import com.increase.api.services.blocking.simulations.CardPurchaseSupplementService
@@ -62,6 +63,8 @@ interface SimulationService {
     fun cardAuthorizations(): CardAuthorizationService
 
     fun cardBalanceInquiries(): CardBalanceInquiryService
+
+    fun cardFinancials(): CardFinancialService
 
     fun cardAuthorizationExpirations(): CardAuthorizationExpirationService
 
@@ -148,6 +151,8 @@ interface SimulationService {
         fun cardAuthorizations(): CardAuthorizationService.WithRawResponse
 
         fun cardBalanceInquiries(): CardBalanceInquiryService.WithRawResponse
+
+        fun cardFinancials(): CardFinancialService.WithRawResponse
 
         fun cardAuthorizationExpirations(): CardAuthorizationExpirationService.WithRawResponse
 
