@@ -11,6 +11,7 @@ import com.increase.api.services.async.simulations.CardAuthorizationExpirationSe
 import com.increase.api.services.async.simulations.CardAuthorizationServiceAsync
 import com.increase.api.services.async.simulations.CardBalanceInquiryServiceAsync
 import com.increase.api.services.async.simulations.CardDisputeServiceAsync
+import com.increase.api.services.async.simulations.CardFinancialServiceAsync
 import com.increase.api.services.async.simulations.CardFuelConfirmationServiceAsync
 import com.increase.api.services.async.simulations.CardIncrementServiceAsync
 import com.increase.api.services.async.simulations.CardPurchaseSupplementServiceAsync
@@ -62,6 +63,8 @@ interface SimulationServiceAsync {
     fun cardAuthorizations(): CardAuthorizationServiceAsync
 
     fun cardBalanceInquiries(): CardBalanceInquiryServiceAsync
+
+    fun cardFinancials(): CardFinancialServiceAsync
 
     fun cardAuthorizationExpirations(): CardAuthorizationExpirationServiceAsync
 
@@ -151,6 +154,8 @@ interface SimulationServiceAsync {
         fun cardAuthorizations(): CardAuthorizationServiceAsync.WithRawResponse
 
         fun cardBalanceInquiries(): CardBalanceInquiryServiceAsync.WithRawResponse
+
+        fun cardFinancials(): CardFinancialServiceAsync.WithRawResponse
 
         fun cardAuthorizationExpirations(): CardAuthorizationExpirationServiceAsync.WithRawResponse
 
