@@ -1228,7 +1228,10 @@ private constructor(
          * A Card Financial object. This field will be present in the JSON response if and only if
          * `category` is equal to `card_financial`. Card Financials are card transactions that have
          * cleared and settled. Unlike a Card Settlement, which clears a previous authorization, a
-         * Card Financial is authorized and cleared in a single message.
+         * Card Financial is usually authorized and cleared in a single message. On single-message
+         * networks, an acquirer can instead send an authorization followed by a non-declinable
+         * advice to complete it. In that case, the Card Financial has an `actioner` of `network`
+         * and completes the earlier Card Authorization on the same Card Payment.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -2457,7 +2460,11 @@ private constructor(
              * A Card Financial object. This field will be present in the JSON response if and only
              * if `category` is equal to `card_financial`. Card Financials are card transactions
              * that have cleared and settled. Unlike a Card Settlement, which clears a previous
-             * authorization, a Card Financial is authorized and cleared in a single message.
+             * authorization, a Card Financial is usually authorized and cleared in a single
+             * message. On single-message networks, an acquirer can instead send an authorization
+             * followed by a non-declinable advice to complete it. In that case, the Card Financial
+             * has an `actioner` of `network` and completes the earlier Card Authorization on the
+             * same Card Payment.
              */
             fun cardFinancial(cardFinancial: CardFinancial?) =
                 cardFinancial(JsonField.ofNullable(cardFinancial))
@@ -10057,7 +10064,10 @@ private constructor(
          * A Card Financial object. This field will be present in the JSON response if and only if
          * `category` is equal to `card_financial`. Card Financials are card transactions that have
          * cleared and settled. Unlike a Card Settlement, which clears a previous authorization, a
-         * Card Financial is authorized and cleared in a single message.
+         * Card Financial is usually authorized and cleared in a single message. On single-message
+         * networks, an acquirer can instead send an authorization followed by a non-declinable
+         * advice to complete it. In that case, the Card Financial has an `actioner` of `network`
+         * and completes the earlier Card Authorization on the same Card Payment.
          */
         class CardFinancial
         @JsonCreator(mode = JsonCreator.Mode.DISABLED)
@@ -10215,8 +10225,9 @@ private constructor(
             fun id(): String = id.getRequired("id")
 
             /**
-             * Whether this financial was approved by Increase, the card network through stand-in
-             * processing, or the user through a real-time decision.
+             * Whether this financial was approved by Increase, the card network through a
+             * completion advice or through stand-in processing, or the user through a real-time
+             * decision.
              *
              * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
              *   unexpectedly missing or null (e.g. if the server responded with an unexpected
@@ -10876,8 +10887,9 @@ private constructor(
                 fun id(id: JsonField<String>) = apply { this.id = id }
 
                 /**
-                 * Whether this financial was approved by Increase, the card network through
-                 * stand-in processing, or the user through a real-time decision.
+                 * Whether this financial was approved by Increase, the card network through a
+                 * completion advice or through stand-in processing, or the user through a real-time
+                 * decision.
                  */
                 fun actioner(actioner: Actioner) = actioner(JsonField.of(actioner))
 
@@ -11525,8 +11537,9 @@ private constructor(
                     (verification.asKnown()?.validity() ?: 0)
 
             /**
-             * Whether this financial was approved by Increase, the card network through stand-in
-             * processing, or the user through a real-time decision.
+             * Whether this financial was approved by Increase, the card network through a
+             * completion advice or through stand-in processing, or the user through a real-time
+             * decision.
              */
             class Actioner @JsonCreator private constructor(private val value: JsonField<String>) :
                 Enum {
@@ -25902,6 +25915,7 @@ private constructor(
                     private val netFuelPriceCurrency: JsonField<String>,
                     private val netNonFuelPriceAmount: JsonField<Long>,
                     private val netNonFuelPriceCurrency: JsonField<String>,
+                    private val nonFuelProductCodes: JsonField<List<NonFuelProductCode>>,
                     private val odometerReading: JsonField<Long>,
                     private val purchaseType: JsonField<PurchaseType>,
                     private val serviceType: JsonField<ServiceType>,
@@ -25953,6 +25967,9 @@ private constructor(
                         @JsonProperty("net_non_fuel_price_currency")
                         @ExcludeMissing
                         netNonFuelPriceCurrency: JsonField<String> = JsonMissing.of(),
+                        @JsonProperty("non_fuel_product_codes")
+                        @ExcludeMissing
+                        nonFuelProductCodes: JsonField<List<NonFuelProductCode>> = JsonMissing.of(),
                         @JsonProperty("odometer_reading")
                         @ExcludeMissing
                         odometerReading: JsonField<Long> = JsonMissing.of(),
@@ -25980,6 +25997,7 @@ private constructor(
                         netFuelPriceCurrency,
                         netNonFuelPriceAmount,
                         netNonFuelPriceCurrency,
+                        nonFuelProductCodes,
                         odometerReading,
                         purchaseType,
                         serviceType,
@@ -26115,6 +26133,15 @@ private constructor(
                      */
                     fun netNonFuelPriceCurrency(): String? =
                         netNonFuelPriceCurrency.getNullable("net_non_fuel_price_currency")
+
+                    /**
+                     * The non-fuel products and services purchased, as reported by the merchant.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun nonFuelProductCodes(): List<NonFuelProductCode>? =
+                        nonFuelProductCodes.getNullable("non_fuel_product_codes")
 
                     /**
                      * The odometer reading reported by the merchant.
@@ -26289,6 +26316,17 @@ private constructor(
                     fun _netNonFuelPriceCurrency(): JsonField<String> = netNonFuelPriceCurrency
 
                     /**
+                     * Returns the raw JSON value of [nonFuelProductCodes].
+                     *
+                     * Unlike [nonFuelProductCodes], this method doesn't throw if the JSON field has
+                     * an unexpected type.
+                     */
+                    @JsonProperty("non_fuel_product_codes")
+                    @ExcludeMissing
+                    fun _nonFuelProductCodes(): JsonField<List<NonFuelProductCode>> =
+                        nonFuelProductCodes
+
+                    /**
                      * Returns the raw JSON value of [odometerReading].
                      *
                      * Unlike [odometerReading], this method doesn't throw if the JSON field has an
@@ -26361,6 +26399,7 @@ private constructor(
                          * .netFuelPriceCurrency()
                          * .netNonFuelPriceAmount()
                          * .netNonFuelPriceCurrency()
+                         * .nonFuelProductCodes()
                          * .odometerReading()
                          * .purchaseType()
                          * .serviceType()
@@ -26387,6 +26426,9 @@ private constructor(
                         private var netFuelPriceCurrency: JsonField<String>? = null
                         private var netNonFuelPriceAmount: JsonField<Long>? = null
                         private var netNonFuelPriceCurrency: JsonField<String>? = null
+                        private var nonFuelProductCodes:
+                            JsonField<MutableList<NonFuelProductCode>>? =
+                            null
                         private var odometerReading: JsonField<Long>? = null
                         private var purchaseType: JsonField<PurchaseType>? = null
                         private var serviceType: JsonField<ServiceType>? = null
@@ -26409,6 +26451,8 @@ private constructor(
                             netFuelPriceCurrency = fleet.netFuelPriceCurrency
                             netNonFuelPriceAmount = fleet.netNonFuelPriceAmount
                             netNonFuelPriceCurrency = fleet.netNonFuelPriceCurrency
+                            nonFuelProductCodes =
+                                fleet.nonFuelProductCodes.map { it.toMutableList() }
                             odometerReading = fleet.odometerReading
                             purchaseType = fleet.purchaseType
                             serviceType = fleet.serviceType
@@ -26689,6 +26733,40 @@ private constructor(
                                 this.netNonFuelPriceCurrency = netNonFuelPriceCurrency
                             }
 
+                        /**
+                         * The non-fuel products and services purchased, as reported by the
+                         * merchant.
+                         */
+                        fun nonFuelProductCodes(nonFuelProductCodes: List<NonFuelProductCode>?) =
+                            nonFuelProductCodes(JsonField.ofNullable(nonFuelProductCodes))
+
+                        /**
+                         * Sets [Builder.nonFuelProductCodes] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.nonFuelProductCodes] with a well-typed
+                         * `List<NonFuelProductCode>` value instead. This method is primarily for
+                         * setting the field to an undocumented or not yet supported value.
+                         */
+                        fun nonFuelProductCodes(
+                            nonFuelProductCodes: JsonField<List<NonFuelProductCode>>
+                        ) = apply {
+                            this.nonFuelProductCodes =
+                                nonFuelProductCodes.map { it.toMutableList() }
+                        }
+
+                        /**
+                         * Adds a single [NonFuelProductCode] to [nonFuelProductCodes].
+                         *
+                         * @throws IllegalStateException if the field was previously set to a
+                         *   non-list.
+                         */
+                        fun addNonFuelProductCode(nonFuelProductCode: NonFuelProductCode) = apply {
+                            nonFuelProductCodes =
+                                (nonFuelProductCodes ?: JsonField.of(mutableListOf())).also {
+                                    checkKnown("nonFuelProductCodes", it).add(nonFuelProductCode)
+                                }
+                        }
+
                         /** The odometer reading reported by the merchant. */
                         fun odometerReading(odometerReading: Long?) =
                             odometerReading(JsonField.ofNullable(odometerReading))
@@ -26800,6 +26878,7 @@ private constructor(
                          * .netFuelPriceCurrency()
                          * .netNonFuelPriceAmount()
                          * .netNonFuelPriceCurrency()
+                         * .nonFuelProductCodes()
                          * .odometerReading()
                          * .purchaseType()
                          * .serviceType()
@@ -26827,6 +26906,9 @@ private constructor(
                                 checkRequired("netFuelPriceCurrency", netFuelPriceCurrency),
                                 checkRequired("netNonFuelPriceAmount", netNonFuelPriceAmount),
                                 checkRequired("netNonFuelPriceCurrency", netNonFuelPriceCurrency),
+                                checkRequired("nonFuelProductCodes", nonFuelProductCodes).map {
+                                    it.toImmutable()
+                                },
                                 checkRequired("odometerReading", odometerReading),
                                 checkRequired("purchaseType", purchaseType),
                                 checkRequired("serviceType", serviceType),
@@ -26866,6 +26948,7 @@ private constructor(
                         netFuelPriceCurrency()
                         netNonFuelPriceAmount()
                         netNonFuelPriceCurrency()
+                        nonFuelProductCodes()?.forEach { it.validate() }
                         odometerReading()
                         purchaseType()?.validate()
                         serviceType()?.validate()
@@ -26902,6 +26985,7 @@ private constructor(
                             (if (netFuelPriceCurrency.asKnown() == null) 0 else 1) +
                             (if (netNonFuelPriceAmount.asKnown() == null) 0 else 1) +
                             (if (netNonFuelPriceCurrency.asKnown() == null) 0 else 1) +
+                            (nonFuelProductCodes.asKnown()?.sumOf { it.validity().toInt() } ?: 0) +
                             (if (odometerReading.asKnown() == null) 0 else 1) +
                             (purchaseType.asKnown()?.validity() ?: 0) +
                             (serviceType.asKnown()?.validity() ?: 0) +
@@ -28521,6 +28605,2201 @@ private constructor(
                         override fun toString() = value.toString()
                     }
 
+                    class NonFuelProductCode
+                    @JsonCreator
+                    private constructor(private val value: JsonField<String>) : Enum {
+
+                        /**
+                         * Returns this class instance's raw value.
+                         *
+                         * This is usually only useful if this instance was deserialized from data
+                         * that doesn't match any known member, and you want to know that value. For
+                         * example, if the SDK is on an older version than the API, then the API may
+                         * respond with new members that the SDK is unaware of.
+                         */
+                        @com.fasterxml.jackson.annotation.JsonValue
+                        fun _value(): JsonField<String> = value
+
+                        companion object {
+
+                            /** Motor oil */
+                            val MOTOR_OIL = of("motor_oil")
+
+                            /** Oil change */
+                            val OIL_CHANGE = of("oil_change")
+
+                            /** Engine service */
+                            val ENGINE_SERVICE = of("engine_service")
+
+                            /** Transmission service */
+                            val TRANSMISSION_SERVICE = of("transmission_service")
+
+                            /** Brake service */
+                            val BRAKE_SERVICE = of("brake_service")
+
+                            /** Repairs */
+                            val REPAIRS = of("repairs")
+
+                            /** Tires, batteries, and accessories */
+                            val TIRES_BATTERIES_AND_ACCESSORIES =
+                                of("tires_batteries_and_accessories")
+
+                            /** Tires */
+                            val TIRES = of("tires")
+
+                            /** Batteries */
+                            val BATTERIES = of("batteries")
+
+                            /** Vehicle accessories */
+                            val VEHICLE_ACCESSORIES = of("vehicle_accessories")
+
+                            /** Vehicle glass */
+                            val VEHICLE_GLASS = of("vehicle_glass")
+
+                            /** Car wash */
+                            val CAR_WASH = of("car_wash")
+
+                            /** De-icing */
+                            val DE_ICING = of("de_icing")
+
+                            /** Auxiliary power unit or aircraft jump seat */
+                            val AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT =
+                                of("auxiliary_power_unit_or_aircraft_jump_seat")
+
+                            /** Hangar fee */
+                            val HANGAR_FEE = of("hangar_fee")
+
+                            /** Landing fee */
+                            val LANDING_FEE = of("landing_fee")
+
+                            /** Ramp fees */
+                            val RAMP_FEES = of("ramp_fees")
+
+                            /** Call out fee */
+                            val CALL_OUT_FEE = of("call_out_fee")
+
+                            /** Aircraft rental */
+                            val AIRCRAFT_RENTAL = of("aircraft_rental")
+
+                            /** Instruction fee */
+                            val INSTRUCTION_FEE = of("instruction_fee")
+
+                            /** Miscellaneous aviation products and services */
+                            val MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES =
+                                of("miscellaneous_aviation_products_services")
+
+                            /** Flight planning fees */
+                            val FLIGHT_PLANNING_FEES = of("flight_planning_fees")
+
+                            /** Weather fees */
+                            val WEATHER_FEES = of("weather_fees")
+
+                            /** Charter fee */
+                            val CHARTER_FEE = of("charter_fee")
+
+                            /** Aircraft ground hauling */
+                            val AIRCRAFT_GROUND_HAULING = of("aircraft_ground_hauling")
+
+                            /** Communication fee */
+                            val COMMUNICATION_FEE = of("communication_fee")
+
+                            /** Aircraft cleaning */
+                            val AIRCRAFT_CLEANING = of("aircraft_cleaning")
+
+                            /** Cargo handling */
+                            val CARGO_HANDLING = of("cargo_handling")
+
+                            /** Aircraft accessories */
+                            val AIRCRAFT_ACCESSORIES = of("aircraft_accessories")
+
+                            /** Avionics */
+                            val AVIONICS = of("avionics")
+
+                            /** Aircraft maintenance */
+                            val AIRCRAFT_MAINTENANCE = of("aircraft_maintenance")
+
+                            /** Aircraft fuel additive */
+                            val AIRCRAFT_FUEL_ADDITIVE = of("aircraft_fuel_additive")
+
+                            /** Catering */
+                            val CATERING = of("catering")
+
+                            /** General health and beauty care */
+                            val GENERAL_HEALTH_BEAUTY_CARE = of("general_health_beauty_care")
+
+                            /** General grocery */
+                            val GENERAL_GROCERY = of("general_grocery")
+
+                            /** Soda */
+                            val SODA = of("soda")
+
+                            /** Alcoholic beer */
+                            val BEER_ALCOHOLIC = of("beer_alcoholic")
+
+                            /** General dairy */
+                            val GENERAL_DAIRY = of("general_dairy")
+
+                            /** Miscellaneous */
+                            val MISCELLANEOUS = of("miscellaneous")
+
+                            /** Sales tax */
+                            val SALES_TAX = of("sales_tax")
+
+                            /** Storage */
+                            val STORAGE = of("storage")
+
+                            /** Aircraft ground power unit */
+                            val AIRCRAFT_GROUND_POWER_UNIT = of("aircraft_ground_power_unit")
+
+                            /** Aircraft labor */
+                            val AIRCRAFT_LABOR = of("aircraft_labor")
+
+                            /** Aircraft work order */
+                            val AIRCRAFT_WORK_ORDER = of("aircraft_work_order")
+
+                            /** Aircraft service */
+                            val AIRCRAFT_SERVICE = of("aircraft_service")
+
+                            /** Transportation */
+                            val TRANSPORTATION = of("transportation")
+
+                            /** Flight plans and weather brief */
+                            val FLIGHT_PLANS_WEATHER_BRIEF = of("flight_plans_weather_brief")
+
+                            /** Pilot supplies */
+                            val PILOT_SUPPLIES = of("pilot_supplies")
+
+                            /** Aircraft parking fees */
+                            val AIRCRAFT_PARKING_FEES = of("aircraft_parking_fees")
+
+                            /** Aircraft tie down fees */
+                            val AIRCRAFT_TIE_DOWN_FEES = of("aircraft_tie_down_fees")
+
+                            /** Aircraft sanitation fees */
+                            val AIRCRAFT_SANITATION_FEES = of("aircraft_sanitation_fees")
+
+                            /** Aircraft parts */
+                            val AIRCRAFT_PARTS = of("aircraft_parts")
+
+                            /** Oxygen */
+                            val OXYGEN = of("oxygen")
+
+                            /** De-fuel */
+                            val DE_FUEL = of("de_fuel")
+
+                            /** Re-service */
+                            val RE_SERVICE = of("re_service")
+
+                            /** Static dissipater additive */
+                            val STATIC_DISSIPATER_ADDITIVE = of("static_dissipater_additive")
+
+                            /** Corrosion inhibitor */
+                            val CORROSION_INHIBITOR = of("corrosion_inhibitor")
+
+                            /** Airport fees */
+                            val AIRPORT_FEES = of("airport_fees")
+
+                            /** Overtime fees */
+                            val OVERTIME_FEES = of("overtime_fees")
+
+                            /** IT bladder */
+                            val IT_BLADDER = of("it_bladder")
+
+                            /** Ground equipment service fees */
+                            val GROUND_EQUIPMENT_SERVICE_FEES = of("ground_equipment_service_fees")
+
+                            /** Secure fees */
+                            val SECURE_FEES = of("secure_fees")
+
+                            /** Flow fee */
+                            val FLOW_FEE = of("flow_fee")
+
+                            /** General automotive merchandise */
+                            val GENERAL_AUTOMOTIVE_MERCHANDISE =
+                                of("general_automotive_merchandise")
+
+                            /** Oil filter */
+                            val OIL_FILTER = of("oil_filter")
+
+                            /** Work order */
+                            val WORK_ORDER = of("work_order")
+
+                            /** Antifreeze */
+                            val ANTI_FREEZE = of("anti_freeze")
+
+                            /** Washer fluid */
+                            val WASHER_FLUID = of("washer_fluid")
+
+                            /** Brake fluid */
+                            val BRAKE_FLUID = of("brake_fluid")
+
+                            /** Federal excise tax on tires */
+                            val FEDERAL_EXCISE_TAX_TIRES = of("federal_excise_tax_tires")
+
+                            /** Tire rotation */
+                            val TIRE_ROTATION = of("tire_rotation")
+
+                            /** Lube */
+                            val LUBE = of("lube")
+
+                            /** Inspection */
+                            val INSPECTION = of("inspection")
+
+                            /** Labor */
+                            val LABOR = of("labor")
+
+                            /** Towing */
+                            val TOWING = of("towing")
+
+                            /** Road service */
+                            val ROAD_SERVICE = of("road_service")
+
+                            /** Vehicle parts */
+                            val VEHICLE_PARTS = of("vehicle_parts")
+
+                            /** Preventative maintenance */
+                            val PREVENTATIVE_MAINTENANCE = of("preventative_maintenance")
+
+                            /** Air conditioning service */
+                            val AIR_CONDITIONING_SERVICE = of("air_conditioning_service")
+
+                            /** Exhaust service */
+                            val EXHAUST_SERVICE = of("exhaust_service")
+
+                            /** Body work */
+                            val BODY_WORK = of("body_work")
+
+                            /** Synthetic oil */
+                            val SYNTHETIC_OIL = of("synthetic_oil")
+
+                            /** Lamps */
+                            val LAMPS = of("lamps")
+
+                            /** Wipers */
+                            val WIPERS = of("wipers")
+
+                            /** Hoses */
+                            val HOSES = of("hoses")
+
+                            /** Tire-related services, such as wheel balancing and valve stems */
+                            val TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM =
+                                of("tire_related_wheel_balance_valve_stem")
+
+                            /** Service package */
+                            val SERVICE_PACKAGE = of("service_package")
+
+                            /** Vehicle parking */
+                            val VEHICLE_PARKING = of("vehicle_parking")
+
+                            /** Truck tank cleaning */
+                            val TRUCK_TANK_CLEANING = of("truck_tank_cleaning")
+
+                            /** Other lubricants */
+                            val OTHER_LUBRICANTS = of("other_lubricants")
+
+                            /** Injected vehicle fuel additives or treatment */
+                            val VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED =
+                                of("vehicle_fuel_additives_treatment_injected")
+
+                            /** Vehicle rental */
+                            val VEHICLE_RENTAL = of("vehicle_rental")
+
+                            /** Air filter */
+                            val AIR_FILTER = of("air_filter")
+
+                            /** Vehicle preparation */
+                            val VEHICLE_PREPARATION = of("vehicle_preparation")
+
+                            /** Fuel system */
+                            val FUEL_SYSTEM = of("fuel_system")
+
+                            /** Miscellaneous vehicle products and services */
+                            val MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES =
+                                of("miscellaneous_vehicle_products_services")
+
+                            /** General dispensed beverage */
+                            val GENERAL_DISPENSED_BEVERAGE = of("general_dispensed_beverage")
+
+                            /** Hot dispensed beverages */
+                            val HOT_DISPENSED_BEVERAGES = of("hot_dispensed_beverages")
+
+                            /** Cold dispensed beverages */
+                            val COLD_DISPENSED_BEVERAGES = of("cold_dispensed_beverages")
+
+                            /** Frozen dispensed beverages */
+                            val FROZEN_DISPENSED_BEVERAGES = of("frozen_dispensed_beverages")
+
+                            /** Other dispensed beverages */
+                            val OTHER_DISPENSED_BEVERAGES = of("other_dispensed_beverages")
+
+                            /** General snacks */
+                            val GENERAL_SNACKS = of("general_snacks")
+
+                            /** Salty snacks */
+                            val SALTY_SNACKS = of("salty_snacks")
+
+                            /** Alternative snacks */
+                            val ALTERNATIVE_SNACKS = of("alternative_snacks")
+
+                            /** Packaged sweet snacks */
+                            val SWEET_SNACKS_PACKAGED = of("sweet_snacks_packaged")
+
+                            /** General candy */
+                            val GENERAL_CANDY = of("general_candy")
+
+                            /** Fluid milk products */
+                            val FLUID_MILK_PRODUCTS = of("fluid_milk_products")
+
+                            /** Packaged ice cream and novelties */
+                            val PACKAGED_ICE_CREAM_NOVELTIES = of("packaged_ice_cream_novelties")
+
+                            /** Other dairy */
+                            val OTHER_DAIRY = of("other_dairy")
+
+                            /** Edible groceries */
+                            val GROCERIES_EDIBLE = of("groceries_edible")
+
+                            /** Non-edible groceries */
+                            val GROCERIES_NON_EDIBLE = of("groceries_non_edible")
+
+                            /** Perishable groceries */
+                            val GROCERIES_PERISHABLE = of("groceries_perishable")
+
+                            /** Packaged bread */
+                            val BREAD_PACKAGED = of("bread_packaged")
+
+                            /** Frozen foods */
+                            val FROZEN_FOODS = of("frozen_foods")
+
+                            /** General alcohol */
+                            val GENERAL_ALCOHOL = of("general_alcohol")
+
+                            /** Non-alcoholic beer */
+                            val BEER_NON_ALCOHOLIC = of("beer_non_alcoholic")
+
+                            /** Wine */
+                            val WINE = of("wine")
+
+                            /** Liquor */
+                            val LIQUOR = of("liquor")
+
+                            /** General deli */
+                            val GENERAL_DELI = of("general_deli")
+
+                            /** Packaged sandwiches and deli products */
+                            val PACKAGED_SANDWICHES_DELI_PRODUCTS =
+                                of("packaged_sandwiches_deli_products")
+
+                            /** Prepared foods */
+                            val PREPARED_FOODS = of("prepared_foods")
+
+                            /** Deli items */
+                            val DELI_ITEMS = of("deli_items")
+
+                            /** General food service */
+                            val GENERAL_FOODSERVICE = of("general_foodservice")
+
+                            /** General lottery */
+                            val GENERAL_LOTTERY = of("general_lottery")
+
+                            /** Instant lottery */
+                            val LOTTERY_INSTANT = of("lottery_instant")
+
+                            /** Online lottery */
+                            val LOTTERY_ONLINE = of("lottery_online")
+
+                            /** Other lottery */
+                            val LOTTERY_OTHER = of("lottery_other")
+
+                            /** General money order */
+                            val GENERAL_MONEY_ORDER = of("general_money_order")
+
+                            /** Vendor payment money order */
+                            val MONEY_ORDER_VENDOR_PAYMENT = of("money_order_vendor_payment")
+
+                            /** Payroll check money order */
+                            val MONEY_ORDER_PAYROLL_CHECK = of("money_order_payroll_check")
+
+                            /** Gift certificate money order */
+                            val MONEY_ORDER_GIFT_CERTIFICATE = of("money_order_gift_certificate")
+
+                            /** Refund check money order */
+                            val MONEY_ORDER_REFUND_CHECK = of("money_order_refund_check")
+
+                            /** Official check money order */
+                            val MONEY_ORDER_OFFICIAL_CHECK = of("money_order_official_check")
+
+                            /** Rebate check money order */
+                            val MONEY_ORDER_REBATE_CHECK = of("money_order_rebate_check")
+
+                            /** Dividend check money order */
+                            val MONEY_ORDER_DIVIDEND_CHECK = of("money_order_dividend_check")
+
+                            /** Utility check money order */
+                            val MONEY_ORDER_UTILITY_CHECK = of("money_order_utility_check")
+
+                            /** General store service */
+                            val GENERAL_STORE_SERVICE = of("general_store_service")
+
+                            /** Home delivery */
+                            val HOME_DELIVERY = of("home_delivery")
+
+                            /** Prepaid card purchase */
+                            val PREPAID_CARDS_PURCHASE = of("prepaid_cards_purchase")
+
+                            /** Prepaid card activation or recharge */
+                            val PREPAID_CARDS_ACTIVATION_RECHARGE =
+                                of("prepaid_cards_activation_recharge")
+
+                            /** Membership or loyalty */
+                            val MEMBERSHIP_LOYALTY = of("membership_loyalty")
+
+                            /** General publications */
+                            val GENERAL_PUBLICATIONS = of("general_publications")
+
+                            /** PIN activation of a prepaid card */
+                            val PIN_ACTIVATE_PREPAID_CARD = of("pin_activate_prepaid_card")
+
+                            /** PIN return of a prepaid card */
+                            val PIN_RETURN_PREPAID_CARD = of("pin_return_prepaid_card")
+
+                            /** Enable device or handset unlock */
+                            val ENABLE_DEVICE_HANDSET_UNLOCK = of("enable_device_handset_unlock")
+
+                            /** Disable device or handset lock */
+                            val DISABLE_DEVICE_HANDSET_LOCK = of("disable_device_handset_lock")
+
+                            /** Third-party prepaid card activation */
+                            val THIRD_PARTY_PREPAID_CARD_ACTIVATE =
+                                of("third_party_prepaid_card_activate")
+
+                            /** Third-party prepaid card reload */
+                            val THIRD_PARTY_PREPAID_CARD_RELOAD =
+                                of("third_party_prepaid_card_reload")
+
+                            /** Financial prepaid card activation */
+                            val FINANCIAL_PREPAID_CARD_ACTIVATE =
+                                of("financial_prepaid_card_activate")
+
+                            /** Financial prepaid card reload */
+                            val FINANCIAL_PREPAID_CARD_RELOAD = of("financial_prepaid_card_reload")
+
+                            /** Proprietary prepaid card activation */
+                            val PROPRIETARY_PREPAID_CARD_ACTIVATE =
+                                of("proprietary_prepaid_card_activate")
+
+                            /** Proprietary prepaid card reload */
+                            val PROPRIETARY_PREPAID_CARD_RELOAD =
+                                of("proprietary_prepaid_card_reload")
+
+                            /** General purpose card activation */
+                            val GENERAL_PURPOSE_ACTIVATE = of("general_purpose_activate")
+
+                            /** General purpose card reload */
+                            val GENERAL_PURPOSE_RELOAD = of("general_purpose_reload")
+
+                            /** Real-time recharge */
+                            val REAL_TIME_RECHARGE = of("real_time_recharge")
+
+                            /** Wireless real-time recharge */
+                            val WIRELESS_REAL_TIME_RECHARGE = of("wireless_real_time_recharge")
+
+                            /** Single payee bill pay */
+                            val SINGLE_PAYEE_BILL_PAY = of("single_payee_bill_pay")
+
+                            /** Multiple payee bill pay */
+                            val MULTIPLE_PAYEE_BILL_PAY = of("multiple_payee_bill_pay")
+
+                            /** Packaged diesel exhaust fluid */
+                            val PACKAGED_DIESEL_EXHAUST_FLUID = of("packaged_diesel_exhaust_fluid")
+
+                            /** Packaged B99 biodiesel */
+                            val PACKAGED_B99 = of("packaged_b99")
+
+                            /** Packaged B100 biodiesel */
+                            val PACKAGED_B100 = of("packaged_b100")
+
+                            /** Packaged additive */
+                            val PACKAGED_ADDITIVE = of("packaged_additive")
+
+                            /** Packaged kerosene */
+                            val PACKAGED_KEROSENE = of("packaged_kerosene")
+
+                            /** Packaged propane */
+                            val PACKAGED_PROPANE = of("packaged_propane")
+
+                            /** Miscellaneous packaged fuels */
+                            val MISCELLANEOUS_PACKAGED_FUELS = of("miscellaneous_packaged_fuels")
+
+                            /** Marine service */
+                            val MARINE_SERVICE = of("marine_service")
+
+                            /** Marine labor */
+                            val MARINE_LABOR = of("marine_labor")
+
+                            /** Marine work order */
+                            val MARINE_WORK_ORDER = of("marine_work_order")
+
+                            /** Launch fee */
+                            val LAUNCH_FEE = of("launch_fee")
+
+                            /** Slip rental */
+                            val SLIP_RENTAL = of("slip_rental")
+
+                            /** Miscellaneous marine products and services */
+                            val MISCELLANEOUS_MARINE_PRODUCTS_SERVICES =
+                                of("miscellaneous_marine_products_services")
+
+                            /** Scales */
+                            val SCALES = of("scales")
+
+                            /** Shower */
+                            val SHOWER = of("shower")
+
+                            /** Tire repair */
+                            val TIRE_REPAIR = of("tire_repair")
+
+                            /** Lodging */
+                            val LODGING = of("lodging")
+
+                            /** Wash out */
+                            val WASH_OUT = of("wash_out")
+
+                            /** Trailer wash */
+                            val TRAILER_WASH = of("trailer_wash")
+
+                            /** Recreational vehicle dump fee */
+                            val RECREATIONAL_VEHICLE_DUMP_FEE = of("recreational_vehicle_dump_fee")
+
+                            /** Electric vehicle charging fee */
+                            val ELECTRIC_VEHICLE_CHARGING_FEE = of("electric_vehicle_charging_fee")
+
+                            /** Electric vehicle battery exchanges */
+                            val ELECTRIC_VEHICLE_BATTERY_EXCHANGES =
+                                of("electric_vehicle_battery_exchanges")
+
+                            /** Toll payments */
+                            val TOLL_PAYMENTS = of("toll_payments")
+
+                            /** Self service car wash */
+                            val SELF_SERVICE_CAR_WASH = of("self_service_car_wash")
+
+                            /** Car care and detailing */
+                            val CAR_CARE_DETAILING = of("car_care_detailing")
+
+                            /** Cannabidiol */
+                            val CANNABIDIOL = of("cannabidiol")
+
+                            /** Discount */
+                            val DISCOUNT = of("discount")
+
+                            /** Coupon */
+                            val COUPON = of("coupon")
+
+                            /** Instant lottery pay out */
+                            val LOTTERY_PAY_OUT_INSTANT = of("lottery_pay_out_instant")
+
+                            /** Online lottery pay out */
+                            val LOTTERY_PAY_OUT_ONLINE = of("lottery_pay_out_online")
+
+                            /** Other lottery pay out */
+                            val LOTTERY_PAY_OUT_OTHER = of("lottery_pay_out_other")
+
+                            /** Split tender */
+                            val SPLIT_TENDER = of("split_tender")
+
+                            /** Tax discount or forgiven tax */
+                            val TAX_DISCOUNT_FORGIVEN = of("tax_discount_forgiven")
+
+                            /** Local discount */
+                            val LOCAL_DISCOUNT = of("local_discount")
+
+                            /** Point-of-sale loyalty reserved discount */
+                            val POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT =
+                                of("point_of_sale_loyalty_reserved_discount")
+
+                            /** Bottle deposit refund */
+                            val BOTTLE_DEPOSIT_REFUND = of("bottle_deposit_refund")
+
+                            /** Miscellaneous negative administrative item */
+                            val MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE =
+                                of("miscellaneous_negative_administrative")
+
+                            /** Tax */
+                            val TAX = of("tax")
+
+                            /** Cash back */
+                            val CASH_BACK = of("cash_back")
+
+                            /** Cash back fee */
+                            val CASH_BACK_FEE = of("cash_back_fee")
+
+                            /** Fee */
+                            val FEE = of("fee")
+
+                            /** Miscellaneous aviation tax */
+                            val MISCELLANEOUS_AVIATION_TAX = of("miscellaneous_aviation_tax")
+
+                            /**
+                             * Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added
+                             * tax
+                             */
+                            val CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                                of(
+                                    "canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax"
+                                )
+
+                            /**
+                             * Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                             */
+                            val CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                                of(
+                                    "canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax"
+                                )
+
+                            /** Canadian SWT rate */
+                            val SWT_RATE_CANADIAN = of("swt_rate_canadian")
+
+                            /** Jet fuel federal excise tax */
+                            val JET_FEDERAL_EXCISE_TAX = of("jet_federal_excise_tax")
+
+                            /** Aviation gasoline federal excise tax */
+                            val AVIATION_GASOLINE_FEDERAL_EXCISE_TAX =
+                                of("aviation_gasoline_federal_excise_tax")
+
+                            /** Charity */
+                            val CHARITY = of("charity")
+
+                            /** Gratuity */
+                            val GRATUITY = of("gratuity")
+
+                            /** Bottle deposit */
+                            val BOTTLE_DEPOSIT = of("bottle_deposit")
+
+                            /** Miscellaneous administrative item */
+                            val MISCELLANEOUS_ADMINISTRATIVE = of("miscellaneous_administrative")
+
+                            /** General merchandise */
+                            val GENERAL_MERCHANDISE = of("general_merchandise")
+
+                            /** General ice */
+                            val GENERAL_ICE = of("general_ice")
+
+                            /** General tobacco */
+                            val GENERAL_TOBACCO = of("general_tobacco")
+
+                            /** Cigarettes */
+                            val CIGARETTES = of("cigarettes")
+
+                            /** Other tobacco */
+                            val TOBACCO_OTHER = of("tobacco_other")
+
+                            /** General packaged beverage */
+                            val GENERAL_PACKAGED_BEVERAGE = of("general_packaged_beverage")
+
+                            /** Non-alcoholic packaged beverages */
+                            val PACKAGED_BEVERAGES_NON_ALCOHOLIC =
+                                of("packaged_beverages_non_alcoholic")
+
+                            /** Packaged juice */
+                            val PACKAGED_JUICE = of("packaged_juice")
+
+                            /** Other packaged beverages */
+                            val OTHER_PACKAGED_BEVERAGES = of("other_packaged_beverages")
+
+                            /** Unknown */
+                            val UNKNOWN = of("unknown")
+
+                            fun of(value: String) = NonFuelProductCode(JsonField.of(value))
+                        }
+
+                        /** An enum containing [NonFuelProductCode]'s known values. */
+                        enum class Known {
+                            /** Motor oil */
+                            MOTOR_OIL,
+                            /** Oil change */
+                            OIL_CHANGE,
+                            /** Engine service */
+                            ENGINE_SERVICE,
+                            /** Transmission service */
+                            TRANSMISSION_SERVICE,
+                            /** Brake service */
+                            BRAKE_SERVICE,
+                            /** Repairs */
+                            REPAIRS,
+                            /** Tires, batteries, and accessories */
+                            TIRES_BATTERIES_AND_ACCESSORIES,
+                            /** Tires */
+                            TIRES,
+                            /** Batteries */
+                            BATTERIES,
+                            /** Vehicle accessories */
+                            VEHICLE_ACCESSORIES,
+                            /** Vehicle glass */
+                            VEHICLE_GLASS,
+                            /** Car wash */
+                            CAR_WASH,
+                            /** De-icing */
+                            DE_ICING,
+                            /** Auxiliary power unit or aircraft jump seat */
+                            AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT,
+                            /** Hangar fee */
+                            HANGAR_FEE,
+                            /** Landing fee */
+                            LANDING_FEE,
+                            /** Ramp fees */
+                            RAMP_FEES,
+                            /** Call out fee */
+                            CALL_OUT_FEE,
+                            /** Aircraft rental */
+                            AIRCRAFT_RENTAL,
+                            /** Instruction fee */
+                            INSTRUCTION_FEE,
+                            /** Miscellaneous aviation products and services */
+                            MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES,
+                            /** Flight planning fees */
+                            FLIGHT_PLANNING_FEES,
+                            /** Weather fees */
+                            WEATHER_FEES,
+                            /** Charter fee */
+                            CHARTER_FEE,
+                            /** Aircraft ground hauling */
+                            AIRCRAFT_GROUND_HAULING,
+                            /** Communication fee */
+                            COMMUNICATION_FEE,
+                            /** Aircraft cleaning */
+                            AIRCRAFT_CLEANING,
+                            /** Cargo handling */
+                            CARGO_HANDLING,
+                            /** Aircraft accessories */
+                            AIRCRAFT_ACCESSORIES,
+                            /** Avionics */
+                            AVIONICS,
+                            /** Aircraft maintenance */
+                            AIRCRAFT_MAINTENANCE,
+                            /** Aircraft fuel additive */
+                            AIRCRAFT_FUEL_ADDITIVE,
+                            /** Catering */
+                            CATERING,
+                            /** General health and beauty care */
+                            GENERAL_HEALTH_BEAUTY_CARE,
+                            /** General grocery */
+                            GENERAL_GROCERY,
+                            /** Soda */
+                            SODA,
+                            /** Alcoholic beer */
+                            BEER_ALCOHOLIC,
+                            /** General dairy */
+                            GENERAL_DAIRY,
+                            /** Miscellaneous */
+                            MISCELLANEOUS,
+                            /** Sales tax */
+                            SALES_TAX,
+                            /** Storage */
+                            STORAGE,
+                            /** Aircraft ground power unit */
+                            AIRCRAFT_GROUND_POWER_UNIT,
+                            /** Aircraft labor */
+                            AIRCRAFT_LABOR,
+                            /** Aircraft work order */
+                            AIRCRAFT_WORK_ORDER,
+                            /** Aircraft service */
+                            AIRCRAFT_SERVICE,
+                            /** Transportation */
+                            TRANSPORTATION,
+                            /** Flight plans and weather brief */
+                            FLIGHT_PLANS_WEATHER_BRIEF,
+                            /** Pilot supplies */
+                            PILOT_SUPPLIES,
+                            /** Aircraft parking fees */
+                            AIRCRAFT_PARKING_FEES,
+                            /** Aircraft tie down fees */
+                            AIRCRAFT_TIE_DOWN_FEES,
+                            /** Aircraft sanitation fees */
+                            AIRCRAFT_SANITATION_FEES,
+                            /** Aircraft parts */
+                            AIRCRAFT_PARTS,
+                            /** Oxygen */
+                            OXYGEN,
+                            /** De-fuel */
+                            DE_FUEL,
+                            /** Re-service */
+                            RE_SERVICE,
+                            /** Static dissipater additive */
+                            STATIC_DISSIPATER_ADDITIVE,
+                            /** Corrosion inhibitor */
+                            CORROSION_INHIBITOR,
+                            /** Airport fees */
+                            AIRPORT_FEES,
+                            /** Overtime fees */
+                            OVERTIME_FEES,
+                            /** IT bladder */
+                            IT_BLADDER,
+                            /** Ground equipment service fees */
+                            GROUND_EQUIPMENT_SERVICE_FEES,
+                            /** Secure fees */
+                            SECURE_FEES,
+                            /** Flow fee */
+                            FLOW_FEE,
+                            /** General automotive merchandise */
+                            GENERAL_AUTOMOTIVE_MERCHANDISE,
+                            /** Oil filter */
+                            OIL_FILTER,
+                            /** Work order */
+                            WORK_ORDER,
+                            /** Antifreeze */
+                            ANTI_FREEZE,
+                            /** Washer fluid */
+                            WASHER_FLUID,
+                            /** Brake fluid */
+                            BRAKE_FLUID,
+                            /** Federal excise tax on tires */
+                            FEDERAL_EXCISE_TAX_TIRES,
+                            /** Tire rotation */
+                            TIRE_ROTATION,
+                            /** Lube */
+                            LUBE,
+                            /** Inspection */
+                            INSPECTION,
+                            /** Labor */
+                            LABOR,
+                            /** Towing */
+                            TOWING,
+                            /** Road service */
+                            ROAD_SERVICE,
+                            /** Vehicle parts */
+                            VEHICLE_PARTS,
+                            /** Preventative maintenance */
+                            PREVENTATIVE_MAINTENANCE,
+                            /** Air conditioning service */
+                            AIR_CONDITIONING_SERVICE,
+                            /** Exhaust service */
+                            EXHAUST_SERVICE,
+                            /** Body work */
+                            BODY_WORK,
+                            /** Synthetic oil */
+                            SYNTHETIC_OIL,
+                            /** Lamps */
+                            LAMPS,
+                            /** Wipers */
+                            WIPERS,
+                            /** Hoses */
+                            HOSES,
+                            /** Tire-related services, such as wheel balancing and valve stems */
+                            TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM,
+                            /** Service package */
+                            SERVICE_PACKAGE,
+                            /** Vehicle parking */
+                            VEHICLE_PARKING,
+                            /** Truck tank cleaning */
+                            TRUCK_TANK_CLEANING,
+                            /** Other lubricants */
+                            OTHER_LUBRICANTS,
+                            /** Injected vehicle fuel additives or treatment */
+                            VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED,
+                            /** Vehicle rental */
+                            VEHICLE_RENTAL,
+                            /** Air filter */
+                            AIR_FILTER,
+                            /** Vehicle preparation */
+                            VEHICLE_PREPARATION,
+                            /** Fuel system */
+                            FUEL_SYSTEM,
+                            /** Miscellaneous vehicle products and services */
+                            MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES,
+                            /** General dispensed beverage */
+                            GENERAL_DISPENSED_BEVERAGE,
+                            /** Hot dispensed beverages */
+                            HOT_DISPENSED_BEVERAGES,
+                            /** Cold dispensed beverages */
+                            COLD_DISPENSED_BEVERAGES,
+                            /** Frozen dispensed beverages */
+                            FROZEN_DISPENSED_BEVERAGES,
+                            /** Other dispensed beverages */
+                            OTHER_DISPENSED_BEVERAGES,
+                            /** General snacks */
+                            GENERAL_SNACKS,
+                            /** Salty snacks */
+                            SALTY_SNACKS,
+                            /** Alternative snacks */
+                            ALTERNATIVE_SNACKS,
+                            /** Packaged sweet snacks */
+                            SWEET_SNACKS_PACKAGED,
+                            /** General candy */
+                            GENERAL_CANDY,
+                            /** Fluid milk products */
+                            FLUID_MILK_PRODUCTS,
+                            /** Packaged ice cream and novelties */
+                            PACKAGED_ICE_CREAM_NOVELTIES,
+                            /** Other dairy */
+                            OTHER_DAIRY,
+                            /** Edible groceries */
+                            GROCERIES_EDIBLE,
+                            /** Non-edible groceries */
+                            GROCERIES_NON_EDIBLE,
+                            /** Perishable groceries */
+                            GROCERIES_PERISHABLE,
+                            /** Packaged bread */
+                            BREAD_PACKAGED,
+                            /** Frozen foods */
+                            FROZEN_FOODS,
+                            /** General alcohol */
+                            GENERAL_ALCOHOL,
+                            /** Non-alcoholic beer */
+                            BEER_NON_ALCOHOLIC,
+                            /** Wine */
+                            WINE,
+                            /** Liquor */
+                            LIQUOR,
+                            /** General deli */
+                            GENERAL_DELI,
+                            /** Packaged sandwiches and deli products */
+                            PACKAGED_SANDWICHES_DELI_PRODUCTS,
+                            /** Prepared foods */
+                            PREPARED_FOODS,
+                            /** Deli items */
+                            DELI_ITEMS,
+                            /** General food service */
+                            GENERAL_FOODSERVICE,
+                            /** General lottery */
+                            GENERAL_LOTTERY,
+                            /** Instant lottery */
+                            LOTTERY_INSTANT,
+                            /** Online lottery */
+                            LOTTERY_ONLINE,
+                            /** Other lottery */
+                            LOTTERY_OTHER,
+                            /** General money order */
+                            GENERAL_MONEY_ORDER,
+                            /** Vendor payment money order */
+                            MONEY_ORDER_VENDOR_PAYMENT,
+                            /** Payroll check money order */
+                            MONEY_ORDER_PAYROLL_CHECK,
+                            /** Gift certificate money order */
+                            MONEY_ORDER_GIFT_CERTIFICATE,
+                            /** Refund check money order */
+                            MONEY_ORDER_REFUND_CHECK,
+                            /** Official check money order */
+                            MONEY_ORDER_OFFICIAL_CHECK,
+                            /** Rebate check money order */
+                            MONEY_ORDER_REBATE_CHECK,
+                            /** Dividend check money order */
+                            MONEY_ORDER_DIVIDEND_CHECK,
+                            /** Utility check money order */
+                            MONEY_ORDER_UTILITY_CHECK,
+                            /** General store service */
+                            GENERAL_STORE_SERVICE,
+                            /** Home delivery */
+                            HOME_DELIVERY,
+                            /** Prepaid card purchase */
+                            PREPAID_CARDS_PURCHASE,
+                            /** Prepaid card activation or recharge */
+                            PREPAID_CARDS_ACTIVATION_RECHARGE,
+                            /** Membership or loyalty */
+                            MEMBERSHIP_LOYALTY,
+                            /** General publications */
+                            GENERAL_PUBLICATIONS,
+                            /** PIN activation of a prepaid card */
+                            PIN_ACTIVATE_PREPAID_CARD,
+                            /** PIN return of a prepaid card */
+                            PIN_RETURN_PREPAID_CARD,
+                            /** Enable device or handset unlock */
+                            ENABLE_DEVICE_HANDSET_UNLOCK,
+                            /** Disable device or handset lock */
+                            DISABLE_DEVICE_HANDSET_LOCK,
+                            /** Third-party prepaid card activation */
+                            THIRD_PARTY_PREPAID_CARD_ACTIVATE,
+                            /** Third-party prepaid card reload */
+                            THIRD_PARTY_PREPAID_CARD_RELOAD,
+                            /** Financial prepaid card activation */
+                            FINANCIAL_PREPAID_CARD_ACTIVATE,
+                            /** Financial prepaid card reload */
+                            FINANCIAL_PREPAID_CARD_RELOAD,
+                            /** Proprietary prepaid card activation */
+                            PROPRIETARY_PREPAID_CARD_ACTIVATE,
+                            /** Proprietary prepaid card reload */
+                            PROPRIETARY_PREPAID_CARD_RELOAD,
+                            /** General purpose card activation */
+                            GENERAL_PURPOSE_ACTIVATE,
+                            /** General purpose card reload */
+                            GENERAL_PURPOSE_RELOAD,
+                            /** Real-time recharge */
+                            REAL_TIME_RECHARGE,
+                            /** Wireless real-time recharge */
+                            WIRELESS_REAL_TIME_RECHARGE,
+                            /** Single payee bill pay */
+                            SINGLE_PAYEE_BILL_PAY,
+                            /** Multiple payee bill pay */
+                            MULTIPLE_PAYEE_BILL_PAY,
+                            /** Packaged diesel exhaust fluid */
+                            PACKAGED_DIESEL_EXHAUST_FLUID,
+                            /** Packaged B99 biodiesel */
+                            PACKAGED_B99,
+                            /** Packaged B100 biodiesel */
+                            PACKAGED_B100,
+                            /** Packaged additive */
+                            PACKAGED_ADDITIVE,
+                            /** Packaged kerosene */
+                            PACKAGED_KEROSENE,
+                            /** Packaged propane */
+                            PACKAGED_PROPANE,
+                            /** Miscellaneous packaged fuels */
+                            MISCELLANEOUS_PACKAGED_FUELS,
+                            /** Marine service */
+                            MARINE_SERVICE,
+                            /** Marine labor */
+                            MARINE_LABOR,
+                            /** Marine work order */
+                            MARINE_WORK_ORDER,
+                            /** Launch fee */
+                            LAUNCH_FEE,
+                            /** Slip rental */
+                            SLIP_RENTAL,
+                            /** Miscellaneous marine products and services */
+                            MISCELLANEOUS_MARINE_PRODUCTS_SERVICES,
+                            /** Scales */
+                            SCALES,
+                            /** Shower */
+                            SHOWER,
+                            /** Tire repair */
+                            TIRE_REPAIR,
+                            /** Lodging */
+                            LODGING,
+                            /** Wash out */
+                            WASH_OUT,
+                            /** Trailer wash */
+                            TRAILER_WASH,
+                            /** Recreational vehicle dump fee */
+                            RECREATIONAL_VEHICLE_DUMP_FEE,
+                            /** Electric vehicle charging fee */
+                            ELECTRIC_VEHICLE_CHARGING_FEE,
+                            /** Electric vehicle battery exchanges */
+                            ELECTRIC_VEHICLE_BATTERY_EXCHANGES,
+                            /** Toll payments */
+                            TOLL_PAYMENTS,
+                            /** Self service car wash */
+                            SELF_SERVICE_CAR_WASH,
+                            /** Car care and detailing */
+                            CAR_CARE_DETAILING,
+                            /** Cannabidiol */
+                            CANNABIDIOL,
+                            /** Discount */
+                            DISCOUNT,
+                            /** Coupon */
+                            COUPON,
+                            /** Instant lottery pay out */
+                            LOTTERY_PAY_OUT_INSTANT,
+                            /** Online lottery pay out */
+                            LOTTERY_PAY_OUT_ONLINE,
+                            /** Other lottery pay out */
+                            LOTTERY_PAY_OUT_OTHER,
+                            /** Split tender */
+                            SPLIT_TENDER,
+                            /** Tax discount or forgiven tax */
+                            TAX_DISCOUNT_FORGIVEN,
+                            /** Local discount */
+                            LOCAL_DISCOUNT,
+                            /** Point-of-sale loyalty reserved discount */
+                            POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT,
+                            /** Bottle deposit refund */
+                            BOTTLE_DEPOSIT_REFUND,
+                            /** Miscellaneous negative administrative item */
+                            MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE,
+                            /** Tax */
+                            TAX,
+                            /** Cash back */
+                            CASH_BACK,
+                            /** Cash back fee */
+                            CASH_BACK_FEE,
+                            /** Fee */
+                            FEE,
+                            /** Miscellaneous aviation tax */
+                            MISCELLANEOUS_AVIATION_TAX,
+                            /**
+                             * Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added
+                             * tax
+                             */
+                            CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX,
+                            /**
+                             * Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                             */
+                            CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX,
+                            /** Canadian SWT rate */
+                            SWT_RATE_CANADIAN,
+                            /** Jet fuel federal excise tax */
+                            JET_FEDERAL_EXCISE_TAX,
+                            /** Aviation gasoline federal excise tax */
+                            AVIATION_GASOLINE_FEDERAL_EXCISE_TAX,
+                            /** Charity */
+                            CHARITY,
+                            /** Gratuity */
+                            GRATUITY,
+                            /** Bottle deposit */
+                            BOTTLE_DEPOSIT,
+                            /** Miscellaneous administrative item */
+                            MISCELLANEOUS_ADMINISTRATIVE,
+                            /** General merchandise */
+                            GENERAL_MERCHANDISE,
+                            /** General ice */
+                            GENERAL_ICE,
+                            /** General tobacco */
+                            GENERAL_TOBACCO,
+                            /** Cigarettes */
+                            CIGARETTES,
+                            /** Other tobacco */
+                            TOBACCO_OTHER,
+                            /** General packaged beverage */
+                            GENERAL_PACKAGED_BEVERAGE,
+                            /** Non-alcoholic packaged beverages */
+                            PACKAGED_BEVERAGES_NON_ALCOHOLIC,
+                            /** Packaged juice */
+                            PACKAGED_JUICE,
+                            /** Other packaged beverages */
+                            OTHER_PACKAGED_BEVERAGES,
+                            /** Unknown */
+                            UNKNOWN,
+                        }
+
+                        /**
+                         * An enum containing [NonFuelProductCode]'s known values, as well as an
+                         * [_UNKNOWN] member.
+                         *
+                         * An instance of [NonFuelProductCode] can contain an unknown value in a
+                         * couple of cases:
+                         * - It was deserialized from data that doesn't match any known member. For
+                         *   example, if the SDK is on an older version than the API, then the API
+                         *   may respond with new members that the SDK is unaware of.
+                         * - It was constructed with an arbitrary value using the [of] method.
+                         */
+                        enum class Value {
+                            /** Motor oil */
+                            MOTOR_OIL,
+                            /** Oil change */
+                            OIL_CHANGE,
+                            /** Engine service */
+                            ENGINE_SERVICE,
+                            /** Transmission service */
+                            TRANSMISSION_SERVICE,
+                            /** Brake service */
+                            BRAKE_SERVICE,
+                            /** Repairs */
+                            REPAIRS,
+                            /** Tires, batteries, and accessories */
+                            TIRES_BATTERIES_AND_ACCESSORIES,
+                            /** Tires */
+                            TIRES,
+                            /** Batteries */
+                            BATTERIES,
+                            /** Vehicle accessories */
+                            VEHICLE_ACCESSORIES,
+                            /** Vehicle glass */
+                            VEHICLE_GLASS,
+                            /** Car wash */
+                            CAR_WASH,
+                            /** De-icing */
+                            DE_ICING,
+                            /** Auxiliary power unit or aircraft jump seat */
+                            AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT,
+                            /** Hangar fee */
+                            HANGAR_FEE,
+                            /** Landing fee */
+                            LANDING_FEE,
+                            /** Ramp fees */
+                            RAMP_FEES,
+                            /** Call out fee */
+                            CALL_OUT_FEE,
+                            /** Aircraft rental */
+                            AIRCRAFT_RENTAL,
+                            /** Instruction fee */
+                            INSTRUCTION_FEE,
+                            /** Miscellaneous aviation products and services */
+                            MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES,
+                            /** Flight planning fees */
+                            FLIGHT_PLANNING_FEES,
+                            /** Weather fees */
+                            WEATHER_FEES,
+                            /** Charter fee */
+                            CHARTER_FEE,
+                            /** Aircraft ground hauling */
+                            AIRCRAFT_GROUND_HAULING,
+                            /** Communication fee */
+                            COMMUNICATION_FEE,
+                            /** Aircraft cleaning */
+                            AIRCRAFT_CLEANING,
+                            /** Cargo handling */
+                            CARGO_HANDLING,
+                            /** Aircraft accessories */
+                            AIRCRAFT_ACCESSORIES,
+                            /** Avionics */
+                            AVIONICS,
+                            /** Aircraft maintenance */
+                            AIRCRAFT_MAINTENANCE,
+                            /** Aircraft fuel additive */
+                            AIRCRAFT_FUEL_ADDITIVE,
+                            /** Catering */
+                            CATERING,
+                            /** General health and beauty care */
+                            GENERAL_HEALTH_BEAUTY_CARE,
+                            /** General grocery */
+                            GENERAL_GROCERY,
+                            /** Soda */
+                            SODA,
+                            /** Alcoholic beer */
+                            BEER_ALCOHOLIC,
+                            /** General dairy */
+                            GENERAL_DAIRY,
+                            /** Miscellaneous */
+                            MISCELLANEOUS,
+                            /** Sales tax */
+                            SALES_TAX,
+                            /** Storage */
+                            STORAGE,
+                            /** Aircraft ground power unit */
+                            AIRCRAFT_GROUND_POWER_UNIT,
+                            /** Aircraft labor */
+                            AIRCRAFT_LABOR,
+                            /** Aircraft work order */
+                            AIRCRAFT_WORK_ORDER,
+                            /** Aircraft service */
+                            AIRCRAFT_SERVICE,
+                            /** Transportation */
+                            TRANSPORTATION,
+                            /** Flight plans and weather brief */
+                            FLIGHT_PLANS_WEATHER_BRIEF,
+                            /** Pilot supplies */
+                            PILOT_SUPPLIES,
+                            /** Aircraft parking fees */
+                            AIRCRAFT_PARKING_FEES,
+                            /** Aircraft tie down fees */
+                            AIRCRAFT_TIE_DOWN_FEES,
+                            /** Aircraft sanitation fees */
+                            AIRCRAFT_SANITATION_FEES,
+                            /** Aircraft parts */
+                            AIRCRAFT_PARTS,
+                            /** Oxygen */
+                            OXYGEN,
+                            /** De-fuel */
+                            DE_FUEL,
+                            /** Re-service */
+                            RE_SERVICE,
+                            /** Static dissipater additive */
+                            STATIC_DISSIPATER_ADDITIVE,
+                            /** Corrosion inhibitor */
+                            CORROSION_INHIBITOR,
+                            /** Airport fees */
+                            AIRPORT_FEES,
+                            /** Overtime fees */
+                            OVERTIME_FEES,
+                            /** IT bladder */
+                            IT_BLADDER,
+                            /** Ground equipment service fees */
+                            GROUND_EQUIPMENT_SERVICE_FEES,
+                            /** Secure fees */
+                            SECURE_FEES,
+                            /** Flow fee */
+                            FLOW_FEE,
+                            /** General automotive merchandise */
+                            GENERAL_AUTOMOTIVE_MERCHANDISE,
+                            /** Oil filter */
+                            OIL_FILTER,
+                            /** Work order */
+                            WORK_ORDER,
+                            /** Antifreeze */
+                            ANTI_FREEZE,
+                            /** Washer fluid */
+                            WASHER_FLUID,
+                            /** Brake fluid */
+                            BRAKE_FLUID,
+                            /** Federal excise tax on tires */
+                            FEDERAL_EXCISE_TAX_TIRES,
+                            /** Tire rotation */
+                            TIRE_ROTATION,
+                            /** Lube */
+                            LUBE,
+                            /** Inspection */
+                            INSPECTION,
+                            /** Labor */
+                            LABOR,
+                            /** Towing */
+                            TOWING,
+                            /** Road service */
+                            ROAD_SERVICE,
+                            /** Vehicle parts */
+                            VEHICLE_PARTS,
+                            /** Preventative maintenance */
+                            PREVENTATIVE_MAINTENANCE,
+                            /** Air conditioning service */
+                            AIR_CONDITIONING_SERVICE,
+                            /** Exhaust service */
+                            EXHAUST_SERVICE,
+                            /** Body work */
+                            BODY_WORK,
+                            /** Synthetic oil */
+                            SYNTHETIC_OIL,
+                            /** Lamps */
+                            LAMPS,
+                            /** Wipers */
+                            WIPERS,
+                            /** Hoses */
+                            HOSES,
+                            /** Tire-related services, such as wheel balancing and valve stems */
+                            TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM,
+                            /** Service package */
+                            SERVICE_PACKAGE,
+                            /** Vehicle parking */
+                            VEHICLE_PARKING,
+                            /** Truck tank cleaning */
+                            TRUCK_TANK_CLEANING,
+                            /** Other lubricants */
+                            OTHER_LUBRICANTS,
+                            /** Injected vehicle fuel additives or treatment */
+                            VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED,
+                            /** Vehicle rental */
+                            VEHICLE_RENTAL,
+                            /** Air filter */
+                            AIR_FILTER,
+                            /** Vehicle preparation */
+                            VEHICLE_PREPARATION,
+                            /** Fuel system */
+                            FUEL_SYSTEM,
+                            /** Miscellaneous vehicle products and services */
+                            MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES,
+                            /** General dispensed beverage */
+                            GENERAL_DISPENSED_BEVERAGE,
+                            /** Hot dispensed beverages */
+                            HOT_DISPENSED_BEVERAGES,
+                            /** Cold dispensed beverages */
+                            COLD_DISPENSED_BEVERAGES,
+                            /** Frozen dispensed beverages */
+                            FROZEN_DISPENSED_BEVERAGES,
+                            /** Other dispensed beverages */
+                            OTHER_DISPENSED_BEVERAGES,
+                            /** General snacks */
+                            GENERAL_SNACKS,
+                            /** Salty snacks */
+                            SALTY_SNACKS,
+                            /** Alternative snacks */
+                            ALTERNATIVE_SNACKS,
+                            /** Packaged sweet snacks */
+                            SWEET_SNACKS_PACKAGED,
+                            /** General candy */
+                            GENERAL_CANDY,
+                            /** Fluid milk products */
+                            FLUID_MILK_PRODUCTS,
+                            /** Packaged ice cream and novelties */
+                            PACKAGED_ICE_CREAM_NOVELTIES,
+                            /** Other dairy */
+                            OTHER_DAIRY,
+                            /** Edible groceries */
+                            GROCERIES_EDIBLE,
+                            /** Non-edible groceries */
+                            GROCERIES_NON_EDIBLE,
+                            /** Perishable groceries */
+                            GROCERIES_PERISHABLE,
+                            /** Packaged bread */
+                            BREAD_PACKAGED,
+                            /** Frozen foods */
+                            FROZEN_FOODS,
+                            /** General alcohol */
+                            GENERAL_ALCOHOL,
+                            /** Non-alcoholic beer */
+                            BEER_NON_ALCOHOLIC,
+                            /** Wine */
+                            WINE,
+                            /** Liquor */
+                            LIQUOR,
+                            /** General deli */
+                            GENERAL_DELI,
+                            /** Packaged sandwiches and deli products */
+                            PACKAGED_SANDWICHES_DELI_PRODUCTS,
+                            /** Prepared foods */
+                            PREPARED_FOODS,
+                            /** Deli items */
+                            DELI_ITEMS,
+                            /** General food service */
+                            GENERAL_FOODSERVICE,
+                            /** General lottery */
+                            GENERAL_LOTTERY,
+                            /** Instant lottery */
+                            LOTTERY_INSTANT,
+                            /** Online lottery */
+                            LOTTERY_ONLINE,
+                            /** Other lottery */
+                            LOTTERY_OTHER,
+                            /** General money order */
+                            GENERAL_MONEY_ORDER,
+                            /** Vendor payment money order */
+                            MONEY_ORDER_VENDOR_PAYMENT,
+                            /** Payroll check money order */
+                            MONEY_ORDER_PAYROLL_CHECK,
+                            /** Gift certificate money order */
+                            MONEY_ORDER_GIFT_CERTIFICATE,
+                            /** Refund check money order */
+                            MONEY_ORDER_REFUND_CHECK,
+                            /** Official check money order */
+                            MONEY_ORDER_OFFICIAL_CHECK,
+                            /** Rebate check money order */
+                            MONEY_ORDER_REBATE_CHECK,
+                            /** Dividend check money order */
+                            MONEY_ORDER_DIVIDEND_CHECK,
+                            /** Utility check money order */
+                            MONEY_ORDER_UTILITY_CHECK,
+                            /** General store service */
+                            GENERAL_STORE_SERVICE,
+                            /** Home delivery */
+                            HOME_DELIVERY,
+                            /** Prepaid card purchase */
+                            PREPAID_CARDS_PURCHASE,
+                            /** Prepaid card activation or recharge */
+                            PREPAID_CARDS_ACTIVATION_RECHARGE,
+                            /** Membership or loyalty */
+                            MEMBERSHIP_LOYALTY,
+                            /** General publications */
+                            GENERAL_PUBLICATIONS,
+                            /** PIN activation of a prepaid card */
+                            PIN_ACTIVATE_PREPAID_CARD,
+                            /** PIN return of a prepaid card */
+                            PIN_RETURN_PREPAID_CARD,
+                            /** Enable device or handset unlock */
+                            ENABLE_DEVICE_HANDSET_UNLOCK,
+                            /** Disable device or handset lock */
+                            DISABLE_DEVICE_HANDSET_LOCK,
+                            /** Third-party prepaid card activation */
+                            THIRD_PARTY_PREPAID_CARD_ACTIVATE,
+                            /** Third-party prepaid card reload */
+                            THIRD_PARTY_PREPAID_CARD_RELOAD,
+                            /** Financial prepaid card activation */
+                            FINANCIAL_PREPAID_CARD_ACTIVATE,
+                            /** Financial prepaid card reload */
+                            FINANCIAL_PREPAID_CARD_RELOAD,
+                            /** Proprietary prepaid card activation */
+                            PROPRIETARY_PREPAID_CARD_ACTIVATE,
+                            /** Proprietary prepaid card reload */
+                            PROPRIETARY_PREPAID_CARD_RELOAD,
+                            /** General purpose card activation */
+                            GENERAL_PURPOSE_ACTIVATE,
+                            /** General purpose card reload */
+                            GENERAL_PURPOSE_RELOAD,
+                            /** Real-time recharge */
+                            REAL_TIME_RECHARGE,
+                            /** Wireless real-time recharge */
+                            WIRELESS_REAL_TIME_RECHARGE,
+                            /** Single payee bill pay */
+                            SINGLE_PAYEE_BILL_PAY,
+                            /** Multiple payee bill pay */
+                            MULTIPLE_PAYEE_BILL_PAY,
+                            /** Packaged diesel exhaust fluid */
+                            PACKAGED_DIESEL_EXHAUST_FLUID,
+                            /** Packaged B99 biodiesel */
+                            PACKAGED_B99,
+                            /** Packaged B100 biodiesel */
+                            PACKAGED_B100,
+                            /** Packaged additive */
+                            PACKAGED_ADDITIVE,
+                            /** Packaged kerosene */
+                            PACKAGED_KEROSENE,
+                            /** Packaged propane */
+                            PACKAGED_PROPANE,
+                            /** Miscellaneous packaged fuels */
+                            MISCELLANEOUS_PACKAGED_FUELS,
+                            /** Marine service */
+                            MARINE_SERVICE,
+                            /** Marine labor */
+                            MARINE_LABOR,
+                            /** Marine work order */
+                            MARINE_WORK_ORDER,
+                            /** Launch fee */
+                            LAUNCH_FEE,
+                            /** Slip rental */
+                            SLIP_RENTAL,
+                            /** Miscellaneous marine products and services */
+                            MISCELLANEOUS_MARINE_PRODUCTS_SERVICES,
+                            /** Scales */
+                            SCALES,
+                            /** Shower */
+                            SHOWER,
+                            /** Tire repair */
+                            TIRE_REPAIR,
+                            /** Lodging */
+                            LODGING,
+                            /** Wash out */
+                            WASH_OUT,
+                            /** Trailer wash */
+                            TRAILER_WASH,
+                            /** Recreational vehicle dump fee */
+                            RECREATIONAL_VEHICLE_DUMP_FEE,
+                            /** Electric vehicle charging fee */
+                            ELECTRIC_VEHICLE_CHARGING_FEE,
+                            /** Electric vehicle battery exchanges */
+                            ELECTRIC_VEHICLE_BATTERY_EXCHANGES,
+                            /** Toll payments */
+                            TOLL_PAYMENTS,
+                            /** Self service car wash */
+                            SELF_SERVICE_CAR_WASH,
+                            /** Car care and detailing */
+                            CAR_CARE_DETAILING,
+                            /** Cannabidiol */
+                            CANNABIDIOL,
+                            /** Discount */
+                            DISCOUNT,
+                            /** Coupon */
+                            COUPON,
+                            /** Instant lottery pay out */
+                            LOTTERY_PAY_OUT_INSTANT,
+                            /** Online lottery pay out */
+                            LOTTERY_PAY_OUT_ONLINE,
+                            /** Other lottery pay out */
+                            LOTTERY_PAY_OUT_OTHER,
+                            /** Split tender */
+                            SPLIT_TENDER,
+                            /** Tax discount or forgiven tax */
+                            TAX_DISCOUNT_FORGIVEN,
+                            /** Local discount */
+                            LOCAL_DISCOUNT,
+                            /** Point-of-sale loyalty reserved discount */
+                            POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT,
+                            /** Bottle deposit refund */
+                            BOTTLE_DEPOSIT_REFUND,
+                            /** Miscellaneous negative administrative item */
+                            MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE,
+                            /** Tax */
+                            TAX,
+                            /** Cash back */
+                            CASH_BACK,
+                            /** Cash back fee */
+                            CASH_BACK_FEE,
+                            /** Fee */
+                            FEE,
+                            /** Miscellaneous aviation tax */
+                            MISCELLANEOUS_AVIATION_TAX,
+                            /**
+                             * Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added
+                             * tax
+                             */
+                            CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX,
+                            /**
+                             * Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                             */
+                            CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX,
+                            /** Canadian SWT rate */
+                            SWT_RATE_CANADIAN,
+                            /** Jet fuel federal excise tax */
+                            JET_FEDERAL_EXCISE_TAX,
+                            /** Aviation gasoline federal excise tax */
+                            AVIATION_GASOLINE_FEDERAL_EXCISE_TAX,
+                            /** Charity */
+                            CHARITY,
+                            /** Gratuity */
+                            GRATUITY,
+                            /** Bottle deposit */
+                            BOTTLE_DEPOSIT,
+                            /** Miscellaneous administrative item */
+                            MISCELLANEOUS_ADMINISTRATIVE,
+                            /** General merchandise */
+                            GENERAL_MERCHANDISE,
+                            /** General ice */
+                            GENERAL_ICE,
+                            /** General tobacco */
+                            GENERAL_TOBACCO,
+                            /** Cigarettes */
+                            CIGARETTES,
+                            /** Other tobacco */
+                            TOBACCO_OTHER,
+                            /** General packaged beverage */
+                            GENERAL_PACKAGED_BEVERAGE,
+                            /** Non-alcoholic packaged beverages */
+                            PACKAGED_BEVERAGES_NON_ALCOHOLIC,
+                            /** Packaged juice */
+                            PACKAGED_JUICE,
+                            /** Other packaged beverages */
+                            OTHER_PACKAGED_BEVERAGES,
+                            /** Unknown */
+                            UNKNOWN,
+                            /**
+                             * An enum member indicating that [NonFuelProductCode] was instantiated
+                             * with an unknown value.
+                             */
+                            _UNKNOWN,
+                        }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value, or
+                         * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                         *
+                         * Use the [known] method instead if you're certain the value is always
+                         * known or if you want to throw for the unknown case.
+                         */
+                        fun value(): Value =
+                            when (this) {
+                                MOTOR_OIL -> Value.MOTOR_OIL
+                                OIL_CHANGE -> Value.OIL_CHANGE
+                                ENGINE_SERVICE -> Value.ENGINE_SERVICE
+                                TRANSMISSION_SERVICE -> Value.TRANSMISSION_SERVICE
+                                BRAKE_SERVICE -> Value.BRAKE_SERVICE
+                                REPAIRS -> Value.REPAIRS
+                                TIRES_BATTERIES_AND_ACCESSORIES ->
+                                    Value.TIRES_BATTERIES_AND_ACCESSORIES
+                                TIRES -> Value.TIRES
+                                BATTERIES -> Value.BATTERIES
+                                VEHICLE_ACCESSORIES -> Value.VEHICLE_ACCESSORIES
+                                VEHICLE_GLASS -> Value.VEHICLE_GLASS
+                                CAR_WASH -> Value.CAR_WASH
+                                DE_ICING -> Value.DE_ICING
+                                AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT ->
+                                    Value.AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT
+                                HANGAR_FEE -> Value.HANGAR_FEE
+                                LANDING_FEE -> Value.LANDING_FEE
+                                RAMP_FEES -> Value.RAMP_FEES
+                                CALL_OUT_FEE -> Value.CALL_OUT_FEE
+                                AIRCRAFT_RENTAL -> Value.AIRCRAFT_RENTAL
+                                INSTRUCTION_FEE -> Value.INSTRUCTION_FEE
+                                MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES ->
+                                    Value.MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES
+                                FLIGHT_PLANNING_FEES -> Value.FLIGHT_PLANNING_FEES
+                                WEATHER_FEES -> Value.WEATHER_FEES
+                                CHARTER_FEE -> Value.CHARTER_FEE
+                                AIRCRAFT_GROUND_HAULING -> Value.AIRCRAFT_GROUND_HAULING
+                                COMMUNICATION_FEE -> Value.COMMUNICATION_FEE
+                                AIRCRAFT_CLEANING -> Value.AIRCRAFT_CLEANING
+                                CARGO_HANDLING -> Value.CARGO_HANDLING
+                                AIRCRAFT_ACCESSORIES -> Value.AIRCRAFT_ACCESSORIES
+                                AVIONICS -> Value.AVIONICS
+                                AIRCRAFT_MAINTENANCE -> Value.AIRCRAFT_MAINTENANCE
+                                AIRCRAFT_FUEL_ADDITIVE -> Value.AIRCRAFT_FUEL_ADDITIVE
+                                CATERING -> Value.CATERING
+                                GENERAL_HEALTH_BEAUTY_CARE -> Value.GENERAL_HEALTH_BEAUTY_CARE
+                                GENERAL_GROCERY -> Value.GENERAL_GROCERY
+                                SODA -> Value.SODA
+                                BEER_ALCOHOLIC -> Value.BEER_ALCOHOLIC
+                                GENERAL_DAIRY -> Value.GENERAL_DAIRY
+                                MISCELLANEOUS -> Value.MISCELLANEOUS
+                                SALES_TAX -> Value.SALES_TAX
+                                STORAGE -> Value.STORAGE
+                                AIRCRAFT_GROUND_POWER_UNIT -> Value.AIRCRAFT_GROUND_POWER_UNIT
+                                AIRCRAFT_LABOR -> Value.AIRCRAFT_LABOR
+                                AIRCRAFT_WORK_ORDER -> Value.AIRCRAFT_WORK_ORDER
+                                AIRCRAFT_SERVICE -> Value.AIRCRAFT_SERVICE
+                                TRANSPORTATION -> Value.TRANSPORTATION
+                                FLIGHT_PLANS_WEATHER_BRIEF -> Value.FLIGHT_PLANS_WEATHER_BRIEF
+                                PILOT_SUPPLIES -> Value.PILOT_SUPPLIES
+                                AIRCRAFT_PARKING_FEES -> Value.AIRCRAFT_PARKING_FEES
+                                AIRCRAFT_TIE_DOWN_FEES -> Value.AIRCRAFT_TIE_DOWN_FEES
+                                AIRCRAFT_SANITATION_FEES -> Value.AIRCRAFT_SANITATION_FEES
+                                AIRCRAFT_PARTS -> Value.AIRCRAFT_PARTS
+                                OXYGEN -> Value.OXYGEN
+                                DE_FUEL -> Value.DE_FUEL
+                                RE_SERVICE -> Value.RE_SERVICE
+                                STATIC_DISSIPATER_ADDITIVE -> Value.STATIC_DISSIPATER_ADDITIVE
+                                CORROSION_INHIBITOR -> Value.CORROSION_INHIBITOR
+                                AIRPORT_FEES -> Value.AIRPORT_FEES
+                                OVERTIME_FEES -> Value.OVERTIME_FEES
+                                IT_BLADDER -> Value.IT_BLADDER
+                                GROUND_EQUIPMENT_SERVICE_FEES -> Value.GROUND_EQUIPMENT_SERVICE_FEES
+                                SECURE_FEES -> Value.SECURE_FEES
+                                FLOW_FEE -> Value.FLOW_FEE
+                                GENERAL_AUTOMOTIVE_MERCHANDISE ->
+                                    Value.GENERAL_AUTOMOTIVE_MERCHANDISE
+                                OIL_FILTER -> Value.OIL_FILTER
+                                WORK_ORDER -> Value.WORK_ORDER
+                                ANTI_FREEZE -> Value.ANTI_FREEZE
+                                WASHER_FLUID -> Value.WASHER_FLUID
+                                BRAKE_FLUID -> Value.BRAKE_FLUID
+                                FEDERAL_EXCISE_TAX_TIRES -> Value.FEDERAL_EXCISE_TAX_TIRES
+                                TIRE_ROTATION -> Value.TIRE_ROTATION
+                                LUBE -> Value.LUBE
+                                INSPECTION -> Value.INSPECTION
+                                LABOR -> Value.LABOR
+                                TOWING -> Value.TOWING
+                                ROAD_SERVICE -> Value.ROAD_SERVICE
+                                VEHICLE_PARTS -> Value.VEHICLE_PARTS
+                                PREVENTATIVE_MAINTENANCE -> Value.PREVENTATIVE_MAINTENANCE
+                                AIR_CONDITIONING_SERVICE -> Value.AIR_CONDITIONING_SERVICE
+                                EXHAUST_SERVICE -> Value.EXHAUST_SERVICE
+                                BODY_WORK -> Value.BODY_WORK
+                                SYNTHETIC_OIL -> Value.SYNTHETIC_OIL
+                                LAMPS -> Value.LAMPS
+                                WIPERS -> Value.WIPERS
+                                HOSES -> Value.HOSES
+                                TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM ->
+                                    Value.TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM
+                                SERVICE_PACKAGE -> Value.SERVICE_PACKAGE
+                                VEHICLE_PARKING -> Value.VEHICLE_PARKING
+                                TRUCK_TANK_CLEANING -> Value.TRUCK_TANK_CLEANING
+                                OTHER_LUBRICANTS -> Value.OTHER_LUBRICANTS
+                                VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED ->
+                                    Value.VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED
+                                VEHICLE_RENTAL -> Value.VEHICLE_RENTAL
+                                AIR_FILTER -> Value.AIR_FILTER
+                                VEHICLE_PREPARATION -> Value.VEHICLE_PREPARATION
+                                FUEL_SYSTEM -> Value.FUEL_SYSTEM
+                                MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES ->
+                                    Value.MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES
+                                GENERAL_DISPENSED_BEVERAGE -> Value.GENERAL_DISPENSED_BEVERAGE
+                                HOT_DISPENSED_BEVERAGES -> Value.HOT_DISPENSED_BEVERAGES
+                                COLD_DISPENSED_BEVERAGES -> Value.COLD_DISPENSED_BEVERAGES
+                                FROZEN_DISPENSED_BEVERAGES -> Value.FROZEN_DISPENSED_BEVERAGES
+                                OTHER_DISPENSED_BEVERAGES -> Value.OTHER_DISPENSED_BEVERAGES
+                                GENERAL_SNACKS -> Value.GENERAL_SNACKS
+                                SALTY_SNACKS -> Value.SALTY_SNACKS
+                                ALTERNATIVE_SNACKS -> Value.ALTERNATIVE_SNACKS
+                                SWEET_SNACKS_PACKAGED -> Value.SWEET_SNACKS_PACKAGED
+                                GENERAL_CANDY -> Value.GENERAL_CANDY
+                                FLUID_MILK_PRODUCTS -> Value.FLUID_MILK_PRODUCTS
+                                PACKAGED_ICE_CREAM_NOVELTIES -> Value.PACKAGED_ICE_CREAM_NOVELTIES
+                                OTHER_DAIRY -> Value.OTHER_DAIRY
+                                GROCERIES_EDIBLE -> Value.GROCERIES_EDIBLE
+                                GROCERIES_NON_EDIBLE -> Value.GROCERIES_NON_EDIBLE
+                                GROCERIES_PERISHABLE -> Value.GROCERIES_PERISHABLE
+                                BREAD_PACKAGED -> Value.BREAD_PACKAGED
+                                FROZEN_FOODS -> Value.FROZEN_FOODS
+                                GENERAL_ALCOHOL -> Value.GENERAL_ALCOHOL
+                                BEER_NON_ALCOHOLIC -> Value.BEER_NON_ALCOHOLIC
+                                WINE -> Value.WINE
+                                LIQUOR -> Value.LIQUOR
+                                GENERAL_DELI -> Value.GENERAL_DELI
+                                PACKAGED_SANDWICHES_DELI_PRODUCTS ->
+                                    Value.PACKAGED_SANDWICHES_DELI_PRODUCTS
+                                PREPARED_FOODS -> Value.PREPARED_FOODS
+                                DELI_ITEMS -> Value.DELI_ITEMS
+                                GENERAL_FOODSERVICE -> Value.GENERAL_FOODSERVICE
+                                GENERAL_LOTTERY -> Value.GENERAL_LOTTERY
+                                LOTTERY_INSTANT -> Value.LOTTERY_INSTANT
+                                LOTTERY_ONLINE -> Value.LOTTERY_ONLINE
+                                LOTTERY_OTHER -> Value.LOTTERY_OTHER
+                                GENERAL_MONEY_ORDER -> Value.GENERAL_MONEY_ORDER
+                                MONEY_ORDER_VENDOR_PAYMENT -> Value.MONEY_ORDER_VENDOR_PAYMENT
+                                MONEY_ORDER_PAYROLL_CHECK -> Value.MONEY_ORDER_PAYROLL_CHECK
+                                MONEY_ORDER_GIFT_CERTIFICATE -> Value.MONEY_ORDER_GIFT_CERTIFICATE
+                                MONEY_ORDER_REFUND_CHECK -> Value.MONEY_ORDER_REFUND_CHECK
+                                MONEY_ORDER_OFFICIAL_CHECK -> Value.MONEY_ORDER_OFFICIAL_CHECK
+                                MONEY_ORDER_REBATE_CHECK -> Value.MONEY_ORDER_REBATE_CHECK
+                                MONEY_ORDER_DIVIDEND_CHECK -> Value.MONEY_ORDER_DIVIDEND_CHECK
+                                MONEY_ORDER_UTILITY_CHECK -> Value.MONEY_ORDER_UTILITY_CHECK
+                                GENERAL_STORE_SERVICE -> Value.GENERAL_STORE_SERVICE
+                                HOME_DELIVERY -> Value.HOME_DELIVERY
+                                PREPAID_CARDS_PURCHASE -> Value.PREPAID_CARDS_PURCHASE
+                                PREPAID_CARDS_ACTIVATION_RECHARGE ->
+                                    Value.PREPAID_CARDS_ACTIVATION_RECHARGE
+                                MEMBERSHIP_LOYALTY -> Value.MEMBERSHIP_LOYALTY
+                                GENERAL_PUBLICATIONS -> Value.GENERAL_PUBLICATIONS
+                                PIN_ACTIVATE_PREPAID_CARD -> Value.PIN_ACTIVATE_PREPAID_CARD
+                                PIN_RETURN_PREPAID_CARD -> Value.PIN_RETURN_PREPAID_CARD
+                                ENABLE_DEVICE_HANDSET_UNLOCK -> Value.ENABLE_DEVICE_HANDSET_UNLOCK
+                                DISABLE_DEVICE_HANDSET_LOCK -> Value.DISABLE_DEVICE_HANDSET_LOCK
+                                THIRD_PARTY_PREPAID_CARD_ACTIVATE ->
+                                    Value.THIRD_PARTY_PREPAID_CARD_ACTIVATE
+                                THIRD_PARTY_PREPAID_CARD_RELOAD ->
+                                    Value.THIRD_PARTY_PREPAID_CARD_RELOAD
+                                FINANCIAL_PREPAID_CARD_ACTIVATE ->
+                                    Value.FINANCIAL_PREPAID_CARD_ACTIVATE
+                                FINANCIAL_PREPAID_CARD_RELOAD -> Value.FINANCIAL_PREPAID_CARD_RELOAD
+                                PROPRIETARY_PREPAID_CARD_ACTIVATE ->
+                                    Value.PROPRIETARY_PREPAID_CARD_ACTIVATE
+                                PROPRIETARY_PREPAID_CARD_RELOAD ->
+                                    Value.PROPRIETARY_PREPAID_CARD_RELOAD
+                                GENERAL_PURPOSE_ACTIVATE -> Value.GENERAL_PURPOSE_ACTIVATE
+                                GENERAL_PURPOSE_RELOAD -> Value.GENERAL_PURPOSE_RELOAD
+                                REAL_TIME_RECHARGE -> Value.REAL_TIME_RECHARGE
+                                WIRELESS_REAL_TIME_RECHARGE -> Value.WIRELESS_REAL_TIME_RECHARGE
+                                SINGLE_PAYEE_BILL_PAY -> Value.SINGLE_PAYEE_BILL_PAY
+                                MULTIPLE_PAYEE_BILL_PAY -> Value.MULTIPLE_PAYEE_BILL_PAY
+                                PACKAGED_DIESEL_EXHAUST_FLUID -> Value.PACKAGED_DIESEL_EXHAUST_FLUID
+                                PACKAGED_B99 -> Value.PACKAGED_B99
+                                PACKAGED_B100 -> Value.PACKAGED_B100
+                                PACKAGED_ADDITIVE -> Value.PACKAGED_ADDITIVE
+                                PACKAGED_KEROSENE -> Value.PACKAGED_KEROSENE
+                                PACKAGED_PROPANE -> Value.PACKAGED_PROPANE
+                                MISCELLANEOUS_PACKAGED_FUELS -> Value.MISCELLANEOUS_PACKAGED_FUELS
+                                MARINE_SERVICE -> Value.MARINE_SERVICE
+                                MARINE_LABOR -> Value.MARINE_LABOR
+                                MARINE_WORK_ORDER -> Value.MARINE_WORK_ORDER
+                                LAUNCH_FEE -> Value.LAUNCH_FEE
+                                SLIP_RENTAL -> Value.SLIP_RENTAL
+                                MISCELLANEOUS_MARINE_PRODUCTS_SERVICES ->
+                                    Value.MISCELLANEOUS_MARINE_PRODUCTS_SERVICES
+                                SCALES -> Value.SCALES
+                                SHOWER -> Value.SHOWER
+                                TIRE_REPAIR -> Value.TIRE_REPAIR
+                                LODGING -> Value.LODGING
+                                WASH_OUT -> Value.WASH_OUT
+                                TRAILER_WASH -> Value.TRAILER_WASH
+                                RECREATIONAL_VEHICLE_DUMP_FEE -> Value.RECREATIONAL_VEHICLE_DUMP_FEE
+                                ELECTRIC_VEHICLE_CHARGING_FEE -> Value.ELECTRIC_VEHICLE_CHARGING_FEE
+                                ELECTRIC_VEHICLE_BATTERY_EXCHANGES ->
+                                    Value.ELECTRIC_VEHICLE_BATTERY_EXCHANGES
+                                TOLL_PAYMENTS -> Value.TOLL_PAYMENTS
+                                SELF_SERVICE_CAR_WASH -> Value.SELF_SERVICE_CAR_WASH
+                                CAR_CARE_DETAILING -> Value.CAR_CARE_DETAILING
+                                CANNABIDIOL -> Value.CANNABIDIOL
+                                DISCOUNT -> Value.DISCOUNT
+                                COUPON -> Value.COUPON
+                                LOTTERY_PAY_OUT_INSTANT -> Value.LOTTERY_PAY_OUT_INSTANT
+                                LOTTERY_PAY_OUT_ONLINE -> Value.LOTTERY_PAY_OUT_ONLINE
+                                LOTTERY_PAY_OUT_OTHER -> Value.LOTTERY_PAY_OUT_OTHER
+                                SPLIT_TENDER -> Value.SPLIT_TENDER
+                                TAX_DISCOUNT_FORGIVEN -> Value.TAX_DISCOUNT_FORGIVEN
+                                LOCAL_DISCOUNT -> Value.LOCAL_DISCOUNT
+                                POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT ->
+                                    Value.POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT
+                                BOTTLE_DEPOSIT_REFUND -> Value.BOTTLE_DEPOSIT_REFUND
+                                MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE ->
+                                    Value.MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE
+                                TAX -> Value.TAX
+                                CASH_BACK -> Value.CASH_BACK
+                                CASH_BACK_FEE -> Value.CASH_BACK_FEE
+                                FEE -> Value.FEE
+                                MISCELLANEOUS_AVIATION_TAX -> Value.MISCELLANEOUS_AVIATION_TAX
+                                CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX ->
+                                    Value
+                                        .CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX
+                                CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX ->
+                                    Value
+                                        .CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX
+                                SWT_RATE_CANADIAN -> Value.SWT_RATE_CANADIAN
+                                JET_FEDERAL_EXCISE_TAX -> Value.JET_FEDERAL_EXCISE_TAX
+                                AVIATION_GASOLINE_FEDERAL_EXCISE_TAX ->
+                                    Value.AVIATION_GASOLINE_FEDERAL_EXCISE_TAX
+                                CHARITY -> Value.CHARITY
+                                GRATUITY -> Value.GRATUITY
+                                BOTTLE_DEPOSIT -> Value.BOTTLE_DEPOSIT
+                                MISCELLANEOUS_ADMINISTRATIVE -> Value.MISCELLANEOUS_ADMINISTRATIVE
+                                GENERAL_MERCHANDISE -> Value.GENERAL_MERCHANDISE
+                                GENERAL_ICE -> Value.GENERAL_ICE
+                                GENERAL_TOBACCO -> Value.GENERAL_TOBACCO
+                                CIGARETTES -> Value.CIGARETTES
+                                TOBACCO_OTHER -> Value.TOBACCO_OTHER
+                                GENERAL_PACKAGED_BEVERAGE -> Value.GENERAL_PACKAGED_BEVERAGE
+                                PACKAGED_BEVERAGES_NON_ALCOHOLIC ->
+                                    Value.PACKAGED_BEVERAGES_NON_ALCOHOLIC
+                                PACKAGED_JUICE -> Value.PACKAGED_JUICE
+                                OTHER_PACKAGED_BEVERAGES -> Value.OTHER_PACKAGED_BEVERAGES
+                                UNKNOWN -> Value.UNKNOWN
+                                else -> Value._UNKNOWN
+                            }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value.
+                         *
+                         * Use the [value] method instead if you're uncertain the value is always
+                         * known and don't want to throw for the unknown case.
+                         *
+                         * @throws IncreaseInvalidDataException if this class instance's value is a
+                         *   not a known member.
+                         */
+                        fun known(): Known =
+                            when (this) {
+                                MOTOR_OIL -> Known.MOTOR_OIL
+                                OIL_CHANGE -> Known.OIL_CHANGE
+                                ENGINE_SERVICE -> Known.ENGINE_SERVICE
+                                TRANSMISSION_SERVICE -> Known.TRANSMISSION_SERVICE
+                                BRAKE_SERVICE -> Known.BRAKE_SERVICE
+                                REPAIRS -> Known.REPAIRS
+                                TIRES_BATTERIES_AND_ACCESSORIES ->
+                                    Known.TIRES_BATTERIES_AND_ACCESSORIES
+                                TIRES -> Known.TIRES
+                                BATTERIES -> Known.BATTERIES
+                                VEHICLE_ACCESSORIES -> Known.VEHICLE_ACCESSORIES
+                                VEHICLE_GLASS -> Known.VEHICLE_GLASS
+                                CAR_WASH -> Known.CAR_WASH
+                                DE_ICING -> Known.DE_ICING
+                                AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT ->
+                                    Known.AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT
+                                HANGAR_FEE -> Known.HANGAR_FEE
+                                LANDING_FEE -> Known.LANDING_FEE
+                                RAMP_FEES -> Known.RAMP_FEES
+                                CALL_OUT_FEE -> Known.CALL_OUT_FEE
+                                AIRCRAFT_RENTAL -> Known.AIRCRAFT_RENTAL
+                                INSTRUCTION_FEE -> Known.INSTRUCTION_FEE
+                                MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES ->
+                                    Known.MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES
+                                FLIGHT_PLANNING_FEES -> Known.FLIGHT_PLANNING_FEES
+                                WEATHER_FEES -> Known.WEATHER_FEES
+                                CHARTER_FEE -> Known.CHARTER_FEE
+                                AIRCRAFT_GROUND_HAULING -> Known.AIRCRAFT_GROUND_HAULING
+                                COMMUNICATION_FEE -> Known.COMMUNICATION_FEE
+                                AIRCRAFT_CLEANING -> Known.AIRCRAFT_CLEANING
+                                CARGO_HANDLING -> Known.CARGO_HANDLING
+                                AIRCRAFT_ACCESSORIES -> Known.AIRCRAFT_ACCESSORIES
+                                AVIONICS -> Known.AVIONICS
+                                AIRCRAFT_MAINTENANCE -> Known.AIRCRAFT_MAINTENANCE
+                                AIRCRAFT_FUEL_ADDITIVE -> Known.AIRCRAFT_FUEL_ADDITIVE
+                                CATERING -> Known.CATERING
+                                GENERAL_HEALTH_BEAUTY_CARE -> Known.GENERAL_HEALTH_BEAUTY_CARE
+                                GENERAL_GROCERY -> Known.GENERAL_GROCERY
+                                SODA -> Known.SODA
+                                BEER_ALCOHOLIC -> Known.BEER_ALCOHOLIC
+                                GENERAL_DAIRY -> Known.GENERAL_DAIRY
+                                MISCELLANEOUS -> Known.MISCELLANEOUS
+                                SALES_TAX -> Known.SALES_TAX
+                                STORAGE -> Known.STORAGE
+                                AIRCRAFT_GROUND_POWER_UNIT -> Known.AIRCRAFT_GROUND_POWER_UNIT
+                                AIRCRAFT_LABOR -> Known.AIRCRAFT_LABOR
+                                AIRCRAFT_WORK_ORDER -> Known.AIRCRAFT_WORK_ORDER
+                                AIRCRAFT_SERVICE -> Known.AIRCRAFT_SERVICE
+                                TRANSPORTATION -> Known.TRANSPORTATION
+                                FLIGHT_PLANS_WEATHER_BRIEF -> Known.FLIGHT_PLANS_WEATHER_BRIEF
+                                PILOT_SUPPLIES -> Known.PILOT_SUPPLIES
+                                AIRCRAFT_PARKING_FEES -> Known.AIRCRAFT_PARKING_FEES
+                                AIRCRAFT_TIE_DOWN_FEES -> Known.AIRCRAFT_TIE_DOWN_FEES
+                                AIRCRAFT_SANITATION_FEES -> Known.AIRCRAFT_SANITATION_FEES
+                                AIRCRAFT_PARTS -> Known.AIRCRAFT_PARTS
+                                OXYGEN -> Known.OXYGEN
+                                DE_FUEL -> Known.DE_FUEL
+                                RE_SERVICE -> Known.RE_SERVICE
+                                STATIC_DISSIPATER_ADDITIVE -> Known.STATIC_DISSIPATER_ADDITIVE
+                                CORROSION_INHIBITOR -> Known.CORROSION_INHIBITOR
+                                AIRPORT_FEES -> Known.AIRPORT_FEES
+                                OVERTIME_FEES -> Known.OVERTIME_FEES
+                                IT_BLADDER -> Known.IT_BLADDER
+                                GROUND_EQUIPMENT_SERVICE_FEES -> Known.GROUND_EQUIPMENT_SERVICE_FEES
+                                SECURE_FEES -> Known.SECURE_FEES
+                                FLOW_FEE -> Known.FLOW_FEE
+                                GENERAL_AUTOMOTIVE_MERCHANDISE ->
+                                    Known.GENERAL_AUTOMOTIVE_MERCHANDISE
+                                OIL_FILTER -> Known.OIL_FILTER
+                                WORK_ORDER -> Known.WORK_ORDER
+                                ANTI_FREEZE -> Known.ANTI_FREEZE
+                                WASHER_FLUID -> Known.WASHER_FLUID
+                                BRAKE_FLUID -> Known.BRAKE_FLUID
+                                FEDERAL_EXCISE_TAX_TIRES -> Known.FEDERAL_EXCISE_TAX_TIRES
+                                TIRE_ROTATION -> Known.TIRE_ROTATION
+                                LUBE -> Known.LUBE
+                                INSPECTION -> Known.INSPECTION
+                                LABOR -> Known.LABOR
+                                TOWING -> Known.TOWING
+                                ROAD_SERVICE -> Known.ROAD_SERVICE
+                                VEHICLE_PARTS -> Known.VEHICLE_PARTS
+                                PREVENTATIVE_MAINTENANCE -> Known.PREVENTATIVE_MAINTENANCE
+                                AIR_CONDITIONING_SERVICE -> Known.AIR_CONDITIONING_SERVICE
+                                EXHAUST_SERVICE -> Known.EXHAUST_SERVICE
+                                BODY_WORK -> Known.BODY_WORK
+                                SYNTHETIC_OIL -> Known.SYNTHETIC_OIL
+                                LAMPS -> Known.LAMPS
+                                WIPERS -> Known.WIPERS
+                                HOSES -> Known.HOSES
+                                TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM ->
+                                    Known.TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM
+                                SERVICE_PACKAGE -> Known.SERVICE_PACKAGE
+                                VEHICLE_PARKING -> Known.VEHICLE_PARKING
+                                TRUCK_TANK_CLEANING -> Known.TRUCK_TANK_CLEANING
+                                OTHER_LUBRICANTS -> Known.OTHER_LUBRICANTS
+                                VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED ->
+                                    Known.VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED
+                                VEHICLE_RENTAL -> Known.VEHICLE_RENTAL
+                                AIR_FILTER -> Known.AIR_FILTER
+                                VEHICLE_PREPARATION -> Known.VEHICLE_PREPARATION
+                                FUEL_SYSTEM -> Known.FUEL_SYSTEM
+                                MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES ->
+                                    Known.MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES
+                                GENERAL_DISPENSED_BEVERAGE -> Known.GENERAL_DISPENSED_BEVERAGE
+                                HOT_DISPENSED_BEVERAGES -> Known.HOT_DISPENSED_BEVERAGES
+                                COLD_DISPENSED_BEVERAGES -> Known.COLD_DISPENSED_BEVERAGES
+                                FROZEN_DISPENSED_BEVERAGES -> Known.FROZEN_DISPENSED_BEVERAGES
+                                OTHER_DISPENSED_BEVERAGES -> Known.OTHER_DISPENSED_BEVERAGES
+                                GENERAL_SNACKS -> Known.GENERAL_SNACKS
+                                SALTY_SNACKS -> Known.SALTY_SNACKS
+                                ALTERNATIVE_SNACKS -> Known.ALTERNATIVE_SNACKS
+                                SWEET_SNACKS_PACKAGED -> Known.SWEET_SNACKS_PACKAGED
+                                GENERAL_CANDY -> Known.GENERAL_CANDY
+                                FLUID_MILK_PRODUCTS -> Known.FLUID_MILK_PRODUCTS
+                                PACKAGED_ICE_CREAM_NOVELTIES -> Known.PACKAGED_ICE_CREAM_NOVELTIES
+                                OTHER_DAIRY -> Known.OTHER_DAIRY
+                                GROCERIES_EDIBLE -> Known.GROCERIES_EDIBLE
+                                GROCERIES_NON_EDIBLE -> Known.GROCERIES_NON_EDIBLE
+                                GROCERIES_PERISHABLE -> Known.GROCERIES_PERISHABLE
+                                BREAD_PACKAGED -> Known.BREAD_PACKAGED
+                                FROZEN_FOODS -> Known.FROZEN_FOODS
+                                GENERAL_ALCOHOL -> Known.GENERAL_ALCOHOL
+                                BEER_NON_ALCOHOLIC -> Known.BEER_NON_ALCOHOLIC
+                                WINE -> Known.WINE
+                                LIQUOR -> Known.LIQUOR
+                                GENERAL_DELI -> Known.GENERAL_DELI
+                                PACKAGED_SANDWICHES_DELI_PRODUCTS ->
+                                    Known.PACKAGED_SANDWICHES_DELI_PRODUCTS
+                                PREPARED_FOODS -> Known.PREPARED_FOODS
+                                DELI_ITEMS -> Known.DELI_ITEMS
+                                GENERAL_FOODSERVICE -> Known.GENERAL_FOODSERVICE
+                                GENERAL_LOTTERY -> Known.GENERAL_LOTTERY
+                                LOTTERY_INSTANT -> Known.LOTTERY_INSTANT
+                                LOTTERY_ONLINE -> Known.LOTTERY_ONLINE
+                                LOTTERY_OTHER -> Known.LOTTERY_OTHER
+                                GENERAL_MONEY_ORDER -> Known.GENERAL_MONEY_ORDER
+                                MONEY_ORDER_VENDOR_PAYMENT -> Known.MONEY_ORDER_VENDOR_PAYMENT
+                                MONEY_ORDER_PAYROLL_CHECK -> Known.MONEY_ORDER_PAYROLL_CHECK
+                                MONEY_ORDER_GIFT_CERTIFICATE -> Known.MONEY_ORDER_GIFT_CERTIFICATE
+                                MONEY_ORDER_REFUND_CHECK -> Known.MONEY_ORDER_REFUND_CHECK
+                                MONEY_ORDER_OFFICIAL_CHECK -> Known.MONEY_ORDER_OFFICIAL_CHECK
+                                MONEY_ORDER_REBATE_CHECK -> Known.MONEY_ORDER_REBATE_CHECK
+                                MONEY_ORDER_DIVIDEND_CHECK -> Known.MONEY_ORDER_DIVIDEND_CHECK
+                                MONEY_ORDER_UTILITY_CHECK -> Known.MONEY_ORDER_UTILITY_CHECK
+                                GENERAL_STORE_SERVICE -> Known.GENERAL_STORE_SERVICE
+                                HOME_DELIVERY -> Known.HOME_DELIVERY
+                                PREPAID_CARDS_PURCHASE -> Known.PREPAID_CARDS_PURCHASE
+                                PREPAID_CARDS_ACTIVATION_RECHARGE ->
+                                    Known.PREPAID_CARDS_ACTIVATION_RECHARGE
+                                MEMBERSHIP_LOYALTY -> Known.MEMBERSHIP_LOYALTY
+                                GENERAL_PUBLICATIONS -> Known.GENERAL_PUBLICATIONS
+                                PIN_ACTIVATE_PREPAID_CARD -> Known.PIN_ACTIVATE_PREPAID_CARD
+                                PIN_RETURN_PREPAID_CARD -> Known.PIN_RETURN_PREPAID_CARD
+                                ENABLE_DEVICE_HANDSET_UNLOCK -> Known.ENABLE_DEVICE_HANDSET_UNLOCK
+                                DISABLE_DEVICE_HANDSET_LOCK -> Known.DISABLE_DEVICE_HANDSET_LOCK
+                                THIRD_PARTY_PREPAID_CARD_ACTIVATE ->
+                                    Known.THIRD_PARTY_PREPAID_CARD_ACTIVATE
+                                THIRD_PARTY_PREPAID_CARD_RELOAD ->
+                                    Known.THIRD_PARTY_PREPAID_CARD_RELOAD
+                                FINANCIAL_PREPAID_CARD_ACTIVATE ->
+                                    Known.FINANCIAL_PREPAID_CARD_ACTIVATE
+                                FINANCIAL_PREPAID_CARD_RELOAD -> Known.FINANCIAL_PREPAID_CARD_RELOAD
+                                PROPRIETARY_PREPAID_CARD_ACTIVATE ->
+                                    Known.PROPRIETARY_PREPAID_CARD_ACTIVATE
+                                PROPRIETARY_PREPAID_CARD_RELOAD ->
+                                    Known.PROPRIETARY_PREPAID_CARD_RELOAD
+                                GENERAL_PURPOSE_ACTIVATE -> Known.GENERAL_PURPOSE_ACTIVATE
+                                GENERAL_PURPOSE_RELOAD -> Known.GENERAL_PURPOSE_RELOAD
+                                REAL_TIME_RECHARGE -> Known.REAL_TIME_RECHARGE
+                                WIRELESS_REAL_TIME_RECHARGE -> Known.WIRELESS_REAL_TIME_RECHARGE
+                                SINGLE_PAYEE_BILL_PAY -> Known.SINGLE_PAYEE_BILL_PAY
+                                MULTIPLE_PAYEE_BILL_PAY -> Known.MULTIPLE_PAYEE_BILL_PAY
+                                PACKAGED_DIESEL_EXHAUST_FLUID -> Known.PACKAGED_DIESEL_EXHAUST_FLUID
+                                PACKAGED_B99 -> Known.PACKAGED_B99
+                                PACKAGED_B100 -> Known.PACKAGED_B100
+                                PACKAGED_ADDITIVE -> Known.PACKAGED_ADDITIVE
+                                PACKAGED_KEROSENE -> Known.PACKAGED_KEROSENE
+                                PACKAGED_PROPANE -> Known.PACKAGED_PROPANE
+                                MISCELLANEOUS_PACKAGED_FUELS -> Known.MISCELLANEOUS_PACKAGED_FUELS
+                                MARINE_SERVICE -> Known.MARINE_SERVICE
+                                MARINE_LABOR -> Known.MARINE_LABOR
+                                MARINE_WORK_ORDER -> Known.MARINE_WORK_ORDER
+                                LAUNCH_FEE -> Known.LAUNCH_FEE
+                                SLIP_RENTAL -> Known.SLIP_RENTAL
+                                MISCELLANEOUS_MARINE_PRODUCTS_SERVICES ->
+                                    Known.MISCELLANEOUS_MARINE_PRODUCTS_SERVICES
+                                SCALES -> Known.SCALES
+                                SHOWER -> Known.SHOWER
+                                TIRE_REPAIR -> Known.TIRE_REPAIR
+                                LODGING -> Known.LODGING
+                                WASH_OUT -> Known.WASH_OUT
+                                TRAILER_WASH -> Known.TRAILER_WASH
+                                RECREATIONAL_VEHICLE_DUMP_FEE -> Known.RECREATIONAL_VEHICLE_DUMP_FEE
+                                ELECTRIC_VEHICLE_CHARGING_FEE -> Known.ELECTRIC_VEHICLE_CHARGING_FEE
+                                ELECTRIC_VEHICLE_BATTERY_EXCHANGES ->
+                                    Known.ELECTRIC_VEHICLE_BATTERY_EXCHANGES
+                                TOLL_PAYMENTS -> Known.TOLL_PAYMENTS
+                                SELF_SERVICE_CAR_WASH -> Known.SELF_SERVICE_CAR_WASH
+                                CAR_CARE_DETAILING -> Known.CAR_CARE_DETAILING
+                                CANNABIDIOL -> Known.CANNABIDIOL
+                                DISCOUNT -> Known.DISCOUNT
+                                COUPON -> Known.COUPON
+                                LOTTERY_PAY_OUT_INSTANT -> Known.LOTTERY_PAY_OUT_INSTANT
+                                LOTTERY_PAY_OUT_ONLINE -> Known.LOTTERY_PAY_OUT_ONLINE
+                                LOTTERY_PAY_OUT_OTHER -> Known.LOTTERY_PAY_OUT_OTHER
+                                SPLIT_TENDER -> Known.SPLIT_TENDER
+                                TAX_DISCOUNT_FORGIVEN -> Known.TAX_DISCOUNT_FORGIVEN
+                                LOCAL_DISCOUNT -> Known.LOCAL_DISCOUNT
+                                POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT ->
+                                    Known.POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT
+                                BOTTLE_DEPOSIT_REFUND -> Known.BOTTLE_DEPOSIT_REFUND
+                                MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE ->
+                                    Known.MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE
+                                TAX -> Known.TAX
+                                CASH_BACK -> Known.CASH_BACK
+                                CASH_BACK_FEE -> Known.CASH_BACK_FEE
+                                FEE -> Known.FEE
+                                MISCELLANEOUS_AVIATION_TAX -> Known.MISCELLANEOUS_AVIATION_TAX
+                                CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX ->
+                                    Known
+                                        .CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX
+                                CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX ->
+                                    Known
+                                        .CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX
+                                SWT_RATE_CANADIAN -> Known.SWT_RATE_CANADIAN
+                                JET_FEDERAL_EXCISE_TAX -> Known.JET_FEDERAL_EXCISE_TAX
+                                AVIATION_GASOLINE_FEDERAL_EXCISE_TAX ->
+                                    Known.AVIATION_GASOLINE_FEDERAL_EXCISE_TAX
+                                CHARITY -> Known.CHARITY
+                                GRATUITY -> Known.GRATUITY
+                                BOTTLE_DEPOSIT -> Known.BOTTLE_DEPOSIT
+                                MISCELLANEOUS_ADMINISTRATIVE -> Known.MISCELLANEOUS_ADMINISTRATIVE
+                                GENERAL_MERCHANDISE -> Known.GENERAL_MERCHANDISE
+                                GENERAL_ICE -> Known.GENERAL_ICE
+                                GENERAL_TOBACCO -> Known.GENERAL_TOBACCO
+                                CIGARETTES -> Known.CIGARETTES
+                                TOBACCO_OTHER -> Known.TOBACCO_OTHER
+                                GENERAL_PACKAGED_BEVERAGE -> Known.GENERAL_PACKAGED_BEVERAGE
+                                PACKAGED_BEVERAGES_NON_ALCOHOLIC ->
+                                    Known.PACKAGED_BEVERAGES_NON_ALCOHOLIC
+                                PACKAGED_JUICE -> Known.PACKAGED_JUICE
+                                OTHER_PACKAGED_BEVERAGES -> Known.OTHER_PACKAGED_BEVERAGES
+                                UNKNOWN -> Known.UNKNOWN
+                                else ->
+                                    throw IncreaseInvalidDataException(
+                                        "Unknown NonFuelProductCode: $value"
+                                    )
+                            }
+
+                        /**
+                         * Returns this class instance's primitive wire representation.
+                         *
+                         * This differs from the [toString] method because that method is primarily
+                         * for debugging and generally doesn't throw.
+                         *
+                         * @throws IncreaseInvalidDataException if this class instance's value does
+                         *   not have the expected primitive type.
+                         */
+                        fun asString(): String =
+                            _value().asString()
+                                ?: throw IncreaseInvalidDataException("Value is not a String")
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws IncreaseInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): NonFuelProductCode = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            known()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: IncreaseInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is NonFuelProductCode && value == other.value
+                        }
+
+                        override fun hashCode() = value.hashCode()
+
+                        override fun toString() = value.toString()
+                    }
+
                     /** The type of fleet purchase. */
                     class PurchaseType
                     @JsonCreator
@@ -28879,6 +31158,7 @@ private constructor(
                             netFuelPriceCurrency == other.netFuelPriceCurrency &&
                             netNonFuelPriceAmount == other.netNonFuelPriceAmount &&
                             netNonFuelPriceCurrency == other.netNonFuelPriceCurrency &&
+                            nonFuelProductCodes == other.nonFuelProductCodes &&
                             odometerReading == other.odometerReading &&
                             purchaseType == other.purchaseType &&
                             serviceType == other.serviceType &&
@@ -28902,6 +31182,7 @@ private constructor(
                             netFuelPriceCurrency,
                             netNonFuelPriceAmount,
                             netNonFuelPriceCurrency,
+                            nonFuelProductCodes,
                             odometerReading,
                             purchaseType,
                             serviceType,
@@ -28913,7 +31194,7 @@ private constructor(
                     override fun hashCode(): Int = hashCode
 
                     override fun toString() =
-                        "Fleet{employeeNumber=$employeeNumber, fuelQuantity=$fuelQuantity, fuelType=$fuelType, fuelUnitCostAmount=$fuelUnitCostAmount, fuelUnitCostCurrency=$fuelUnitCostCurrency, fuelUnitOfMeasure=$fuelUnitOfMeasure, grossFuelPriceAmount=$grossFuelPriceAmount, grossFuelPriceCurrency=$grossFuelPriceCurrency, grossNonFuelPriceAmount=$grossNonFuelPriceAmount, grossNonFuelPriceCurrency=$grossNonFuelPriceCurrency, netFuelPriceAmount=$netFuelPriceAmount, netFuelPriceCurrency=$netFuelPriceCurrency, netNonFuelPriceAmount=$netNonFuelPriceAmount, netNonFuelPriceCurrency=$netNonFuelPriceCurrency, odometerReading=$odometerReading, purchaseType=$purchaseType, serviceType=$serviceType, trailerNumber=$trailerNumber, additionalProperties=$additionalProperties}"
+                        "Fleet{employeeNumber=$employeeNumber, fuelQuantity=$fuelQuantity, fuelType=$fuelType, fuelUnitCostAmount=$fuelUnitCostAmount, fuelUnitCostCurrency=$fuelUnitCostCurrency, fuelUnitOfMeasure=$fuelUnitOfMeasure, grossFuelPriceAmount=$grossFuelPriceAmount, grossFuelPriceCurrency=$grossFuelPriceCurrency, grossNonFuelPriceAmount=$grossNonFuelPriceAmount, grossNonFuelPriceCurrency=$grossNonFuelPriceCurrency, netFuelPriceAmount=$netFuelPriceAmount, netFuelPriceCurrency=$netFuelPriceCurrency, netNonFuelPriceAmount=$netNonFuelPriceAmount, netNonFuelPriceCurrency=$netNonFuelPriceCurrency, nonFuelProductCodes=$nonFuelProductCodes, odometerReading=$odometerReading, purchaseType=$purchaseType, serviceType=$serviceType, trailerNumber=$trailerNumber, additionalProperties=$additionalProperties}"
                 }
 
                 /** Fields specific to lodging. */
@@ -40788,6 +43069,7 @@ private constructor(
                     private val netFuelPriceCurrency: JsonField<String>,
                     private val netNonFuelPriceAmount: JsonField<Long>,
                     private val netNonFuelPriceCurrency: JsonField<String>,
+                    private val nonFuelProductCodes: JsonField<List<NonFuelProductCode>>,
                     private val odometerReading: JsonField<Long>,
                     private val purchaseType: JsonField<PurchaseType>,
                     private val serviceType: JsonField<ServiceType>,
@@ -40839,6 +43121,9 @@ private constructor(
                         @JsonProperty("net_non_fuel_price_currency")
                         @ExcludeMissing
                         netNonFuelPriceCurrency: JsonField<String> = JsonMissing.of(),
+                        @JsonProperty("non_fuel_product_codes")
+                        @ExcludeMissing
+                        nonFuelProductCodes: JsonField<List<NonFuelProductCode>> = JsonMissing.of(),
                         @JsonProperty("odometer_reading")
                         @ExcludeMissing
                         odometerReading: JsonField<Long> = JsonMissing.of(),
@@ -40866,6 +43151,7 @@ private constructor(
                         netFuelPriceCurrency,
                         netNonFuelPriceAmount,
                         netNonFuelPriceCurrency,
+                        nonFuelProductCodes,
                         odometerReading,
                         purchaseType,
                         serviceType,
@@ -41001,6 +43287,15 @@ private constructor(
                      */
                     fun netNonFuelPriceCurrency(): String? =
                         netNonFuelPriceCurrency.getNullable("net_non_fuel_price_currency")
+
+                    /**
+                     * The non-fuel products and services purchased, as reported by the merchant.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun nonFuelProductCodes(): List<NonFuelProductCode>? =
+                        nonFuelProductCodes.getNullable("non_fuel_product_codes")
 
                     /**
                      * The odometer reading reported by the merchant.
@@ -41175,6 +43470,17 @@ private constructor(
                     fun _netNonFuelPriceCurrency(): JsonField<String> = netNonFuelPriceCurrency
 
                     /**
+                     * Returns the raw JSON value of [nonFuelProductCodes].
+                     *
+                     * Unlike [nonFuelProductCodes], this method doesn't throw if the JSON field has
+                     * an unexpected type.
+                     */
+                    @JsonProperty("non_fuel_product_codes")
+                    @ExcludeMissing
+                    fun _nonFuelProductCodes(): JsonField<List<NonFuelProductCode>> =
+                        nonFuelProductCodes
+
+                    /**
                      * Returns the raw JSON value of [odometerReading].
                      *
                      * Unlike [odometerReading], this method doesn't throw if the JSON field has an
@@ -41247,6 +43553,7 @@ private constructor(
                          * .netFuelPriceCurrency()
                          * .netNonFuelPriceAmount()
                          * .netNonFuelPriceCurrency()
+                         * .nonFuelProductCodes()
                          * .odometerReading()
                          * .purchaseType()
                          * .serviceType()
@@ -41273,6 +43580,9 @@ private constructor(
                         private var netFuelPriceCurrency: JsonField<String>? = null
                         private var netNonFuelPriceAmount: JsonField<Long>? = null
                         private var netNonFuelPriceCurrency: JsonField<String>? = null
+                        private var nonFuelProductCodes:
+                            JsonField<MutableList<NonFuelProductCode>>? =
+                            null
                         private var odometerReading: JsonField<Long>? = null
                         private var purchaseType: JsonField<PurchaseType>? = null
                         private var serviceType: JsonField<ServiceType>? = null
@@ -41295,6 +43605,8 @@ private constructor(
                             netFuelPriceCurrency = fleet.netFuelPriceCurrency
                             netNonFuelPriceAmount = fleet.netNonFuelPriceAmount
                             netNonFuelPriceCurrency = fleet.netNonFuelPriceCurrency
+                            nonFuelProductCodes =
+                                fleet.nonFuelProductCodes.map { it.toMutableList() }
                             odometerReading = fleet.odometerReading
                             purchaseType = fleet.purchaseType
                             serviceType = fleet.serviceType
@@ -41575,6 +43887,40 @@ private constructor(
                                 this.netNonFuelPriceCurrency = netNonFuelPriceCurrency
                             }
 
+                        /**
+                         * The non-fuel products and services purchased, as reported by the
+                         * merchant.
+                         */
+                        fun nonFuelProductCodes(nonFuelProductCodes: List<NonFuelProductCode>?) =
+                            nonFuelProductCodes(JsonField.ofNullable(nonFuelProductCodes))
+
+                        /**
+                         * Sets [Builder.nonFuelProductCodes] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.nonFuelProductCodes] with a well-typed
+                         * `List<NonFuelProductCode>` value instead. This method is primarily for
+                         * setting the field to an undocumented or not yet supported value.
+                         */
+                        fun nonFuelProductCodes(
+                            nonFuelProductCodes: JsonField<List<NonFuelProductCode>>
+                        ) = apply {
+                            this.nonFuelProductCodes =
+                                nonFuelProductCodes.map { it.toMutableList() }
+                        }
+
+                        /**
+                         * Adds a single [NonFuelProductCode] to [nonFuelProductCodes].
+                         *
+                         * @throws IllegalStateException if the field was previously set to a
+                         *   non-list.
+                         */
+                        fun addNonFuelProductCode(nonFuelProductCode: NonFuelProductCode) = apply {
+                            nonFuelProductCodes =
+                                (nonFuelProductCodes ?: JsonField.of(mutableListOf())).also {
+                                    checkKnown("nonFuelProductCodes", it).add(nonFuelProductCode)
+                                }
+                        }
+
                         /** The odometer reading reported by the merchant. */
                         fun odometerReading(odometerReading: Long?) =
                             odometerReading(JsonField.ofNullable(odometerReading))
@@ -41686,6 +44032,7 @@ private constructor(
                          * .netFuelPriceCurrency()
                          * .netNonFuelPriceAmount()
                          * .netNonFuelPriceCurrency()
+                         * .nonFuelProductCodes()
                          * .odometerReading()
                          * .purchaseType()
                          * .serviceType()
@@ -41713,6 +44060,9 @@ private constructor(
                                 checkRequired("netFuelPriceCurrency", netFuelPriceCurrency),
                                 checkRequired("netNonFuelPriceAmount", netNonFuelPriceAmount),
                                 checkRequired("netNonFuelPriceCurrency", netNonFuelPriceCurrency),
+                                checkRequired("nonFuelProductCodes", nonFuelProductCodes).map {
+                                    it.toImmutable()
+                                },
                                 checkRequired("odometerReading", odometerReading),
                                 checkRequired("purchaseType", purchaseType),
                                 checkRequired("serviceType", serviceType),
@@ -41752,6 +44102,7 @@ private constructor(
                         netFuelPriceCurrency()
                         netNonFuelPriceAmount()
                         netNonFuelPriceCurrency()
+                        nonFuelProductCodes()?.forEach { it.validate() }
                         odometerReading()
                         purchaseType()?.validate()
                         serviceType()?.validate()
@@ -41788,6 +44139,7 @@ private constructor(
                             (if (netFuelPriceCurrency.asKnown() == null) 0 else 1) +
                             (if (netNonFuelPriceAmount.asKnown() == null) 0 else 1) +
                             (if (netNonFuelPriceCurrency.asKnown() == null) 0 else 1) +
+                            (nonFuelProductCodes.asKnown()?.sumOf { it.validity().toInt() } ?: 0) +
                             (if (odometerReading.asKnown() == null) 0 else 1) +
                             (purchaseType.asKnown()?.validity() ?: 0) +
                             (serviceType.asKnown()?.validity() ?: 0) +
@@ -43407,6 +45759,2201 @@ private constructor(
                         override fun toString() = value.toString()
                     }
 
+                    class NonFuelProductCode
+                    @JsonCreator
+                    private constructor(private val value: JsonField<String>) : Enum {
+
+                        /**
+                         * Returns this class instance's raw value.
+                         *
+                         * This is usually only useful if this instance was deserialized from data
+                         * that doesn't match any known member, and you want to know that value. For
+                         * example, if the SDK is on an older version than the API, then the API may
+                         * respond with new members that the SDK is unaware of.
+                         */
+                        @com.fasterxml.jackson.annotation.JsonValue
+                        fun _value(): JsonField<String> = value
+
+                        companion object {
+
+                            /** Motor oil */
+                            val MOTOR_OIL = of("motor_oil")
+
+                            /** Oil change */
+                            val OIL_CHANGE = of("oil_change")
+
+                            /** Engine service */
+                            val ENGINE_SERVICE = of("engine_service")
+
+                            /** Transmission service */
+                            val TRANSMISSION_SERVICE = of("transmission_service")
+
+                            /** Brake service */
+                            val BRAKE_SERVICE = of("brake_service")
+
+                            /** Repairs */
+                            val REPAIRS = of("repairs")
+
+                            /** Tires, batteries, and accessories */
+                            val TIRES_BATTERIES_AND_ACCESSORIES =
+                                of("tires_batteries_and_accessories")
+
+                            /** Tires */
+                            val TIRES = of("tires")
+
+                            /** Batteries */
+                            val BATTERIES = of("batteries")
+
+                            /** Vehicle accessories */
+                            val VEHICLE_ACCESSORIES = of("vehicle_accessories")
+
+                            /** Vehicle glass */
+                            val VEHICLE_GLASS = of("vehicle_glass")
+
+                            /** Car wash */
+                            val CAR_WASH = of("car_wash")
+
+                            /** De-icing */
+                            val DE_ICING = of("de_icing")
+
+                            /** Auxiliary power unit or aircraft jump seat */
+                            val AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT =
+                                of("auxiliary_power_unit_or_aircraft_jump_seat")
+
+                            /** Hangar fee */
+                            val HANGAR_FEE = of("hangar_fee")
+
+                            /** Landing fee */
+                            val LANDING_FEE = of("landing_fee")
+
+                            /** Ramp fees */
+                            val RAMP_FEES = of("ramp_fees")
+
+                            /** Call out fee */
+                            val CALL_OUT_FEE = of("call_out_fee")
+
+                            /** Aircraft rental */
+                            val AIRCRAFT_RENTAL = of("aircraft_rental")
+
+                            /** Instruction fee */
+                            val INSTRUCTION_FEE = of("instruction_fee")
+
+                            /** Miscellaneous aviation products and services */
+                            val MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES =
+                                of("miscellaneous_aviation_products_services")
+
+                            /** Flight planning fees */
+                            val FLIGHT_PLANNING_FEES = of("flight_planning_fees")
+
+                            /** Weather fees */
+                            val WEATHER_FEES = of("weather_fees")
+
+                            /** Charter fee */
+                            val CHARTER_FEE = of("charter_fee")
+
+                            /** Aircraft ground hauling */
+                            val AIRCRAFT_GROUND_HAULING = of("aircraft_ground_hauling")
+
+                            /** Communication fee */
+                            val COMMUNICATION_FEE = of("communication_fee")
+
+                            /** Aircraft cleaning */
+                            val AIRCRAFT_CLEANING = of("aircraft_cleaning")
+
+                            /** Cargo handling */
+                            val CARGO_HANDLING = of("cargo_handling")
+
+                            /** Aircraft accessories */
+                            val AIRCRAFT_ACCESSORIES = of("aircraft_accessories")
+
+                            /** Avionics */
+                            val AVIONICS = of("avionics")
+
+                            /** Aircraft maintenance */
+                            val AIRCRAFT_MAINTENANCE = of("aircraft_maintenance")
+
+                            /** Aircraft fuel additive */
+                            val AIRCRAFT_FUEL_ADDITIVE = of("aircraft_fuel_additive")
+
+                            /** Catering */
+                            val CATERING = of("catering")
+
+                            /** General health and beauty care */
+                            val GENERAL_HEALTH_BEAUTY_CARE = of("general_health_beauty_care")
+
+                            /** General grocery */
+                            val GENERAL_GROCERY = of("general_grocery")
+
+                            /** Soda */
+                            val SODA = of("soda")
+
+                            /** Alcoholic beer */
+                            val BEER_ALCOHOLIC = of("beer_alcoholic")
+
+                            /** General dairy */
+                            val GENERAL_DAIRY = of("general_dairy")
+
+                            /** Miscellaneous */
+                            val MISCELLANEOUS = of("miscellaneous")
+
+                            /** Sales tax */
+                            val SALES_TAX = of("sales_tax")
+
+                            /** Storage */
+                            val STORAGE = of("storage")
+
+                            /** Aircraft ground power unit */
+                            val AIRCRAFT_GROUND_POWER_UNIT = of("aircraft_ground_power_unit")
+
+                            /** Aircraft labor */
+                            val AIRCRAFT_LABOR = of("aircraft_labor")
+
+                            /** Aircraft work order */
+                            val AIRCRAFT_WORK_ORDER = of("aircraft_work_order")
+
+                            /** Aircraft service */
+                            val AIRCRAFT_SERVICE = of("aircraft_service")
+
+                            /** Transportation */
+                            val TRANSPORTATION = of("transportation")
+
+                            /** Flight plans and weather brief */
+                            val FLIGHT_PLANS_WEATHER_BRIEF = of("flight_plans_weather_brief")
+
+                            /** Pilot supplies */
+                            val PILOT_SUPPLIES = of("pilot_supplies")
+
+                            /** Aircraft parking fees */
+                            val AIRCRAFT_PARKING_FEES = of("aircraft_parking_fees")
+
+                            /** Aircraft tie down fees */
+                            val AIRCRAFT_TIE_DOWN_FEES = of("aircraft_tie_down_fees")
+
+                            /** Aircraft sanitation fees */
+                            val AIRCRAFT_SANITATION_FEES = of("aircraft_sanitation_fees")
+
+                            /** Aircraft parts */
+                            val AIRCRAFT_PARTS = of("aircraft_parts")
+
+                            /** Oxygen */
+                            val OXYGEN = of("oxygen")
+
+                            /** De-fuel */
+                            val DE_FUEL = of("de_fuel")
+
+                            /** Re-service */
+                            val RE_SERVICE = of("re_service")
+
+                            /** Static dissipater additive */
+                            val STATIC_DISSIPATER_ADDITIVE = of("static_dissipater_additive")
+
+                            /** Corrosion inhibitor */
+                            val CORROSION_INHIBITOR = of("corrosion_inhibitor")
+
+                            /** Airport fees */
+                            val AIRPORT_FEES = of("airport_fees")
+
+                            /** Overtime fees */
+                            val OVERTIME_FEES = of("overtime_fees")
+
+                            /** IT bladder */
+                            val IT_BLADDER = of("it_bladder")
+
+                            /** Ground equipment service fees */
+                            val GROUND_EQUIPMENT_SERVICE_FEES = of("ground_equipment_service_fees")
+
+                            /** Secure fees */
+                            val SECURE_FEES = of("secure_fees")
+
+                            /** Flow fee */
+                            val FLOW_FEE = of("flow_fee")
+
+                            /** General automotive merchandise */
+                            val GENERAL_AUTOMOTIVE_MERCHANDISE =
+                                of("general_automotive_merchandise")
+
+                            /** Oil filter */
+                            val OIL_FILTER = of("oil_filter")
+
+                            /** Work order */
+                            val WORK_ORDER = of("work_order")
+
+                            /** Antifreeze */
+                            val ANTI_FREEZE = of("anti_freeze")
+
+                            /** Washer fluid */
+                            val WASHER_FLUID = of("washer_fluid")
+
+                            /** Brake fluid */
+                            val BRAKE_FLUID = of("brake_fluid")
+
+                            /** Federal excise tax on tires */
+                            val FEDERAL_EXCISE_TAX_TIRES = of("federal_excise_tax_tires")
+
+                            /** Tire rotation */
+                            val TIRE_ROTATION = of("tire_rotation")
+
+                            /** Lube */
+                            val LUBE = of("lube")
+
+                            /** Inspection */
+                            val INSPECTION = of("inspection")
+
+                            /** Labor */
+                            val LABOR = of("labor")
+
+                            /** Towing */
+                            val TOWING = of("towing")
+
+                            /** Road service */
+                            val ROAD_SERVICE = of("road_service")
+
+                            /** Vehicle parts */
+                            val VEHICLE_PARTS = of("vehicle_parts")
+
+                            /** Preventative maintenance */
+                            val PREVENTATIVE_MAINTENANCE = of("preventative_maintenance")
+
+                            /** Air conditioning service */
+                            val AIR_CONDITIONING_SERVICE = of("air_conditioning_service")
+
+                            /** Exhaust service */
+                            val EXHAUST_SERVICE = of("exhaust_service")
+
+                            /** Body work */
+                            val BODY_WORK = of("body_work")
+
+                            /** Synthetic oil */
+                            val SYNTHETIC_OIL = of("synthetic_oil")
+
+                            /** Lamps */
+                            val LAMPS = of("lamps")
+
+                            /** Wipers */
+                            val WIPERS = of("wipers")
+
+                            /** Hoses */
+                            val HOSES = of("hoses")
+
+                            /** Tire-related services, such as wheel balancing and valve stems */
+                            val TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM =
+                                of("tire_related_wheel_balance_valve_stem")
+
+                            /** Service package */
+                            val SERVICE_PACKAGE = of("service_package")
+
+                            /** Vehicle parking */
+                            val VEHICLE_PARKING = of("vehicle_parking")
+
+                            /** Truck tank cleaning */
+                            val TRUCK_TANK_CLEANING = of("truck_tank_cleaning")
+
+                            /** Other lubricants */
+                            val OTHER_LUBRICANTS = of("other_lubricants")
+
+                            /** Injected vehicle fuel additives or treatment */
+                            val VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED =
+                                of("vehicle_fuel_additives_treatment_injected")
+
+                            /** Vehicle rental */
+                            val VEHICLE_RENTAL = of("vehicle_rental")
+
+                            /** Air filter */
+                            val AIR_FILTER = of("air_filter")
+
+                            /** Vehicle preparation */
+                            val VEHICLE_PREPARATION = of("vehicle_preparation")
+
+                            /** Fuel system */
+                            val FUEL_SYSTEM = of("fuel_system")
+
+                            /** Miscellaneous vehicle products and services */
+                            val MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES =
+                                of("miscellaneous_vehicle_products_services")
+
+                            /** General dispensed beverage */
+                            val GENERAL_DISPENSED_BEVERAGE = of("general_dispensed_beverage")
+
+                            /** Hot dispensed beverages */
+                            val HOT_DISPENSED_BEVERAGES = of("hot_dispensed_beverages")
+
+                            /** Cold dispensed beverages */
+                            val COLD_DISPENSED_BEVERAGES = of("cold_dispensed_beverages")
+
+                            /** Frozen dispensed beverages */
+                            val FROZEN_DISPENSED_BEVERAGES = of("frozen_dispensed_beverages")
+
+                            /** Other dispensed beverages */
+                            val OTHER_DISPENSED_BEVERAGES = of("other_dispensed_beverages")
+
+                            /** General snacks */
+                            val GENERAL_SNACKS = of("general_snacks")
+
+                            /** Salty snacks */
+                            val SALTY_SNACKS = of("salty_snacks")
+
+                            /** Alternative snacks */
+                            val ALTERNATIVE_SNACKS = of("alternative_snacks")
+
+                            /** Packaged sweet snacks */
+                            val SWEET_SNACKS_PACKAGED = of("sweet_snacks_packaged")
+
+                            /** General candy */
+                            val GENERAL_CANDY = of("general_candy")
+
+                            /** Fluid milk products */
+                            val FLUID_MILK_PRODUCTS = of("fluid_milk_products")
+
+                            /** Packaged ice cream and novelties */
+                            val PACKAGED_ICE_CREAM_NOVELTIES = of("packaged_ice_cream_novelties")
+
+                            /** Other dairy */
+                            val OTHER_DAIRY = of("other_dairy")
+
+                            /** Edible groceries */
+                            val GROCERIES_EDIBLE = of("groceries_edible")
+
+                            /** Non-edible groceries */
+                            val GROCERIES_NON_EDIBLE = of("groceries_non_edible")
+
+                            /** Perishable groceries */
+                            val GROCERIES_PERISHABLE = of("groceries_perishable")
+
+                            /** Packaged bread */
+                            val BREAD_PACKAGED = of("bread_packaged")
+
+                            /** Frozen foods */
+                            val FROZEN_FOODS = of("frozen_foods")
+
+                            /** General alcohol */
+                            val GENERAL_ALCOHOL = of("general_alcohol")
+
+                            /** Non-alcoholic beer */
+                            val BEER_NON_ALCOHOLIC = of("beer_non_alcoholic")
+
+                            /** Wine */
+                            val WINE = of("wine")
+
+                            /** Liquor */
+                            val LIQUOR = of("liquor")
+
+                            /** General deli */
+                            val GENERAL_DELI = of("general_deli")
+
+                            /** Packaged sandwiches and deli products */
+                            val PACKAGED_SANDWICHES_DELI_PRODUCTS =
+                                of("packaged_sandwiches_deli_products")
+
+                            /** Prepared foods */
+                            val PREPARED_FOODS = of("prepared_foods")
+
+                            /** Deli items */
+                            val DELI_ITEMS = of("deli_items")
+
+                            /** General food service */
+                            val GENERAL_FOODSERVICE = of("general_foodservice")
+
+                            /** General lottery */
+                            val GENERAL_LOTTERY = of("general_lottery")
+
+                            /** Instant lottery */
+                            val LOTTERY_INSTANT = of("lottery_instant")
+
+                            /** Online lottery */
+                            val LOTTERY_ONLINE = of("lottery_online")
+
+                            /** Other lottery */
+                            val LOTTERY_OTHER = of("lottery_other")
+
+                            /** General money order */
+                            val GENERAL_MONEY_ORDER = of("general_money_order")
+
+                            /** Vendor payment money order */
+                            val MONEY_ORDER_VENDOR_PAYMENT = of("money_order_vendor_payment")
+
+                            /** Payroll check money order */
+                            val MONEY_ORDER_PAYROLL_CHECK = of("money_order_payroll_check")
+
+                            /** Gift certificate money order */
+                            val MONEY_ORDER_GIFT_CERTIFICATE = of("money_order_gift_certificate")
+
+                            /** Refund check money order */
+                            val MONEY_ORDER_REFUND_CHECK = of("money_order_refund_check")
+
+                            /** Official check money order */
+                            val MONEY_ORDER_OFFICIAL_CHECK = of("money_order_official_check")
+
+                            /** Rebate check money order */
+                            val MONEY_ORDER_REBATE_CHECK = of("money_order_rebate_check")
+
+                            /** Dividend check money order */
+                            val MONEY_ORDER_DIVIDEND_CHECK = of("money_order_dividend_check")
+
+                            /** Utility check money order */
+                            val MONEY_ORDER_UTILITY_CHECK = of("money_order_utility_check")
+
+                            /** General store service */
+                            val GENERAL_STORE_SERVICE = of("general_store_service")
+
+                            /** Home delivery */
+                            val HOME_DELIVERY = of("home_delivery")
+
+                            /** Prepaid card purchase */
+                            val PREPAID_CARDS_PURCHASE = of("prepaid_cards_purchase")
+
+                            /** Prepaid card activation or recharge */
+                            val PREPAID_CARDS_ACTIVATION_RECHARGE =
+                                of("prepaid_cards_activation_recharge")
+
+                            /** Membership or loyalty */
+                            val MEMBERSHIP_LOYALTY = of("membership_loyalty")
+
+                            /** General publications */
+                            val GENERAL_PUBLICATIONS = of("general_publications")
+
+                            /** PIN activation of a prepaid card */
+                            val PIN_ACTIVATE_PREPAID_CARD = of("pin_activate_prepaid_card")
+
+                            /** PIN return of a prepaid card */
+                            val PIN_RETURN_PREPAID_CARD = of("pin_return_prepaid_card")
+
+                            /** Enable device or handset unlock */
+                            val ENABLE_DEVICE_HANDSET_UNLOCK = of("enable_device_handset_unlock")
+
+                            /** Disable device or handset lock */
+                            val DISABLE_DEVICE_HANDSET_LOCK = of("disable_device_handset_lock")
+
+                            /** Third-party prepaid card activation */
+                            val THIRD_PARTY_PREPAID_CARD_ACTIVATE =
+                                of("third_party_prepaid_card_activate")
+
+                            /** Third-party prepaid card reload */
+                            val THIRD_PARTY_PREPAID_CARD_RELOAD =
+                                of("third_party_prepaid_card_reload")
+
+                            /** Financial prepaid card activation */
+                            val FINANCIAL_PREPAID_CARD_ACTIVATE =
+                                of("financial_prepaid_card_activate")
+
+                            /** Financial prepaid card reload */
+                            val FINANCIAL_PREPAID_CARD_RELOAD = of("financial_prepaid_card_reload")
+
+                            /** Proprietary prepaid card activation */
+                            val PROPRIETARY_PREPAID_CARD_ACTIVATE =
+                                of("proprietary_prepaid_card_activate")
+
+                            /** Proprietary prepaid card reload */
+                            val PROPRIETARY_PREPAID_CARD_RELOAD =
+                                of("proprietary_prepaid_card_reload")
+
+                            /** General purpose card activation */
+                            val GENERAL_PURPOSE_ACTIVATE = of("general_purpose_activate")
+
+                            /** General purpose card reload */
+                            val GENERAL_PURPOSE_RELOAD = of("general_purpose_reload")
+
+                            /** Real-time recharge */
+                            val REAL_TIME_RECHARGE = of("real_time_recharge")
+
+                            /** Wireless real-time recharge */
+                            val WIRELESS_REAL_TIME_RECHARGE = of("wireless_real_time_recharge")
+
+                            /** Single payee bill pay */
+                            val SINGLE_PAYEE_BILL_PAY = of("single_payee_bill_pay")
+
+                            /** Multiple payee bill pay */
+                            val MULTIPLE_PAYEE_BILL_PAY = of("multiple_payee_bill_pay")
+
+                            /** Packaged diesel exhaust fluid */
+                            val PACKAGED_DIESEL_EXHAUST_FLUID = of("packaged_diesel_exhaust_fluid")
+
+                            /** Packaged B99 biodiesel */
+                            val PACKAGED_B99 = of("packaged_b99")
+
+                            /** Packaged B100 biodiesel */
+                            val PACKAGED_B100 = of("packaged_b100")
+
+                            /** Packaged additive */
+                            val PACKAGED_ADDITIVE = of("packaged_additive")
+
+                            /** Packaged kerosene */
+                            val PACKAGED_KEROSENE = of("packaged_kerosene")
+
+                            /** Packaged propane */
+                            val PACKAGED_PROPANE = of("packaged_propane")
+
+                            /** Miscellaneous packaged fuels */
+                            val MISCELLANEOUS_PACKAGED_FUELS = of("miscellaneous_packaged_fuels")
+
+                            /** Marine service */
+                            val MARINE_SERVICE = of("marine_service")
+
+                            /** Marine labor */
+                            val MARINE_LABOR = of("marine_labor")
+
+                            /** Marine work order */
+                            val MARINE_WORK_ORDER = of("marine_work_order")
+
+                            /** Launch fee */
+                            val LAUNCH_FEE = of("launch_fee")
+
+                            /** Slip rental */
+                            val SLIP_RENTAL = of("slip_rental")
+
+                            /** Miscellaneous marine products and services */
+                            val MISCELLANEOUS_MARINE_PRODUCTS_SERVICES =
+                                of("miscellaneous_marine_products_services")
+
+                            /** Scales */
+                            val SCALES = of("scales")
+
+                            /** Shower */
+                            val SHOWER = of("shower")
+
+                            /** Tire repair */
+                            val TIRE_REPAIR = of("tire_repair")
+
+                            /** Lodging */
+                            val LODGING = of("lodging")
+
+                            /** Wash out */
+                            val WASH_OUT = of("wash_out")
+
+                            /** Trailer wash */
+                            val TRAILER_WASH = of("trailer_wash")
+
+                            /** Recreational vehicle dump fee */
+                            val RECREATIONAL_VEHICLE_DUMP_FEE = of("recreational_vehicle_dump_fee")
+
+                            /** Electric vehicle charging fee */
+                            val ELECTRIC_VEHICLE_CHARGING_FEE = of("electric_vehicle_charging_fee")
+
+                            /** Electric vehicle battery exchanges */
+                            val ELECTRIC_VEHICLE_BATTERY_EXCHANGES =
+                                of("electric_vehicle_battery_exchanges")
+
+                            /** Toll payments */
+                            val TOLL_PAYMENTS = of("toll_payments")
+
+                            /** Self service car wash */
+                            val SELF_SERVICE_CAR_WASH = of("self_service_car_wash")
+
+                            /** Car care and detailing */
+                            val CAR_CARE_DETAILING = of("car_care_detailing")
+
+                            /** Cannabidiol */
+                            val CANNABIDIOL = of("cannabidiol")
+
+                            /** Discount */
+                            val DISCOUNT = of("discount")
+
+                            /** Coupon */
+                            val COUPON = of("coupon")
+
+                            /** Instant lottery pay out */
+                            val LOTTERY_PAY_OUT_INSTANT = of("lottery_pay_out_instant")
+
+                            /** Online lottery pay out */
+                            val LOTTERY_PAY_OUT_ONLINE = of("lottery_pay_out_online")
+
+                            /** Other lottery pay out */
+                            val LOTTERY_PAY_OUT_OTHER = of("lottery_pay_out_other")
+
+                            /** Split tender */
+                            val SPLIT_TENDER = of("split_tender")
+
+                            /** Tax discount or forgiven tax */
+                            val TAX_DISCOUNT_FORGIVEN = of("tax_discount_forgiven")
+
+                            /** Local discount */
+                            val LOCAL_DISCOUNT = of("local_discount")
+
+                            /** Point-of-sale loyalty reserved discount */
+                            val POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT =
+                                of("point_of_sale_loyalty_reserved_discount")
+
+                            /** Bottle deposit refund */
+                            val BOTTLE_DEPOSIT_REFUND = of("bottle_deposit_refund")
+
+                            /** Miscellaneous negative administrative item */
+                            val MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE =
+                                of("miscellaneous_negative_administrative")
+
+                            /** Tax */
+                            val TAX = of("tax")
+
+                            /** Cash back */
+                            val CASH_BACK = of("cash_back")
+
+                            /** Cash back fee */
+                            val CASH_BACK_FEE = of("cash_back_fee")
+
+                            /** Fee */
+                            val FEE = of("fee")
+
+                            /** Miscellaneous aviation tax */
+                            val MISCELLANEOUS_AVIATION_TAX = of("miscellaneous_aviation_tax")
+
+                            /**
+                             * Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added
+                             * tax
+                             */
+                            val CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                                of(
+                                    "canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax"
+                                )
+
+                            /**
+                             * Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                             */
+                            val CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                                of(
+                                    "canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax"
+                                )
+
+                            /** Canadian SWT rate */
+                            val SWT_RATE_CANADIAN = of("swt_rate_canadian")
+
+                            /** Jet fuel federal excise tax */
+                            val JET_FEDERAL_EXCISE_TAX = of("jet_federal_excise_tax")
+
+                            /** Aviation gasoline federal excise tax */
+                            val AVIATION_GASOLINE_FEDERAL_EXCISE_TAX =
+                                of("aviation_gasoline_federal_excise_tax")
+
+                            /** Charity */
+                            val CHARITY = of("charity")
+
+                            /** Gratuity */
+                            val GRATUITY = of("gratuity")
+
+                            /** Bottle deposit */
+                            val BOTTLE_DEPOSIT = of("bottle_deposit")
+
+                            /** Miscellaneous administrative item */
+                            val MISCELLANEOUS_ADMINISTRATIVE = of("miscellaneous_administrative")
+
+                            /** General merchandise */
+                            val GENERAL_MERCHANDISE = of("general_merchandise")
+
+                            /** General ice */
+                            val GENERAL_ICE = of("general_ice")
+
+                            /** General tobacco */
+                            val GENERAL_TOBACCO = of("general_tobacco")
+
+                            /** Cigarettes */
+                            val CIGARETTES = of("cigarettes")
+
+                            /** Other tobacco */
+                            val TOBACCO_OTHER = of("tobacco_other")
+
+                            /** General packaged beverage */
+                            val GENERAL_PACKAGED_BEVERAGE = of("general_packaged_beverage")
+
+                            /** Non-alcoholic packaged beverages */
+                            val PACKAGED_BEVERAGES_NON_ALCOHOLIC =
+                                of("packaged_beverages_non_alcoholic")
+
+                            /** Packaged juice */
+                            val PACKAGED_JUICE = of("packaged_juice")
+
+                            /** Other packaged beverages */
+                            val OTHER_PACKAGED_BEVERAGES = of("other_packaged_beverages")
+
+                            /** Unknown */
+                            val UNKNOWN = of("unknown")
+
+                            fun of(value: String) = NonFuelProductCode(JsonField.of(value))
+                        }
+
+                        /** An enum containing [NonFuelProductCode]'s known values. */
+                        enum class Known {
+                            /** Motor oil */
+                            MOTOR_OIL,
+                            /** Oil change */
+                            OIL_CHANGE,
+                            /** Engine service */
+                            ENGINE_SERVICE,
+                            /** Transmission service */
+                            TRANSMISSION_SERVICE,
+                            /** Brake service */
+                            BRAKE_SERVICE,
+                            /** Repairs */
+                            REPAIRS,
+                            /** Tires, batteries, and accessories */
+                            TIRES_BATTERIES_AND_ACCESSORIES,
+                            /** Tires */
+                            TIRES,
+                            /** Batteries */
+                            BATTERIES,
+                            /** Vehicle accessories */
+                            VEHICLE_ACCESSORIES,
+                            /** Vehicle glass */
+                            VEHICLE_GLASS,
+                            /** Car wash */
+                            CAR_WASH,
+                            /** De-icing */
+                            DE_ICING,
+                            /** Auxiliary power unit or aircraft jump seat */
+                            AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT,
+                            /** Hangar fee */
+                            HANGAR_FEE,
+                            /** Landing fee */
+                            LANDING_FEE,
+                            /** Ramp fees */
+                            RAMP_FEES,
+                            /** Call out fee */
+                            CALL_OUT_FEE,
+                            /** Aircraft rental */
+                            AIRCRAFT_RENTAL,
+                            /** Instruction fee */
+                            INSTRUCTION_FEE,
+                            /** Miscellaneous aviation products and services */
+                            MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES,
+                            /** Flight planning fees */
+                            FLIGHT_PLANNING_FEES,
+                            /** Weather fees */
+                            WEATHER_FEES,
+                            /** Charter fee */
+                            CHARTER_FEE,
+                            /** Aircraft ground hauling */
+                            AIRCRAFT_GROUND_HAULING,
+                            /** Communication fee */
+                            COMMUNICATION_FEE,
+                            /** Aircraft cleaning */
+                            AIRCRAFT_CLEANING,
+                            /** Cargo handling */
+                            CARGO_HANDLING,
+                            /** Aircraft accessories */
+                            AIRCRAFT_ACCESSORIES,
+                            /** Avionics */
+                            AVIONICS,
+                            /** Aircraft maintenance */
+                            AIRCRAFT_MAINTENANCE,
+                            /** Aircraft fuel additive */
+                            AIRCRAFT_FUEL_ADDITIVE,
+                            /** Catering */
+                            CATERING,
+                            /** General health and beauty care */
+                            GENERAL_HEALTH_BEAUTY_CARE,
+                            /** General grocery */
+                            GENERAL_GROCERY,
+                            /** Soda */
+                            SODA,
+                            /** Alcoholic beer */
+                            BEER_ALCOHOLIC,
+                            /** General dairy */
+                            GENERAL_DAIRY,
+                            /** Miscellaneous */
+                            MISCELLANEOUS,
+                            /** Sales tax */
+                            SALES_TAX,
+                            /** Storage */
+                            STORAGE,
+                            /** Aircraft ground power unit */
+                            AIRCRAFT_GROUND_POWER_UNIT,
+                            /** Aircraft labor */
+                            AIRCRAFT_LABOR,
+                            /** Aircraft work order */
+                            AIRCRAFT_WORK_ORDER,
+                            /** Aircraft service */
+                            AIRCRAFT_SERVICE,
+                            /** Transportation */
+                            TRANSPORTATION,
+                            /** Flight plans and weather brief */
+                            FLIGHT_PLANS_WEATHER_BRIEF,
+                            /** Pilot supplies */
+                            PILOT_SUPPLIES,
+                            /** Aircraft parking fees */
+                            AIRCRAFT_PARKING_FEES,
+                            /** Aircraft tie down fees */
+                            AIRCRAFT_TIE_DOWN_FEES,
+                            /** Aircraft sanitation fees */
+                            AIRCRAFT_SANITATION_FEES,
+                            /** Aircraft parts */
+                            AIRCRAFT_PARTS,
+                            /** Oxygen */
+                            OXYGEN,
+                            /** De-fuel */
+                            DE_FUEL,
+                            /** Re-service */
+                            RE_SERVICE,
+                            /** Static dissipater additive */
+                            STATIC_DISSIPATER_ADDITIVE,
+                            /** Corrosion inhibitor */
+                            CORROSION_INHIBITOR,
+                            /** Airport fees */
+                            AIRPORT_FEES,
+                            /** Overtime fees */
+                            OVERTIME_FEES,
+                            /** IT bladder */
+                            IT_BLADDER,
+                            /** Ground equipment service fees */
+                            GROUND_EQUIPMENT_SERVICE_FEES,
+                            /** Secure fees */
+                            SECURE_FEES,
+                            /** Flow fee */
+                            FLOW_FEE,
+                            /** General automotive merchandise */
+                            GENERAL_AUTOMOTIVE_MERCHANDISE,
+                            /** Oil filter */
+                            OIL_FILTER,
+                            /** Work order */
+                            WORK_ORDER,
+                            /** Antifreeze */
+                            ANTI_FREEZE,
+                            /** Washer fluid */
+                            WASHER_FLUID,
+                            /** Brake fluid */
+                            BRAKE_FLUID,
+                            /** Federal excise tax on tires */
+                            FEDERAL_EXCISE_TAX_TIRES,
+                            /** Tire rotation */
+                            TIRE_ROTATION,
+                            /** Lube */
+                            LUBE,
+                            /** Inspection */
+                            INSPECTION,
+                            /** Labor */
+                            LABOR,
+                            /** Towing */
+                            TOWING,
+                            /** Road service */
+                            ROAD_SERVICE,
+                            /** Vehicle parts */
+                            VEHICLE_PARTS,
+                            /** Preventative maintenance */
+                            PREVENTATIVE_MAINTENANCE,
+                            /** Air conditioning service */
+                            AIR_CONDITIONING_SERVICE,
+                            /** Exhaust service */
+                            EXHAUST_SERVICE,
+                            /** Body work */
+                            BODY_WORK,
+                            /** Synthetic oil */
+                            SYNTHETIC_OIL,
+                            /** Lamps */
+                            LAMPS,
+                            /** Wipers */
+                            WIPERS,
+                            /** Hoses */
+                            HOSES,
+                            /** Tire-related services, such as wheel balancing and valve stems */
+                            TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM,
+                            /** Service package */
+                            SERVICE_PACKAGE,
+                            /** Vehicle parking */
+                            VEHICLE_PARKING,
+                            /** Truck tank cleaning */
+                            TRUCK_TANK_CLEANING,
+                            /** Other lubricants */
+                            OTHER_LUBRICANTS,
+                            /** Injected vehicle fuel additives or treatment */
+                            VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED,
+                            /** Vehicle rental */
+                            VEHICLE_RENTAL,
+                            /** Air filter */
+                            AIR_FILTER,
+                            /** Vehicle preparation */
+                            VEHICLE_PREPARATION,
+                            /** Fuel system */
+                            FUEL_SYSTEM,
+                            /** Miscellaneous vehicle products and services */
+                            MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES,
+                            /** General dispensed beverage */
+                            GENERAL_DISPENSED_BEVERAGE,
+                            /** Hot dispensed beverages */
+                            HOT_DISPENSED_BEVERAGES,
+                            /** Cold dispensed beverages */
+                            COLD_DISPENSED_BEVERAGES,
+                            /** Frozen dispensed beverages */
+                            FROZEN_DISPENSED_BEVERAGES,
+                            /** Other dispensed beverages */
+                            OTHER_DISPENSED_BEVERAGES,
+                            /** General snacks */
+                            GENERAL_SNACKS,
+                            /** Salty snacks */
+                            SALTY_SNACKS,
+                            /** Alternative snacks */
+                            ALTERNATIVE_SNACKS,
+                            /** Packaged sweet snacks */
+                            SWEET_SNACKS_PACKAGED,
+                            /** General candy */
+                            GENERAL_CANDY,
+                            /** Fluid milk products */
+                            FLUID_MILK_PRODUCTS,
+                            /** Packaged ice cream and novelties */
+                            PACKAGED_ICE_CREAM_NOVELTIES,
+                            /** Other dairy */
+                            OTHER_DAIRY,
+                            /** Edible groceries */
+                            GROCERIES_EDIBLE,
+                            /** Non-edible groceries */
+                            GROCERIES_NON_EDIBLE,
+                            /** Perishable groceries */
+                            GROCERIES_PERISHABLE,
+                            /** Packaged bread */
+                            BREAD_PACKAGED,
+                            /** Frozen foods */
+                            FROZEN_FOODS,
+                            /** General alcohol */
+                            GENERAL_ALCOHOL,
+                            /** Non-alcoholic beer */
+                            BEER_NON_ALCOHOLIC,
+                            /** Wine */
+                            WINE,
+                            /** Liquor */
+                            LIQUOR,
+                            /** General deli */
+                            GENERAL_DELI,
+                            /** Packaged sandwiches and deli products */
+                            PACKAGED_SANDWICHES_DELI_PRODUCTS,
+                            /** Prepared foods */
+                            PREPARED_FOODS,
+                            /** Deli items */
+                            DELI_ITEMS,
+                            /** General food service */
+                            GENERAL_FOODSERVICE,
+                            /** General lottery */
+                            GENERAL_LOTTERY,
+                            /** Instant lottery */
+                            LOTTERY_INSTANT,
+                            /** Online lottery */
+                            LOTTERY_ONLINE,
+                            /** Other lottery */
+                            LOTTERY_OTHER,
+                            /** General money order */
+                            GENERAL_MONEY_ORDER,
+                            /** Vendor payment money order */
+                            MONEY_ORDER_VENDOR_PAYMENT,
+                            /** Payroll check money order */
+                            MONEY_ORDER_PAYROLL_CHECK,
+                            /** Gift certificate money order */
+                            MONEY_ORDER_GIFT_CERTIFICATE,
+                            /** Refund check money order */
+                            MONEY_ORDER_REFUND_CHECK,
+                            /** Official check money order */
+                            MONEY_ORDER_OFFICIAL_CHECK,
+                            /** Rebate check money order */
+                            MONEY_ORDER_REBATE_CHECK,
+                            /** Dividend check money order */
+                            MONEY_ORDER_DIVIDEND_CHECK,
+                            /** Utility check money order */
+                            MONEY_ORDER_UTILITY_CHECK,
+                            /** General store service */
+                            GENERAL_STORE_SERVICE,
+                            /** Home delivery */
+                            HOME_DELIVERY,
+                            /** Prepaid card purchase */
+                            PREPAID_CARDS_PURCHASE,
+                            /** Prepaid card activation or recharge */
+                            PREPAID_CARDS_ACTIVATION_RECHARGE,
+                            /** Membership or loyalty */
+                            MEMBERSHIP_LOYALTY,
+                            /** General publications */
+                            GENERAL_PUBLICATIONS,
+                            /** PIN activation of a prepaid card */
+                            PIN_ACTIVATE_PREPAID_CARD,
+                            /** PIN return of a prepaid card */
+                            PIN_RETURN_PREPAID_CARD,
+                            /** Enable device or handset unlock */
+                            ENABLE_DEVICE_HANDSET_UNLOCK,
+                            /** Disable device or handset lock */
+                            DISABLE_DEVICE_HANDSET_LOCK,
+                            /** Third-party prepaid card activation */
+                            THIRD_PARTY_PREPAID_CARD_ACTIVATE,
+                            /** Third-party prepaid card reload */
+                            THIRD_PARTY_PREPAID_CARD_RELOAD,
+                            /** Financial prepaid card activation */
+                            FINANCIAL_PREPAID_CARD_ACTIVATE,
+                            /** Financial prepaid card reload */
+                            FINANCIAL_PREPAID_CARD_RELOAD,
+                            /** Proprietary prepaid card activation */
+                            PROPRIETARY_PREPAID_CARD_ACTIVATE,
+                            /** Proprietary prepaid card reload */
+                            PROPRIETARY_PREPAID_CARD_RELOAD,
+                            /** General purpose card activation */
+                            GENERAL_PURPOSE_ACTIVATE,
+                            /** General purpose card reload */
+                            GENERAL_PURPOSE_RELOAD,
+                            /** Real-time recharge */
+                            REAL_TIME_RECHARGE,
+                            /** Wireless real-time recharge */
+                            WIRELESS_REAL_TIME_RECHARGE,
+                            /** Single payee bill pay */
+                            SINGLE_PAYEE_BILL_PAY,
+                            /** Multiple payee bill pay */
+                            MULTIPLE_PAYEE_BILL_PAY,
+                            /** Packaged diesel exhaust fluid */
+                            PACKAGED_DIESEL_EXHAUST_FLUID,
+                            /** Packaged B99 biodiesel */
+                            PACKAGED_B99,
+                            /** Packaged B100 biodiesel */
+                            PACKAGED_B100,
+                            /** Packaged additive */
+                            PACKAGED_ADDITIVE,
+                            /** Packaged kerosene */
+                            PACKAGED_KEROSENE,
+                            /** Packaged propane */
+                            PACKAGED_PROPANE,
+                            /** Miscellaneous packaged fuels */
+                            MISCELLANEOUS_PACKAGED_FUELS,
+                            /** Marine service */
+                            MARINE_SERVICE,
+                            /** Marine labor */
+                            MARINE_LABOR,
+                            /** Marine work order */
+                            MARINE_WORK_ORDER,
+                            /** Launch fee */
+                            LAUNCH_FEE,
+                            /** Slip rental */
+                            SLIP_RENTAL,
+                            /** Miscellaneous marine products and services */
+                            MISCELLANEOUS_MARINE_PRODUCTS_SERVICES,
+                            /** Scales */
+                            SCALES,
+                            /** Shower */
+                            SHOWER,
+                            /** Tire repair */
+                            TIRE_REPAIR,
+                            /** Lodging */
+                            LODGING,
+                            /** Wash out */
+                            WASH_OUT,
+                            /** Trailer wash */
+                            TRAILER_WASH,
+                            /** Recreational vehicle dump fee */
+                            RECREATIONAL_VEHICLE_DUMP_FEE,
+                            /** Electric vehicle charging fee */
+                            ELECTRIC_VEHICLE_CHARGING_FEE,
+                            /** Electric vehicle battery exchanges */
+                            ELECTRIC_VEHICLE_BATTERY_EXCHANGES,
+                            /** Toll payments */
+                            TOLL_PAYMENTS,
+                            /** Self service car wash */
+                            SELF_SERVICE_CAR_WASH,
+                            /** Car care and detailing */
+                            CAR_CARE_DETAILING,
+                            /** Cannabidiol */
+                            CANNABIDIOL,
+                            /** Discount */
+                            DISCOUNT,
+                            /** Coupon */
+                            COUPON,
+                            /** Instant lottery pay out */
+                            LOTTERY_PAY_OUT_INSTANT,
+                            /** Online lottery pay out */
+                            LOTTERY_PAY_OUT_ONLINE,
+                            /** Other lottery pay out */
+                            LOTTERY_PAY_OUT_OTHER,
+                            /** Split tender */
+                            SPLIT_TENDER,
+                            /** Tax discount or forgiven tax */
+                            TAX_DISCOUNT_FORGIVEN,
+                            /** Local discount */
+                            LOCAL_DISCOUNT,
+                            /** Point-of-sale loyalty reserved discount */
+                            POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT,
+                            /** Bottle deposit refund */
+                            BOTTLE_DEPOSIT_REFUND,
+                            /** Miscellaneous negative administrative item */
+                            MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE,
+                            /** Tax */
+                            TAX,
+                            /** Cash back */
+                            CASH_BACK,
+                            /** Cash back fee */
+                            CASH_BACK_FEE,
+                            /** Fee */
+                            FEE,
+                            /** Miscellaneous aviation tax */
+                            MISCELLANEOUS_AVIATION_TAX,
+                            /**
+                             * Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added
+                             * tax
+                             */
+                            CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX,
+                            /**
+                             * Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                             */
+                            CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX,
+                            /** Canadian SWT rate */
+                            SWT_RATE_CANADIAN,
+                            /** Jet fuel federal excise tax */
+                            JET_FEDERAL_EXCISE_TAX,
+                            /** Aviation gasoline federal excise tax */
+                            AVIATION_GASOLINE_FEDERAL_EXCISE_TAX,
+                            /** Charity */
+                            CHARITY,
+                            /** Gratuity */
+                            GRATUITY,
+                            /** Bottle deposit */
+                            BOTTLE_DEPOSIT,
+                            /** Miscellaneous administrative item */
+                            MISCELLANEOUS_ADMINISTRATIVE,
+                            /** General merchandise */
+                            GENERAL_MERCHANDISE,
+                            /** General ice */
+                            GENERAL_ICE,
+                            /** General tobacco */
+                            GENERAL_TOBACCO,
+                            /** Cigarettes */
+                            CIGARETTES,
+                            /** Other tobacco */
+                            TOBACCO_OTHER,
+                            /** General packaged beverage */
+                            GENERAL_PACKAGED_BEVERAGE,
+                            /** Non-alcoholic packaged beverages */
+                            PACKAGED_BEVERAGES_NON_ALCOHOLIC,
+                            /** Packaged juice */
+                            PACKAGED_JUICE,
+                            /** Other packaged beverages */
+                            OTHER_PACKAGED_BEVERAGES,
+                            /** Unknown */
+                            UNKNOWN,
+                        }
+
+                        /**
+                         * An enum containing [NonFuelProductCode]'s known values, as well as an
+                         * [_UNKNOWN] member.
+                         *
+                         * An instance of [NonFuelProductCode] can contain an unknown value in a
+                         * couple of cases:
+                         * - It was deserialized from data that doesn't match any known member. For
+                         *   example, if the SDK is on an older version than the API, then the API
+                         *   may respond with new members that the SDK is unaware of.
+                         * - It was constructed with an arbitrary value using the [of] method.
+                         */
+                        enum class Value {
+                            /** Motor oil */
+                            MOTOR_OIL,
+                            /** Oil change */
+                            OIL_CHANGE,
+                            /** Engine service */
+                            ENGINE_SERVICE,
+                            /** Transmission service */
+                            TRANSMISSION_SERVICE,
+                            /** Brake service */
+                            BRAKE_SERVICE,
+                            /** Repairs */
+                            REPAIRS,
+                            /** Tires, batteries, and accessories */
+                            TIRES_BATTERIES_AND_ACCESSORIES,
+                            /** Tires */
+                            TIRES,
+                            /** Batteries */
+                            BATTERIES,
+                            /** Vehicle accessories */
+                            VEHICLE_ACCESSORIES,
+                            /** Vehicle glass */
+                            VEHICLE_GLASS,
+                            /** Car wash */
+                            CAR_WASH,
+                            /** De-icing */
+                            DE_ICING,
+                            /** Auxiliary power unit or aircraft jump seat */
+                            AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT,
+                            /** Hangar fee */
+                            HANGAR_FEE,
+                            /** Landing fee */
+                            LANDING_FEE,
+                            /** Ramp fees */
+                            RAMP_FEES,
+                            /** Call out fee */
+                            CALL_OUT_FEE,
+                            /** Aircraft rental */
+                            AIRCRAFT_RENTAL,
+                            /** Instruction fee */
+                            INSTRUCTION_FEE,
+                            /** Miscellaneous aviation products and services */
+                            MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES,
+                            /** Flight planning fees */
+                            FLIGHT_PLANNING_FEES,
+                            /** Weather fees */
+                            WEATHER_FEES,
+                            /** Charter fee */
+                            CHARTER_FEE,
+                            /** Aircraft ground hauling */
+                            AIRCRAFT_GROUND_HAULING,
+                            /** Communication fee */
+                            COMMUNICATION_FEE,
+                            /** Aircraft cleaning */
+                            AIRCRAFT_CLEANING,
+                            /** Cargo handling */
+                            CARGO_HANDLING,
+                            /** Aircraft accessories */
+                            AIRCRAFT_ACCESSORIES,
+                            /** Avionics */
+                            AVIONICS,
+                            /** Aircraft maintenance */
+                            AIRCRAFT_MAINTENANCE,
+                            /** Aircraft fuel additive */
+                            AIRCRAFT_FUEL_ADDITIVE,
+                            /** Catering */
+                            CATERING,
+                            /** General health and beauty care */
+                            GENERAL_HEALTH_BEAUTY_CARE,
+                            /** General grocery */
+                            GENERAL_GROCERY,
+                            /** Soda */
+                            SODA,
+                            /** Alcoholic beer */
+                            BEER_ALCOHOLIC,
+                            /** General dairy */
+                            GENERAL_DAIRY,
+                            /** Miscellaneous */
+                            MISCELLANEOUS,
+                            /** Sales tax */
+                            SALES_TAX,
+                            /** Storage */
+                            STORAGE,
+                            /** Aircraft ground power unit */
+                            AIRCRAFT_GROUND_POWER_UNIT,
+                            /** Aircraft labor */
+                            AIRCRAFT_LABOR,
+                            /** Aircraft work order */
+                            AIRCRAFT_WORK_ORDER,
+                            /** Aircraft service */
+                            AIRCRAFT_SERVICE,
+                            /** Transportation */
+                            TRANSPORTATION,
+                            /** Flight plans and weather brief */
+                            FLIGHT_PLANS_WEATHER_BRIEF,
+                            /** Pilot supplies */
+                            PILOT_SUPPLIES,
+                            /** Aircraft parking fees */
+                            AIRCRAFT_PARKING_FEES,
+                            /** Aircraft tie down fees */
+                            AIRCRAFT_TIE_DOWN_FEES,
+                            /** Aircraft sanitation fees */
+                            AIRCRAFT_SANITATION_FEES,
+                            /** Aircraft parts */
+                            AIRCRAFT_PARTS,
+                            /** Oxygen */
+                            OXYGEN,
+                            /** De-fuel */
+                            DE_FUEL,
+                            /** Re-service */
+                            RE_SERVICE,
+                            /** Static dissipater additive */
+                            STATIC_DISSIPATER_ADDITIVE,
+                            /** Corrosion inhibitor */
+                            CORROSION_INHIBITOR,
+                            /** Airport fees */
+                            AIRPORT_FEES,
+                            /** Overtime fees */
+                            OVERTIME_FEES,
+                            /** IT bladder */
+                            IT_BLADDER,
+                            /** Ground equipment service fees */
+                            GROUND_EQUIPMENT_SERVICE_FEES,
+                            /** Secure fees */
+                            SECURE_FEES,
+                            /** Flow fee */
+                            FLOW_FEE,
+                            /** General automotive merchandise */
+                            GENERAL_AUTOMOTIVE_MERCHANDISE,
+                            /** Oil filter */
+                            OIL_FILTER,
+                            /** Work order */
+                            WORK_ORDER,
+                            /** Antifreeze */
+                            ANTI_FREEZE,
+                            /** Washer fluid */
+                            WASHER_FLUID,
+                            /** Brake fluid */
+                            BRAKE_FLUID,
+                            /** Federal excise tax on tires */
+                            FEDERAL_EXCISE_TAX_TIRES,
+                            /** Tire rotation */
+                            TIRE_ROTATION,
+                            /** Lube */
+                            LUBE,
+                            /** Inspection */
+                            INSPECTION,
+                            /** Labor */
+                            LABOR,
+                            /** Towing */
+                            TOWING,
+                            /** Road service */
+                            ROAD_SERVICE,
+                            /** Vehicle parts */
+                            VEHICLE_PARTS,
+                            /** Preventative maintenance */
+                            PREVENTATIVE_MAINTENANCE,
+                            /** Air conditioning service */
+                            AIR_CONDITIONING_SERVICE,
+                            /** Exhaust service */
+                            EXHAUST_SERVICE,
+                            /** Body work */
+                            BODY_WORK,
+                            /** Synthetic oil */
+                            SYNTHETIC_OIL,
+                            /** Lamps */
+                            LAMPS,
+                            /** Wipers */
+                            WIPERS,
+                            /** Hoses */
+                            HOSES,
+                            /** Tire-related services, such as wheel balancing and valve stems */
+                            TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM,
+                            /** Service package */
+                            SERVICE_PACKAGE,
+                            /** Vehicle parking */
+                            VEHICLE_PARKING,
+                            /** Truck tank cleaning */
+                            TRUCK_TANK_CLEANING,
+                            /** Other lubricants */
+                            OTHER_LUBRICANTS,
+                            /** Injected vehicle fuel additives or treatment */
+                            VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED,
+                            /** Vehicle rental */
+                            VEHICLE_RENTAL,
+                            /** Air filter */
+                            AIR_FILTER,
+                            /** Vehicle preparation */
+                            VEHICLE_PREPARATION,
+                            /** Fuel system */
+                            FUEL_SYSTEM,
+                            /** Miscellaneous vehicle products and services */
+                            MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES,
+                            /** General dispensed beverage */
+                            GENERAL_DISPENSED_BEVERAGE,
+                            /** Hot dispensed beverages */
+                            HOT_DISPENSED_BEVERAGES,
+                            /** Cold dispensed beverages */
+                            COLD_DISPENSED_BEVERAGES,
+                            /** Frozen dispensed beverages */
+                            FROZEN_DISPENSED_BEVERAGES,
+                            /** Other dispensed beverages */
+                            OTHER_DISPENSED_BEVERAGES,
+                            /** General snacks */
+                            GENERAL_SNACKS,
+                            /** Salty snacks */
+                            SALTY_SNACKS,
+                            /** Alternative snacks */
+                            ALTERNATIVE_SNACKS,
+                            /** Packaged sweet snacks */
+                            SWEET_SNACKS_PACKAGED,
+                            /** General candy */
+                            GENERAL_CANDY,
+                            /** Fluid milk products */
+                            FLUID_MILK_PRODUCTS,
+                            /** Packaged ice cream and novelties */
+                            PACKAGED_ICE_CREAM_NOVELTIES,
+                            /** Other dairy */
+                            OTHER_DAIRY,
+                            /** Edible groceries */
+                            GROCERIES_EDIBLE,
+                            /** Non-edible groceries */
+                            GROCERIES_NON_EDIBLE,
+                            /** Perishable groceries */
+                            GROCERIES_PERISHABLE,
+                            /** Packaged bread */
+                            BREAD_PACKAGED,
+                            /** Frozen foods */
+                            FROZEN_FOODS,
+                            /** General alcohol */
+                            GENERAL_ALCOHOL,
+                            /** Non-alcoholic beer */
+                            BEER_NON_ALCOHOLIC,
+                            /** Wine */
+                            WINE,
+                            /** Liquor */
+                            LIQUOR,
+                            /** General deli */
+                            GENERAL_DELI,
+                            /** Packaged sandwiches and deli products */
+                            PACKAGED_SANDWICHES_DELI_PRODUCTS,
+                            /** Prepared foods */
+                            PREPARED_FOODS,
+                            /** Deli items */
+                            DELI_ITEMS,
+                            /** General food service */
+                            GENERAL_FOODSERVICE,
+                            /** General lottery */
+                            GENERAL_LOTTERY,
+                            /** Instant lottery */
+                            LOTTERY_INSTANT,
+                            /** Online lottery */
+                            LOTTERY_ONLINE,
+                            /** Other lottery */
+                            LOTTERY_OTHER,
+                            /** General money order */
+                            GENERAL_MONEY_ORDER,
+                            /** Vendor payment money order */
+                            MONEY_ORDER_VENDOR_PAYMENT,
+                            /** Payroll check money order */
+                            MONEY_ORDER_PAYROLL_CHECK,
+                            /** Gift certificate money order */
+                            MONEY_ORDER_GIFT_CERTIFICATE,
+                            /** Refund check money order */
+                            MONEY_ORDER_REFUND_CHECK,
+                            /** Official check money order */
+                            MONEY_ORDER_OFFICIAL_CHECK,
+                            /** Rebate check money order */
+                            MONEY_ORDER_REBATE_CHECK,
+                            /** Dividend check money order */
+                            MONEY_ORDER_DIVIDEND_CHECK,
+                            /** Utility check money order */
+                            MONEY_ORDER_UTILITY_CHECK,
+                            /** General store service */
+                            GENERAL_STORE_SERVICE,
+                            /** Home delivery */
+                            HOME_DELIVERY,
+                            /** Prepaid card purchase */
+                            PREPAID_CARDS_PURCHASE,
+                            /** Prepaid card activation or recharge */
+                            PREPAID_CARDS_ACTIVATION_RECHARGE,
+                            /** Membership or loyalty */
+                            MEMBERSHIP_LOYALTY,
+                            /** General publications */
+                            GENERAL_PUBLICATIONS,
+                            /** PIN activation of a prepaid card */
+                            PIN_ACTIVATE_PREPAID_CARD,
+                            /** PIN return of a prepaid card */
+                            PIN_RETURN_PREPAID_CARD,
+                            /** Enable device or handset unlock */
+                            ENABLE_DEVICE_HANDSET_UNLOCK,
+                            /** Disable device or handset lock */
+                            DISABLE_DEVICE_HANDSET_LOCK,
+                            /** Third-party prepaid card activation */
+                            THIRD_PARTY_PREPAID_CARD_ACTIVATE,
+                            /** Third-party prepaid card reload */
+                            THIRD_PARTY_PREPAID_CARD_RELOAD,
+                            /** Financial prepaid card activation */
+                            FINANCIAL_PREPAID_CARD_ACTIVATE,
+                            /** Financial prepaid card reload */
+                            FINANCIAL_PREPAID_CARD_RELOAD,
+                            /** Proprietary prepaid card activation */
+                            PROPRIETARY_PREPAID_CARD_ACTIVATE,
+                            /** Proprietary prepaid card reload */
+                            PROPRIETARY_PREPAID_CARD_RELOAD,
+                            /** General purpose card activation */
+                            GENERAL_PURPOSE_ACTIVATE,
+                            /** General purpose card reload */
+                            GENERAL_PURPOSE_RELOAD,
+                            /** Real-time recharge */
+                            REAL_TIME_RECHARGE,
+                            /** Wireless real-time recharge */
+                            WIRELESS_REAL_TIME_RECHARGE,
+                            /** Single payee bill pay */
+                            SINGLE_PAYEE_BILL_PAY,
+                            /** Multiple payee bill pay */
+                            MULTIPLE_PAYEE_BILL_PAY,
+                            /** Packaged diesel exhaust fluid */
+                            PACKAGED_DIESEL_EXHAUST_FLUID,
+                            /** Packaged B99 biodiesel */
+                            PACKAGED_B99,
+                            /** Packaged B100 biodiesel */
+                            PACKAGED_B100,
+                            /** Packaged additive */
+                            PACKAGED_ADDITIVE,
+                            /** Packaged kerosene */
+                            PACKAGED_KEROSENE,
+                            /** Packaged propane */
+                            PACKAGED_PROPANE,
+                            /** Miscellaneous packaged fuels */
+                            MISCELLANEOUS_PACKAGED_FUELS,
+                            /** Marine service */
+                            MARINE_SERVICE,
+                            /** Marine labor */
+                            MARINE_LABOR,
+                            /** Marine work order */
+                            MARINE_WORK_ORDER,
+                            /** Launch fee */
+                            LAUNCH_FEE,
+                            /** Slip rental */
+                            SLIP_RENTAL,
+                            /** Miscellaneous marine products and services */
+                            MISCELLANEOUS_MARINE_PRODUCTS_SERVICES,
+                            /** Scales */
+                            SCALES,
+                            /** Shower */
+                            SHOWER,
+                            /** Tire repair */
+                            TIRE_REPAIR,
+                            /** Lodging */
+                            LODGING,
+                            /** Wash out */
+                            WASH_OUT,
+                            /** Trailer wash */
+                            TRAILER_WASH,
+                            /** Recreational vehicle dump fee */
+                            RECREATIONAL_VEHICLE_DUMP_FEE,
+                            /** Electric vehicle charging fee */
+                            ELECTRIC_VEHICLE_CHARGING_FEE,
+                            /** Electric vehicle battery exchanges */
+                            ELECTRIC_VEHICLE_BATTERY_EXCHANGES,
+                            /** Toll payments */
+                            TOLL_PAYMENTS,
+                            /** Self service car wash */
+                            SELF_SERVICE_CAR_WASH,
+                            /** Car care and detailing */
+                            CAR_CARE_DETAILING,
+                            /** Cannabidiol */
+                            CANNABIDIOL,
+                            /** Discount */
+                            DISCOUNT,
+                            /** Coupon */
+                            COUPON,
+                            /** Instant lottery pay out */
+                            LOTTERY_PAY_OUT_INSTANT,
+                            /** Online lottery pay out */
+                            LOTTERY_PAY_OUT_ONLINE,
+                            /** Other lottery pay out */
+                            LOTTERY_PAY_OUT_OTHER,
+                            /** Split tender */
+                            SPLIT_TENDER,
+                            /** Tax discount or forgiven tax */
+                            TAX_DISCOUNT_FORGIVEN,
+                            /** Local discount */
+                            LOCAL_DISCOUNT,
+                            /** Point-of-sale loyalty reserved discount */
+                            POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT,
+                            /** Bottle deposit refund */
+                            BOTTLE_DEPOSIT_REFUND,
+                            /** Miscellaneous negative administrative item */
+                            MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE,
+                            /** Tax */
+                            TAX,
+                            /** Cash back */
+                            CASH_BACK,
+                            /** Cash back fee */
+                            CASH_BACK_FEE,
+                            /** Fee */
+                            FEE,
+                            /** Miscellaneous aviation tax */
+                            MISCELLANEOUS_AVIATION_TAX,
+                            /**
+                             * Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added
+                             * tax
+                             */
+                            CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX,
+                            /**
+                             * Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                             */
+                            CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX,
+                            /** Canadian SWT rate */
+                            SWT_RATE_CANADIAN,
+                            /** Jet fuel federal excise tax */
+                            JET_FEDERAL_EXCISE_TAX,
+                            /** Aviation gasoline federal excise tax */
+                            AVIATION_GASOLINE_FEDERAL_EXCISE_TAX,
+                            /** Charity */
+                            CHARITY,
+                            /** Gratuity */
+                            GRATUITY,
+                            /** Bottle deposit */
+                            BOTTLE_DEPOSIT,
+                            /** Miscellaneous administrative item */
+                            MISCELLANEOUS_ADMINISTRATIVE,
+                            /** General merchandise */
+                            GENERAL_MERCHANDISE,
+                            /** General ice */
+                            GENERAL_ICE,
+                            /** General tobacco */
+                            GENERAL_TOBACCO,
+                            /** Cigarettes */
+                            CIGARETTES,
+                            /** Other tobacco */
+                            TOBACCO_OTHER,
+                            /** General packaged beverage */
+                            GENERAL_PACKAGED_BEVERAGE,
+                            /** Non-alcoholic packaged beverages */
+                            PACKAGED_BEVERAGES_NON_ALCOHOLIC,
+                            /** Packaged juice */
+                            PACKAGED_JUICE,
+                            /** Other packaged beverages */
+                            OTHER_PACKAGED_BEVERAGES,
+                            /** Unknown */
+                            UNKNOWN,
+                            /**
+                             * An enum member indicating that [NonFuelProductCode] was instantiated
+                             * with an unknown value.
+                             */
+                            _UNKNOWN,
+                        }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value, or
+                         * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                         *
+                         * Use the [known] method instead if you're certain the value is always
+                         * known or if you want to throw for the unknown case.
+                         */
+                        fun value(): Value =
+                            when (this) {
+                                MOTOR_OIL -> Value.MOTOR_OIL
+                                OIL_CHANGE -> Value.OIL_CHANGE
+                                ENGINE_SERVICE -> Value.ENGINE_SERVICE
+                                TRANSMISSION_SERVICE -> Value.TRANSMISSION_SERVICE
+                                BRAKE_SERVICE -> Value.BRAKE_SERVICE
+                                REPAIRS -> Value.REPAIRS
+                                TIRES_BATTERIES_AND_ACCESSORIES ->
+                                    Value.TIRES_BATTERIES_AND_ACCESSORIES
+                                TIRES -> Value.TIRES
+                                BATTERIES -> Value.BATTERIES
+                                VEHICLE_ACCESSORIES -> Value.VEHICLE_ACCESSORIES
+                                VEHICLE_GLASS -> Value.VEHICLE_GLASS
+                                CAR_WASH -> Value.CAR_WASH
+                                DE_ICING -> Value.DE_ICING
+                                AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT ->
+                                    Value.AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT
+                                HANGAR_FEE -> Value.HANGAR_FEE
+                                LANDING_FEE -> Value.LANDING_FEE
+                                RAMP_FEES -> Value.RAMP_FEES
+                                CALL_OUT_FEE -> Value.CALL_OUT_FEE
+                                AIRCRAFT_RENTAL -> Value.AIRCRAFT_RENTAL
+                                INSTRUCTION_FEE -> Value.INSTRUCTION_FEE
+                                MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES ->
+                                    Value.MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES
+                                FLIGHT_PLANNING_FEES -> Value.FLIGHT_PLANNING_FEES
+                                WEATHER_FEES -> Value.WEATHER_FEES
+                                CHARTER_FEE -> Value.CHARTER_FEE
+                                AIRCRAFT_GROUND_HAULING -> Value.AIRCRAFT_GROUND_HAULING
+                                COMMUNICATION_FEE -> Value.COMMUNICATION_FEE
+                                AIRCRAFT_CLEANING -> Value.AIRCRAFT_CLEANING
+                                CARGO_HANDLING -> Value.CARGO_HANDLING
+                                AIRCRAFT_ACCESSORIES -> Value.AIRCRAFT_ACCESSORIES
+                                AVIONICS -> Value.AVIONICS
+                                AIRCRAFT_MAINTENANCE -> Value.AIRCRAFT_MAINTENANCE
+                                AIRCRAFT_FUEL_ADDITIVE -> Value.AIRCRAFT_FUEL_ADDITIVE
+                                CATERING -> Value.CATERING
+                                GENERAL_HEALTH_BEAUTY_CARE -> Value.GENERAL_HEALTH_BEAUTY_CARE
+                                GENERAL_GROCERY -> Value.GENERAL_GROCERY
+                                SODA -> Value.SODA
+                                BEER_ALCOHOLIC -> Value.BEER_ALCOHOLIC
+                                GENERAL_DAIRY -> Value.GENERAL_DAIRY
+                                MISCELLANEOUS -> Value.MISCELLANEOUS
+                                SALES_TAX -> Value.SALES_TAX
+                                STORAGE -> Value.STORAGE
+                                AIRCRAFT_GROUND_POWER_UNIT -> Value.AIRCRAFT_GROUND_POWER_UNIT
+                                AIRCRAFT_LABOR -> Value.AIRCRAFT_LABOR
+                                AIRCRAFT_WORK_ORDER -> Value.AIRCRAFT_WORK_ORDER
+                                AIRCRAFT_SERVICE -> Value.AIRCRAFT_SERVICE
+                                TRANSPORTATION -> Value.TRANSPORTATION
+                                FLIGHT_PLANS_WEATHER_BRIEF -> Value.FLIGHT_PLANS_WEATHER_BRIEF
+                                PILOT_SUPPLIES -> Value.PILOT_SUPPLIES
+                                AIRCRAFT_PARKING_FEES -> Value.AIRCRAFT_PARKING_FEES
+                                AIRCRAFT_TIE_DOWN_FEES -> Value.AIRCRAFT_TIE_DOWN_FEES
+                                AIRCRAFT_SANITATION_FEES -> Value.AIRCRAFT_SANITATION_FEES
+                                AIRCRAFT_PARTS -> Value.AIRCRAFT_PARTS
+                                OXYGEN -> Value.OXYGEN
+                                DE_FUEL -> Value.DE_FUEL
+                                RE_SERVICE -> Value.RE_SERVICE
+                                STATIC_DISSIPATER_ADDITIVE -> Value.STATIC_DISSIPATER_ADDITIVE
+                                CORROSION_INHIBITOR -> Value.CORROSION_INHIBITOR
+                                AIRPORT_FEES -> Value.AIRPORT_FEES
+                                OVERTIME_FEES -> Value.OVERTIME_FEES
+                                IT_BLADDER -> Value.IT_BLADDER
+                                GROUND_EQUIPMENT_SERVICE_FEES -> Value.GROUND_EQUIPMENT_SERVICE_FEES
+                                SECURE_FEES -> Value.SECURE_FEES
+                                FLOW_FEE -> Value.FLOW_FEE
+                                GENERAL_AUTOMOTIVE_MERCHANDISE ->
+                                    Value.GENERAL_AUTOMOTIVE_MERCHANDISE
+                                OIL_FILTER -> Value.OIL_FILTER
+                                WORK_ORDER -> Value.WORK_ORDER
+                                ANTI_FREEZE -> Value.ANTI_FREEZE
+                                WASHER_FLUID -> Value.WASHER_FLUID
+                                BRAKE_FLUID -> Value.BRAKE_FLUID
+                                FEDERAL_EXCISE_TAX_TIRES -> Value.FEDERAL_EXCISE_TAX_TIRES
+                                TIRE_ROTATION -> Value.TIRE_ROTATION
+                                LUBE -> Value.LUBE
+                                INSPECTION -> Value.INSPECTION
+                                LABOR -> Value.LABOR
+                                TOWING -> Value.TOWING
+                                ROAD_SERVICE -> Value.ROAD_SERVICE
+                                VEHICLE_PARTS -> Value.VEHICLE_PARTS
+                                PREVENTATIVE_MAINTENANCE -> Value.PREVENTATIVE_MAINTENANCE
+                                AIR_CONDITIONING_SERVICE -> Value.AIR_CONDITIONING_SERVICE
+                                EXHAUST_SERVICE -> Value.EXHAUST_SERVICE
+                                BODY_WORK -> Value.BODY_WORK
+                                SYNTHETIC_OIL -> Value.SYNTHETIC_OIL
+                                LAMPS -> Value.LAMPS
+                                WIPERS -> Value.WIPERS
+                                HOSES -> Value.HOSES
+                                TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM ->
+                                    Value.TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM
+                                SERVICE_PACKAGE -> Value.SERVICE_PACKAGE
+                                VEHICLE_PARKING -> Value.VEHICLE_PARKING
+                                TRUCK_TANK_CLEANING -> Value.TRUCK_TANK_CLEANING
+                                OTHER_LUBRICANTS -> Value.OTHER_LUBRICANTS
+                                VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED ->
+                                    Value.VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED
+                                VEHICLE_RENTAL -> Value.VEHICLE_RENTAL
+                                AIR_FILTER -> Value.AIR_FILTER
+                                VEHICLE_PREPARATION -> Value.VEHICLE_PREPARATION
+                                FUEL_SYSTEM -> Value.FUEL_SYSTEM
+                                MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES ->
+                                    Value.MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES
+                                GENERAL_DISPENSED_BEVERAGE -> Value.GENERAL_DISPENSED_BEVERAGE
+                                HOT_DISPENSED_BEVERAGES -> Value.HOT_DISPENSED_BEVERAGES
+                                COLD_DISPENSED_BEVERAGES -> Value.COLD_DISPENSED_BEVERAGES
+                                FROZEN_DISPENSED_BEVERAGES -> Value.FROZEN_DISPENSED_BEVERAGES
+                                OTHER_DISPENSED_BEVERAGES -> Value.OTHER_DISPENSED_BEVERAGES
+                                GENERAL_SNACKS -> Value.GENERAL_SNACKS
+                                SALTY_SNACKS -> Value.SALTY_SNACKS
+                                ALTERNATIVE_SNACKS -> Value.ALTERNATIVE_SNACKS
+                                SWEET_SNACKS_PACKAGED -> Value.SWEET_SNACKS_PACKAGED
+                                GENERAL_CANDY -> Value.GENERAL_CANDY
+                                FLUID_MILK_PRODUCTS -> Value.FLUID_MILK_PRODUCTS
+                                PACKAGED_ICE_CREAM_NOVELTIES -> Value.PACKAGED_ICE_CREAM_NOVELTIES
+                                OTHER_DAIRY -> Value.OTHER_DAIRY
+                                GROCERIES_EDIBLE -> Value.GROCERIES_EDIBLE
+                                GROCERIES_NON_EDIBLE -> Value.GROCERIES_NON_EDIBLE
+                                GROCERIES_PERISHABLE -> Value.GROCERIES_PERISHABLE
+                                BREAD_PACKAGED -> Value.BREAD_PACKAGED
+                                FROZEN_FOODS -> Value.FROZEN_FOODS
+                                GENERAL_ALCOHOL -> Value.GENERAL_ALCOHOL
+                                BEER_NON_ALCOHOLIC -> Value.BEER_NON_ALCOHOLIC
+                                WINE -> Value.WINE
+                                LIQUOR -> Value.LIQUOR
+                                GENERAL_DELI -> Value.GENERAL_DELI
+                                PACKAGED_SANDWICHES_DELI_PRODUCTS ->
+                                    Value.PACKAGED_SANDWICHES_DELI_PRODUCTS
+                                PREPARED_FOODS -> Value.PREPARED_FOODS
+                                DELI_ITEMS -> Value.DELI_ITEMS
+                                GENERAL_FOODSERVICE -> Value.GENERAL_FOODSERVICE
+                                GENERAL_LOTTERY -> Value.GENERAL_LOTTERY
+                                LOTTERY_INSTANT -> Value.LOTTERY_INSTANT
+                                LOTTERY_ONLINE -> Value.LOTTERY_ONLINE
+                                LOTTERY_OTHER -> Value.LOTTERY_OTHER
+                                GENERAL_MONEY_ORDER -> Value.GENERAL_MONEY_ORDER
+                                MONEY_ORDER_VENDOR_PAYMENT -> Value.MONEY_ORDER_VENDOR_PAYMENT
+                                MONEY_ORDER_PAYROLL_CHECK -> Value.MONEY_ORDER_PAYROLL_CHECK
+                                MONEY_ORDER_GIFT_CERTIFICATE -> Value.MONEY_ORDER_GIFT_CERTIFICATE
+                                MONEY_ORDER_REFUND_CHECK -> Value.MONEY_ORDER_REFUND_CHECK
+                                MONEY_ORDER_OFFICIAL_CHECK -> Value.MONEY_ORDER_OFFICIAL_CHECK
+                                MONEY_ORDER_REBATE_CHECK -> Value.MONEY_ORDER_REBATE_CHECK
+                                MONEY_ORDER_DIVIDEND_CHECK -> Value.MONEY_ORDER_DIVIDEND_CHECK
+                                MONEY_ORDER_UTILITY_CHECK -> Value.MONEY_ORDER_UTILITY_CHECK
+                                GENERAL_STORE_SERVICE -> Value.GENERAL_STORE_SERVICE
+                                HOME_DELIVERY -> Value.HOME_DELIVERY
+                                PREPAID_CARDS_PURCHASE -> Value.PREPAID_CARDS_PURCHASE
+                                PREPAID_CARDS_ACTIVATION_RECHARGE ->
+                                    Value.PREPAID_CARDS_ACTIVATION_RECHARGE
+                                MEMBERSHIP_LOYALTY -> Value.MEMBERSHIP_LOYALTY
+                                GENERAL_PUBLICATIONS -> Value.GENERAL_PUBLICATIONS
+                                PIN_ACTIVATE_PREPAID_CARD -> Value.PIN_ACTIVATE_PREPAID_CARD
+                                PIN_RETURN_PREPAID_CARD -> Value.PIN_RETURN_PREPAID_CARD
+                                ENABLE_DEVICE_HANDSET_UNLOCK -> Value.ENABLE_DEVICE_HANDSET_UNLOCK
+                                DISABLE_DEVICE_HANDSET_LOCK -> Value.DISABLE_DEVICE_HANDSET_LOCK
+                                THIRD_PARTY_PREPAID_CARD_ACTIVATE ->
+                                    Value.THIRD_PARTY_PREPAID_CARD_ACTIVATE
+                                THIRD_PARTY_PREPAID_CARD_RELOAD ->
+                                    Value.THIRD_PARTY_PREPAID_CARD_RELOAD
+                                FINANCIAL_PREPAID_CARD_ACTIVATE ->
+                                    Value.FINANCIAL_PREPAID_CARD_ACTIVATE
+                                FINANCIAL_PREPAID_CARD_RELOAD -> Value.FINANCIAL_PREPAID_CARD_RELOAD
+                                PROPRIETARY_PREPAID_CARD_ACTIVATE ->
+                                    Value.PROPRIETARY_PREPAID_CARD_ACTIVATE
+                                PROPRIETARY_PREPAID_CARD_RELOAD ->
+                                    Value.PROPRIETARY_PREPAID_CARD_RELOAD
+                                GENERAL_PURPOSE_ACTIVATE -> Value.GENERAL_PURPOSE_ACTIVATE
+                                GENERAL_PURPOSE_RELOAD -> Value.GENERAL_PURPOSE_RELOAD
+                                REAL_TIME_RECHARGE -> Value.REAL_TIME_RECHARGE
+                                WIRELESS_REAL_TIME_RECHARGE -> Value.WIRELESS_REAL_TIME_RECHARGE
+                                SINGLE_PAYEE_BILL_PAY -> Value.SINGLE_PAYEE_BILL_PAY
+                                MULTIPLE_PAYEE_BILL_PAY -> Value.MULTIPLE_PAYEE_BILL_PAY
+                                PACKAGED_DIESEL_EXHAUST_FLUID -> Value.PACKAGED_DIESEL_EXHAUST_FLUID
+                                PACKAGED_B99 -> Value.PACKAGED_B99
+                                PACKAGED_B100 -> Value.PACKAGED_B100
+                                PACKAGED_ADDITIVE -> Value.PACKAGED_ADDITIVE
+                                PACKAGED_KEROSENE -> Value.PACKAGED_KEROSENE
+                                PACKAGED_PROPANE -> Value.PACKAGED_PROPANE
+                                MISCELLANEOUS_PACKAGED_FUELS -> Value.MISCELLANEOUS_PACKAGED_FUELS
+                                MARINE_SERVICE -> Value.MARINE_SERVICE
+                                MARINE_LABOR -> Value.MARINE_LABOR
+                                MARINE_WORK_ORDER -> Value.MARINE_WORK_ORDER
+                                LAUNCH_FEE -> Value.LAUNCH_FEE
+                                SLIP_RENTAL -> Value.SLIP_RENTAL
+                                MISCELLANEOUS_MARINE_PRODUCTS_SERVICES ->
+                                    Value.MISCELLANEOUS_MARINE_PRODUCTS_SERVICES
+                                SCALES -> Value.SCALES
+                                SHOWER -> Value.SHOWER
+                                TIRE_REPAIR -> Value.TIRE_REPAIR
+                                LODGING -> Value.LODGING
+                                WASH_OUT -> Value.WASH_OUT
+                                TRAILER_WASH -> Value.TRAILER_WASH
+                                RECREATIONAL_VEHICLE_DUMP_FEE -> Value.RECREATIONAL_VEHICLE_DUMP_FEE
+                                ELECTRIC_VEHICLE_CHARGING_FEE -> Value.ELECTRIC_VEHICLE_CHARGING_FEE
+                                ELECTRIC_VEHICLE_BATTERY_EXCHANGES ->
+                                    Value.ELECTRIC_VEHICLE_BATTERY_EXCHANGES
+                                TOLL_PAYMENTS -> Value.TOLL_PAYMENTS
+                                SELF_SERVICE_CAR_WASH -> Value.SELF_SERVICE_CAR_WASH
+                                CAR_CARE_DETAILING -> Value.CAR_CARE_DETAILING
+                                CANNABIDIOL -> Value.CANNABIDIOL
+                                DISCOUNT -> Value.DISCOUNT
+                                COUPON -> Value.COUPON
+                                LOTTERY_PAY_OUT_INSTANT -> Value.LOTTERY_PAY_OUT_INSTANT
+                                LOTTERY_PAY_OUT_ONLINE -> Value.LOTTERY_PAY_OUT_ONLINE
+                                LOTTERY_PAY_OUT_OTHER -> Value.LOTTERY_PAY_OUT_OTHER
+                                SPLIT_TENDER -> Value.SPLIT_TENDER
+                                TAX_DISCOUNT_FORGIVEN -> Value.TAX_DISCOUNT_FORGIVEN
+                                LOCAL_DISCOUNT -> Value.LOCAL_DISCOUNT
+                                POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT ->
+                                    Value.POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT
+                                BOTTLE_DEPOSIT_REFUND -> Value.BOTTLE_DEPOSIT_REFUND
+                                MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE ->
+                                    Value.MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE
+                                TAX -> Value.TAX
+                                CASH_BACK -> Value.CASH_BACK
+                                CASH_BACK_FEE -> Value.CASH_BACK_FEE
+                                FEE -> Value.FEE
+                                MISCELLANEOUS_AVIATION_TAX -> Value.MISCELLANEOUS_AVIATION_TAX
+                                CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX ->
+                                    Value
+                                        .CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX
+                                CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX ->
+                                    Value
+                                        .CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX
+                                SWT_RATE_CANADIAN -> Value.SWT_RATE_CANADIAN
+                                JET_FEDERAL_EXCISE_TAX -> Value.JET_FEDERAL_EXCISE_TAX
+                                AVIATION_GASOLINE_FEDERAL_EXCISE_TAX ->
+                                    Value.AVIATION_GASOLINE_FEDERAL_EXCISE_TAX
+                                CHARITY -> Value.CHARITY
+                                GRATUITY -> Value.GRATUITY
+                                BOTTLE_DEPOSIT -> Value.BOTTLE_DEPOSIT
+                                MISCELLANEOUS_ADMINISTRATIVE -> Value.MISCELLANEOUS_ADMINISTRATIVE
+                                GENERAL_MERCHANDISE -> Value.GENERAL_MERCHANDISE
+                                GENERAL_ICE -> Value.GENERAL_ICE
+                                GENERAL_TOBACCO -> Value.GENERAL_TOBACCO
+                                CIGARETTES -> Value.CIGARETTES
+                                TOBACCO_OTHER -> Value.TOBACCO_OTHER
+                                GENERAL_PACKAGED_BEVERAGE -> Value.GENERAL_PACKAGED_BEVERAGE
+                                PACKAGED_BEVERAGES_NON_ALCOHOLIC ->
+                                    Value.PACKAGED_BEVERAGES_NON_ALCOHOLIC
+                                PACKAGED_JUICE -> Value.PACKAGED_JUICE
+                                OTHER_PACKAGED_BEVERAGES -> Value.OTHER_PACKAGED_BEVERAGES
+                                UNKNOWN -> Value.UNKNOWN
+                                else -> Value._UNKNOWN
+                            }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value.
+                         *
+                         * Use the [value] method instead if you're uncertain the value is always
+                         * known and don't want to throw for the unknown case.
+                         *
+                         * @throws IncreaseInvalidDataException if this class instance's value is a
+                         *   not a known member.
+                         */
+                        fun known(): Known =
+                            when (this) {
+                                MOTOR_OIL -> Known.MOTOR_OIL
+                                OIL_CHANGE -> Known.OIL_CHANGE
+                                ENGINE_SERVICE -> Known.ENGINE_SERVICE
+                                TRANSMISSION_SERVICE -> Known.TRANSMISSION_SERVICE
+                                BRAKE_SERVICE -> Known.BRAKE_SERVICE
+                                REPAIRS -> Known.REPAIRS
+                                TIRES_BATTERIES_AND_ACCESSORIES ->
+                                    Known.TIRES_BATTERIES_AND_ACCESSORIES
+                                TIRES -> Known.TIRES
+                                BATTERIES -> Known.BATTERIES
+                                VEHICLE_ACCESSORIES -> Known.VEHICLE_ACCESSORIES
+                                VEHICLE_GLASS -> Known.VEHICLE_GLASS
+                                CAR_WASH -> Known.CAR_WASH
+                                DE_ICING -> Known.DE_ICING
+                                AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT ->
+                                    Known.AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT
+                                HANGAR_FEE -> Known.HANGAR_FEE
+                                LANDING_FEE -> Known.LANDING_FEE
+                                RAMP_FEES -> Known.RAMP_FEES
+                                CALL_OUT_FEE -> Known.CALL_OUT_FEE
+                                AIRCRAFT_RENTAL -> Known.AIRCRAFT_RENTAL
+                                INSTRUCTION_FEE -> Known.INSTRUCTION_FEE
+                                MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES ->
+                                    Known.MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES
+                                FLIGHT_PLANNING_FEES -> Known.FLIGHT_PLANNING_FEES
+                                WEATHER_FEES -> Known.WEATHER_FEES
+                                CHARTER_FEE -> Known.CHARTER_FEE
+                                AIRCRAFT_GROUND_HAULING -> Known.AIRCRAFT_GROUND_HAULING
+                                COMMUNICATION_FEE -> Known.COMMUNICATION_FEE
+                                AIRCRAFT_CLEANING -> Known.AIRCRAFT_CLEANING
+                                CARGO_HANDLING -> Known.CARGO_HANDLING
+                                AIRCRAFT_ACCESSORIES -> Known.AIRCRAFT_ACCESSORIES
+                                AVIONICS -> Known.AVIONICS
+                                AIRCRAFT_MAINTENANCE -> Known.AIRCRAFT_MAINTENANCE
+                                AIRCRAFT_FUEL_ADDITIVE -> Known.AIRCRAFT_FUEL_ADDITIVE
+                                CATERING -> Known.CATERING
+                                GENERAL_HEALTH_BEAUTY_CARE -> Known.GENERAL_HEALTH_BEAUTY_CARE
+                                GENERAL_GROCERY -> Known.GENERAL_GROCERY
+                                SODA -> Known.SODA
+                                BEER_ALCOHOLIC -> Known.BEER_ALCOHOLIC
+                                GENERAL_DAIRY -> Known.GENERAL_DAIRY
+                                MISCELLANEOUS -> Known.MISCELLANEOUS
+                                SALES_TAX -> Known.SALES_TAX
+                                STORAGE -> Known.STORAGE
+                                AIRCRAFT_GROUND_POWER_UNIT -> Known.AIRCRAFT_GROUND_POWER_UNIT
+                                AIRCRAFT_LABOR -> Known.AIRCRAFT_LABOR
+                                AIRCRAFT_WORK_ORDER -> Known.AIRCRAFT_WORK_ORDER
+                                AIRCRAFT_SERVICE -> Known.AIRCRAFT_SERVICE
+                                TRANSPORTATION -> Known.TRANSPORTATION
+                                FLIGHT_PLANS_WEATHER_BRIEF -> Known.FLIGHT_PLANS_WEATHER_BRIEF
+                                PILOT_SUPPLIES -> Known.PILOT_SUPPLIES
+                                AIRCRAFT_PARKING_FEES -> Known.AIRCRAFT_PARKING_FEES
+                                AIRCRAFT_TIE_DOWN_FEES -> Known.AIRCRAFT_TIE_DOWN_FEES
+                                AIRCRAFT_SANITATION_FEES -> Known.AIRCRAFT_SANITATION_FEES
+                                AIRCRAFT_PARTS -> Known.AIRCRAFT_PARTS
+                                OXYGEN -> Known.OXYGEN
+                                DE_FUEL -> Known.DE_FUEL
+                                RE_SERVICE -> Known.RE_SERVICE
+                                STATIC_DISSIPATER_ADDITIVE -> Known.STATIC_DISSIPATER_ADDITIVE
+                                CORROSION_INHIBITOR -> Known.CORROSION_INHIBITOR
+                                AIRPORT_FEES -> Known.AIRPORT_FEES
+                                OVERTIME_FEES -> Known.OVERTIME_FEES
+                                IT_BLADDER -> Known.IT_BLADDER
+                                GROUND_EQUIPMENT_SERVICE_FEES -> Known.GROUND_EQUIPMENT_SERVICE_FEES
+                                SECURE_FEES -> Known.SECURE_FEES
+                                FLOW_FEE -> Known.FLOW_FEE
+                                GENERAL_AUTOMOTIVE_MERCHANDISE ->
+                                    Known.GENERAL_AUTOMOTIVE_MERCHANDISE
+                                OIL_FILTER -> Known.OIL_FILTER
+                                WORK_ORDER -> Known.WORK_ORDER
+                                ANTI_FREEZE -> Known.ANTI_FREEZE
+                                WASHER_FLUID -> Known.WASHER_FLUID
+                                BRAKE_FLUID -> Known.BRAKE_FLUID
+                                FEDERAL_EXCISE_TAX_TIRES -> Known.FEDERAL_EXCISE_TAX_TIRES
+                                TIRE_ROTATION -> Known.TIRE_ROTATION
+                                LUBE -> Known.LUBE
+                                INSPECTION -> Known.INSPECTION
+                                LABOR -> Known.LABOR
+                                TOWING -> Known.TOWING
+                                ROAD_SERVICE -> Known.ROAD_SERVICE
+                                VEHICLE_PARTS -> Known.VEHICLE_PARTS
+                                PREVENTATIVE_MAINTENANCE -> Known.PREVENTATIVE_MAINTENANCE
+                                AIR_CONDITIONING_SERVICE -> Known.AIR_CONDITIONING_SERVICE
+                                EXHAUST_SERVICE -> Known.EXHAUST_SERVICE
+                                BODY_WORK -> Known.BODY_WORK
+                                SYNTHETIC_OIL -> Known.SYNTHETIC_OIL
+                                LAMPS -> Known.LAMPS
+                                WIPERS -> Known.WIPERS
+                                HOSES -> Known.HOSES
+                                TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM ->
+                                    Known.TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM
+                                SERVICE_PACKAGE -> Known.SERVICE_PACKAGE
+                                VEHICLE_PARKING -> Known.VEHICLE_PARKING
+                                TRUCK_TANK_CLEANING -> Known.TRUCK_TANK_CLEANING
+                                OTHER_LUBRICANTS -> Known.OTHER_LUBRICANTS
+                                VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED ->
+                                    Known.VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED
+                                VEHICLE_RENTAL -> Known.VEHICLE_RENTAL
+                                AIR_FILTER -> Known.AIR_FILTER
+                                VEHICLE_PREPARATION -> Known.VEHICLE_PREPARATION
+                                FUEL_SYSTEM -> Known.FUEL_SYSTEM
+                                MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES ->
+                                    Known.MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES
+                                GENERAL_DISPENSED_BEVERAGE -> Known.GENERAL_DISPENSED_BEVERAGE
+                                HOT_DISPENSED_BEVERAGES -> Known.HOT_DISPENSED_BEVERAGES
+                                COLD_DISPENSED_BEVERAGES -> Known.COLD_DISPENSED_BEVERAGES
+                                FROZEN_DISPENSED_BEVERAGES -> Known.FROZEN_DISPENSED_BEVERAGES
+                                OTHER_DISPENSED_BEVERAGES -> Known.OTHER_DISPENSED_BEVERAGES
+                                GENERAL_SNACKS -> Known.GENERAL_SNACKS
+                                SALTY_SNACKS -> Known.SALTY_SNACKS
+                                ALTERNATIVE_SNACKS -> Known.ALTERNATIVE_SNACKS
+                                SWEET_SNACKS_PACKAGED -> Known.SWEET_SNACKS_PACKAGED
+                                GENERAL_CANDY -> Known.GENERAL_CANDY
+                                FLUID_MILK_PRODUCTS -> Known.FLUID_MILK_PRODUCTS
+                                PACKAGED_ICE_CREAM_NOVELTIES -> Known.PACKAGED_ICE_CREAM_NOVELTIES
+                                OTHER_DAIRY -> Known.OTHER_DAIRY
+                                GROCERIES_EDIBLE -> Known.GROCERIES_EDIBLE
+                                GROCERIES_NON_EDIBLE -> Known.GROCERIES_NON_EDIBLE
+                                GROCERIES_PERISHABLE -> Known.GROCERIES_PERISHABLE
+                                BREAD_PACKAGED -> Known.BREAD_PACKAGED
+                                FROZEN_FOODS -> Known.FROZEN_FOODS
+                                GENERAL_ALCOHOL -> Known.GENERAL_ALCOHOL
+                                BEER_NON_ALCOHOLIC -> Known.BEER_NON_ALCOHOLIC
+                                WINE -> Known.WINE
+                                LIQUOR -> Known.LIQUOR
+                                GENERAL_DELI -> Known.GENERAL_DELI
+                                PACKAGED_SANDWICHES_DELI_PRODUCTS ->
+                                    Known.PACKAGED_SANDWICHES_DELI_PRODUCTS
+                                PREPARED_FOODS -> Known.PREPARED_FOODS
+                                DELI_ITEMS -> Known.DELI_ITEMS
+                                GENERAL_FOODSERVICE -> Known.GENERAL_FOODSERVICE
+                                GENERAL_LOTTERY -> Known.GENERAL_LOTTERY
+                                LOTTERY_INSTANT -> Known.LOTTERY_INSTANT
+                                LOTTERY_ONLINE -> Known.LOTTERY_ONLINE
+                                LOTTERY_OTHER -> Known.LOTTERY_OTHER
+                                GENERAL_MONEY_ORDER -> Known.GENERAL_MONEY_ORDER
+                                MONEY_ORDER_VENDOR_PAYMENT -> Known.MONEY_ORDER_VENDOR_PAYMENT
+                                MONEY_ORDER_PAYROLL_CHECK -> Known.MONEY_ORDER_PAYROLL_CHECK
+                                MONEY_ORDER_GIFT_CERTIFICATE -> Known.MONEY_ORDER_GIFT_CERTIFICATE
+                                MONEY_ORDER_REFUND_CHECK -> Known.MONEY_ORDER_REFUND_CHECK
+                                MONEY_ORDER_OFFICIAL_CHECK -> Known.MONEY_ORDER_OFFICIAL_CHECK
+                                MONEY_ORDER_REBATE_CHECK -> Known.MONEY_ORDER_REBATE_CHECK
+                                MONEY_ORDER_DIVIDEND_CHECK -> Known.MONEY_ORDER_DIVIDEND_CHECK
+                                MONEY_ORDER_UTILITY_CHECK -> Known.MONEY_ORDER_UTILITY_CHECK
+                                GENERAL_STORE_SERVICE -> Known.GENERAL_STORE_SERVICE
+                                HOME_DELIVERY -> Known.HOME_DELIVERY
+                                PREPAID_CARDS_PURCHASE -> Known.PREPAID_CARDS_PURCHASE
+                                PREPAID_CARDS_ACTIVATION_RECHARGE ->
+                                    Known.PREPAID_CARDS_ACTIVATION_RECHARGE
+                                MEMBERSHIP_LOYALTY -> Known.MEMBERSHIP_LOYALTY
+                                GENERAL_PUBLICATIONS -> Known.GENERAL_PUBLICATIONS
+                                PIN_ACTIVATE_PREPAID_CARD -> Known.PIN_ACTIVATE_PREPAID_CARD
+                                PIN_RETURN_PREPAID_CARD -> Known.PIN_RETURN_PREPAID_CARD
+                                ENABLE_DEVICE_HANDSET_UNLOCK -> Known.ENABLE_DEVICE_HANDSET_UNLOCK
+                                DISABLE_DEVICE_HANDSET_LOCK -> Known.DISABLE_DEVICE_HANDSET_LOCK
+                                THIRD_PARTY_PREPAID_CARD_ACTIVATE ->
+                                    Known.THIRD_PARTY_PREPAID_CARD_ACTIVATE
+                                THIRD_PARTY_PREPAID_CARD_RELOAD ->
+                                    Known.THIRD_PARTY_PREPAID_CARD_RELOAD
+                                FINANCIAL_PREPAID_CARD_ACTIVATE ->
+                                    Known.FINANCIAL_PREPAID_CARD_ACTIVATE
+                                FINANCIAL_PREPAID_CARD_RELOAD -> Known.FINANCIAL_PREPAID_CARD_RELOAD
+                                PROPRIETARY_PREPAID_CARD_ACTIVATE ->
+                                    Known.PROPRIETARY_PREPAID_CARD_ACTIVATE
+                                PROPRIETARY_PREPAID_CARD_RELOAD ->
+                                    Known.PROPRIETARY_PREPAID_CARD_RELOAD
+                                GENERAL_PURPOSE_ACTIVATE -> Known.GENERAL_PURPOSE_ACTIVATE
+                                GENERAL_PURPOSE_RELOAD -> Known.GENERAL_PURPOSE_RELOAD
+                                REAL_TIME_RECHARGE -> Known.REAL_TIME_RECHARGE
+                                WIRELESS_REAL_TIME_RECHARGE -> Known.WIRELESS_REAL_TIME_RECHARGE
+                                SINGLE_PAYEE_BILL_PAY -> Known.SINGLE_PAYEE_BILL_PAY
+                                MULTIPLE_PAYEE_BILL_PAY -> Known.MULTIPLE_PAYEE_BILL_PAY
+                                PACKAGED_DIESEL_EXHAUST_FLUID -> Known.PACKAGED_DIESEL_EXHAUST_FLUID
+                                PACKAGED_B99 -> Known.PACKAGED_B99
+                                PACKAGED_B100 -> Known.PACKAGED_B100
+                                PACKAGED_ADDITIVE -> Known.PACKAGED_ADDITIVE
+                                PACKAGED_KEROSENE -> Known.PACKAGED_KEROSENE
+                                PACKAGED_PROPANE -> Known.PACKAGED_PROPANE
+                                MISCELLANEOUS_PACKAGED_FUELS -> Known.MISCELLANEOUS_PACKAGED_FUELS
+                                MARINE_SERVICE -> Known.MARINE_SERVICE
+                                MARINE_LABOR -> Known.MARINE_LABOR
+                                MARINE_WORK_ORDER -> Known.MARINE_WORK_ORDER
+                                LAUNCH_FEE -> Known.LAUNCH_FEE
+                                SLIP_RENTAL -> Known.SLIP_RENTAL
+                                MISCELLANEOUS_MARINE_PRODUCTS_SERVICES ->
+                                    Known.MISCELLANEOUS_MARINE_PRODUCTS_SERVICES
+                                SCALES -> Known.SCALES
+                                SHOWER -> Known.SHOWER
+                                TIRE_REPAIR -> Known.TIRE_REPAIR
+                                LODGING -> Known.LODGING
+                                WASH_OUT -> Known.WASH_OUT
+                                TRAILER_WASH -> Known.TRAILER_WASH
+                                RECREATIONAL_VEHICLE_DUMP_FEE -> Known.RECREATIONAL_VEHICLE_DUMP_FEE
+                                ELECTRIC_VEHICLE_CHARGING_FEE -> Known.ELECTRIC_VEHICLE_CHARGING_FEE
+                                ELECTRIC_VEHICLE_BATTERY_EXCHANGES ->
+                                    Known.ELECTRIC_VEHICLE_BATTERY_EXCHANGES
+                                TOLL_PAYMENTS -> Known.TOLL_PAYMENTS
+                                SELF_SERVICE_CAR_WASH -> Known.SELF_SERVICE_CAR_WASH
+                                CAR_CARE_DETAILING -> Known.CAR_CARE_DETAILING
+                                CANNABIDIOL -> Known.CANNABIDIOL
+                                DISCOUNT -> Known.DISCOUNT
+                                COUPON -> Known.COUPON
+                                LOTTERY_PAY_OUT_INSTANT -> Known.LOTTERY_PAY_OUT_INSTANT
+                                LOTTERY_PAY_OUT_ONLINE -> Known.LOTTERY_PAY_OUT_ONLINE
+                                LOTTERY_PAY_OUT_OTHER -> Known.LOTTERY_PAY_OUT_OTHER
+                                SPLIT_TENDER -> Known.SPLIT_TENDER
+                                TAX_DISCOUNT_FORGIVEN -> Known.TAX_DISCOUNT_FORGIVEN
+                                LOCAL_DISCOUNT -> Known.LOCAL_DISCOUNT
+                                POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT ->
+                                    Known.POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT
+                                BOTTLE_DEPOSIT_REFUND -> Known.BOTTLE_DEPOSIT_REFUND
+                                MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE ->
+                                    Known.MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE
+                                TAX -> Known.TAX
+                                CASH_BACK -> Known.CASH_BACK
+                                CASH_BACK_FEE -> Known.CASH_BACK_FEE
+                                FEE -> Known.FEE
+                                MISCELLANEOUS_AVIATION_TAX -> Known.MISCELLANEOUS_AVIATION_TAX
+                                CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX ->
+                                    Known
+                                        .CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX
+                                CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX ->
+                                    Known
+                                        .CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX
+                                SWT_RATE_CANADIAN -> Known.SWT_RATE_CANADIAN
+                                JET_FEDERAL_EXCISE_TAX -> Known.JET_FEDERAL_EXCISE_TAX
+                                AVIATION_GASOLINE_FEDERAL_EXCISE_TAX ->
+                                    Known.AVIATION_GASOLINE_FEDERAL_EXCISE_TAX
+                                CHARITY -> Known.CHARITY
+                                GRATUITY -> Known.GRATUITY
+                                BOTTLE_DEPOSIT -> Known.BOTTLE_DEPOSIT
+                                MISCELLANEOUS_ADMINISTRATIVE -> Known.MISCELLANEOUS_ADMINISTRATIVE
+                                GENERAL_MERCHANDISE -> Known.GENERAL_MERCHANDISE
+                                GENERAL_ICE -> Known.GENERAL_ICE
+                                GENERAL_TOBACCO -> Known.GENERAL_TOBACCO
+                                CIGARETTES -> Known.CIGARETTES
+                                TOBACCO_OTHER -> Known.TOBACCO_OTHER
+                                GENERAL_PACKAGED_BEVERAGE -> Known.GENERAL_PACKAGED_BEVERAGE
+                                PACKAGED_BEVERAGES_NON_ALCOHOLIC ->
+                                    Known.PACKAGED_BEVERAGES_NON_ALCOHOLIC
+                                PACKAGED_JUICE -> Known.PACKAGED_JUICE
+                                OTHER_PACKAGED_BEVERAGES -> Known.OTHER_PACKAGED_BEVERAGES
+                                UNKNOWN -> Known.UNKNOWN
+                                else ->
+                                    throw IncreaseInvalidDataException(
+                                        "Unknown NonFuelProductCode: $value"
+                                    )
+                            }
+
+                        /**
+                         * Returns this class instance's primitive wire representation.
+                         *
+                         * This differs from the [toString] method because that method is primarily
+                         * for debugging and generally doesn't throw.
+                         *
+                         * @throws IncreaseInvalidDataException if this class instance's value does
+                         *   not have the expected primitive type.
+                         */
+                        fun asString(): String =
+                            _value().asString()
+                                ?: throw IncreaseInvalidDataException("Value is not a String")
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws IncreaseInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): NonFuelProductCode = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            known()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: IncreaseInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is NonFuelProductCode && value == other.value
+                        }
+
+                        override fun hashCode() = value.hashCode()
+
+                        override fun toString() = value.toString()
+                    }
+
                     /** The type of fleet purchase. */
                     class PurchaseType
                     @JsonCreator
@@ -43765,6 +48312,7 @@ private constructor(
                             netFuelPriceCurrency == other.netFuelPriceCurrency &&
                             netNonFuelPriceAmount == other.netNonFuelPriceAmount &&
                             netNonFuelPriceCurrency == other.netNonFuelPriceCurrency &&
+                            nonFuelProductCodes == other.nonFuelProductCodes &&
                             odometerReading == other.odometerReading &&
                             purchaseType == other.purchaseType &&
                             serviceType == other.serviceType &&
@@ -43788,6 +48336,7 @@ private constructor(
                             netFuelPriceCurrency,
                             netNonFuelPriceAmount,
                             netNonFuelPriceCurrency,
+                            nonFuelProductCodes,
                             odometerReading,
                             purchaseType,
                             serviceType,
@@ -43799,7 +48348,7 @@ private constructor(
                     override fun hashCode(): Int = hashCode
 
                     override fun toString() =
-                        "Fleet{employeeNumber=$employeeNumber, fuelQuantity=$fuelQuantity, fuelType=$fuelType, fuelUnitCostAmount=$fuelUnitCostAmount, fuelUnitCostCurrency=$fuelUnitCostCurrency, fuelUnitOfMeasure=$fuelUnitOfMeasure, grossFuelPriceAmount=$grossFuelPriceAmount, grossFuelPriceCurrency=$grossFuelPriceCurrency, grossNonFuelPriceAmount=$grossNonFuelPriceAmount, grossNonFuelPriceCurrency=$grossNonFuelPriceCurrency, netFuelPriceAmount=$netFuelPriceAmount, netFuelPriceCurrency=$netFuelPriceCurrency, netNonFuelPriceAmount=$netNonFuelPriceAmount, netNonFuelPriceCurrency=$netNonFuelPriceCurrency, odometerReading=$odometerReading, purchaseType=$purchaseType, serviceType=$serviceType, trailerNumber=$trailerNumber, additionalProperties=$additionalProperties}"
+                        "Fleet{employeeNumber=$employeeNumber, fuelQuantity=$fuelQuantity, fuelType=$fuelType, fuelUnitCostAmount=$fuelUnitCostAmount, fuelUnitCostCurrency=$fuelUnitCostCurrency, fuelUnitOfMeasure=$fuelUnitOfMeasure, grossFuelPriceAmount=$grossFuelPriceAmount, grossFuelPriceCurrency=$grossFuelPriceCurrency, grossNonFuelPriceAmount=$grossNonFuelPriceAmount, grossNonFuelPriceCurrency=$grossNonFuelPriceCurrency, netFuelPriceAmount=$netFuelPriceAmount, netFuelPriceCurrency=$netFuelPriceCurrency, netNonFuelPriceAmount=$netNonFuelPriceAmount, netNonFuelPriceCurrency=$netNonFuelPriceCurrency, nonFuelProductCodes=$nonFuelProductCodes, odometerReading=$odometerReading, purchaseType=$purchaseType, serviceType=$serviceType, trailerNumber=$trailerNumber, additionalProperties=$additionalProperties}"
                 }
 
                 /** Fields specific to lodging. */
