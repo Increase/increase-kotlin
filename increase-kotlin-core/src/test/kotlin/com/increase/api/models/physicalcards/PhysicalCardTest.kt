@@ -20,6 +20,7 @@ internal class PhysicalCardTest {
                 .cardholder(
                     PhysicalCard.Cardholder.builder().firstName("Ian").lastName("Crease").build()
                 )
+                .companyName(null)
                 .createdAt(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
                 .expirationMonth(11L)
                 .expirationYear(2028L)
@@ -77,6 +78,7 @@ internal class PhysicalCardTest {
             .isEqualTo(
                 PhysicalCard.Cardholder.builder().firstName("Ian").lastName("Crease").build()
             )
+        assertThat(physicalCard.companyName()).isNull()
         assertThat(physicalCard.createdAt()).isEqualTo(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
         assertThat(physicalCard.expirationMonth()).isEqualTo(11L)
         assertThat(physicalCard.expirationYear()).isEqualTo(2028L)
@@ -139,6 +141,7 @@ internal class PhysicalCardTest {
                 .cardholder(
                     PhysicalCard.Cardholder.builder().firstName("Ian").lastName("Crease").build()
                 )
+                .companyName(null)
                 .createdAt(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
                 .expirationMonth(11L)
                 .expirationYear(2028L)
