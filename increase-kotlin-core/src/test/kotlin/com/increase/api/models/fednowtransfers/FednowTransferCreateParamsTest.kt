@@ -19,6 +19,7 @@ internal class FednowTransferCreateParamsTest {
             .creditorAddress(
                 FednowTransferCreateParams.CreditorAddress.builder()
                     .city("New York")
+                    .country("US")
                     .postalCode("10045")
                     .state("NY")
                     .line1("33 Liberty Street")
@@ -27,8 +28,9 @@ internal class FednowTransferCreateParamsTest {
             .debtorAddress(
                 FednowTransferCreateParams.DebtorAddress.builder()
                     .city("x")
-                    .postalCode("21029-9469")
-                    .state("xx")
+                    .country("x")
+                    .postalCode("postal_code")
+                    .state("state")
                     .line1("x")
                     .build()
             )
@@ -51,6 +53,7 @@ internal class FednowTransferCreateParamsTest {
                 .creditorAddress(
                     FednowTransferCreateParams.CreditorAddress.builder()
                         .city("New York")
+                        .country("US")
                         .postalCode("10045")
                         .state("NY")
                         .line1("33 Liberty Street")
@@ -59,8 +62,9 @@ internal class FednowTransferCreateParamsTest {
                 .debtorAddress(
                     FednowTransferCreateParams.DebtorAddress.builder()
                         .city("x")
-                        .postalCode("21029-9469")
-                        .state("xx")
+                        .country("x")
+                        .postalCode("postal_code")
+                        .state("state")
                         .line1("x")
                         .build()
                 )
@@ -81,6 +85,7 @@ internal class FednowTransferCreateParamsTest {
             .isEqualTo(
                 FednowTransferCreateParams.CreditorAddress.builder()
                     .city("New York")
+                    .country("US")
                     .postalCode("10045")
                     .state("NY")
                     .line1("33 Liberty Street")
@@ -90,8 +95,9 @@ internal class FednowTransferCreateParamsTest {
             .isEqualTo(
                 FednowTransferCreateParams.DebtorAddress.builder()
                     .city("x")
-                    .postalCode("21029-9469")
-                    .state("xx")
+                    .country("x")
+                    .postalCode("postal_code")
+                    .state("state")
                     .line1("x")
                     .build()
             )
