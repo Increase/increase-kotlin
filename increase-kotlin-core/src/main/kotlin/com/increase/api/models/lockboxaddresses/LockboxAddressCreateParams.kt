@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonAnySetter
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.increase.api.core.Enum
 import com.increase.api.core.ExcludeMissing
 import com.increase.api.core.JsonField
 import com.increase.api.core.JsonMissing
@@ -38,11 +39,29 @@ private constructor(
     fun description(): String? = body.description()
 
     /**
+     * The two-letter United States Postal Service (USPS) abbreviation for the state the Lockbox
+     * Address should be located in.
+     *
+     * Defaults to `TX`.
+     *
+     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun state(): State? = body.state()
+
+    /**
      * Returns the raw JSON value of [description].
      *
      * Unlike [description], this method doesn't throw if the JSON field has an unexpected type.
      */
     fun _description(): JsonField<String> = body._description()
+
+    /**
+     * Returns the raw JSON value of [state].
+     *
+     * Unlike [state], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    fun _state(): JsonField<State> = body._state()
 
     fun _additionalBodyProperties(): Map<String, JsonValue> = body._additionalProperties()
 
@@ -83,6 +102,7 @@ private constructor(
          * This is generally only useful if you are already constructing the body separately.
          * Otherwise, it's more convenient to use the top-level setters instead:
          * - [description]
+         * - [state]
          */
         fun body(body: Body) = apply { this.body = body.toBuilder() }
 
@@ -97,6 +117,22 @@ private constructor(
          * value.
          */
         fun description(description: JsonField<String>) = apply { body.description(description) }
+
+        /**
+         * The two-letter United States Postal Service (USPS) abbreviation for the state the Lockbox
+         * Address should be located in.
+         *
+         * Defaults to `TX`.
+         */
+        fun state(state: State) = apply { body.state(state) }
+
+        /**
+         * Sets [Builder.state] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.state] with a well-typed [State] value instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
+         */
+        fun state(state: JsonField<State>) = apply { body.state(state) }
 
         fun additionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) = apply {
             body.additionalProperties(additionalBodyProperties)
@@ -238,6 +274,7 @@ private constructor(
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
         private val description: JsonField<String>,
+        private val state: JsonField<State>,
         private val additionalProperties: MutableMap<String, JsonValue>,
     ) {
 
@@ -245,8 +282,9 @@ private constructor(
         private constructor(
             @JsonProperty("description")
             @ExcludeMissing
-            description: JsonField<String> = JsonMissing.of()
-        ) : this(description, mutableMapOf())
+            description: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("state") @ExcludeMissing state: JsonField<State> = JsonMissing.of(),
+        ) : this(description, state, mutableMapOf())
 
         /**
          * The description you choose for the Lockbox Address.
@@ -257,6 +295,17 @@ private constructor(
         fun description(): String? = description.getNullable("description")
 
         /**
+         * The two-letter United States Postal Service (USPS) abbreviation for the state the Lockbox
+         * Address should be located in.
+         *
+         * Defaults to `TX`.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun state(): State? = state.getNullable("state")
+
+        /**
          * Returns the raw JSON value of [description].
          *
          * Unlike [description], this method doesn't throw if the JSON field has an unexpected type.
@@ -264,6 +313,13 @@ private constructor(
         @JsonProperty("description")
         @ExcludeMissing
         fun _description(): JsonField<String> = description
+
+        /**
+         * Returns the raw JSON value of [state].
+         *
+         * Unlike [state], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("state") @ExcludeMissing fun _state(): JsonField<State> = state
 
         @JsonAnySetter
         private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -287,10 +343,12 @@ private constructor(
         class Builder internal constructor() {
 
             private var description: JsonField<String> = JsonMissing.of()
+            private var state: JsonField<State> = JsonMissing.of()
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
             internal fun from(body: Body) = apply {
                 description = body.description
+                state = body.state
                 additionalProperties = body.additionalProperties.toMutableMap()
             }
 
@@ -307,6 +365,23 @@ private constructor(
             fun description(description: JsonField<String>) = apply {
                 this.description = description
             }
+
+            /**
+             * The two-letter United States Postal Service (USPS) abbreviation for the state the
+             * Lockbox Address should be located in.
+             *
+             * Defaults to `TX`.
+             */
+            fun state(state: State) = state(JsonField.of(state))
+
+            /**
+             * Sets [Builder.state] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.state] with a well-typed [State] value instead. This
+             * method is primarily for setting the field to an undocumented or not yet supported
+             * value.
+             */
+            fun state(state: JsonField<State>) = apply { this.state = state }
 
             fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                 this.additionalProperties.clear()
@@ -332,7 +407,7 @@ private constructor(
              *
              * Further updates to this [Builder] will not mutate the returned instance.
              */
-            fun build(): Body = Body(description, additionalProperties.toMutableMap())
+            fun build(): Body = Body(description, state, additionalProperties.toMutableMap())
         }
 
         private var validated: Boolean = false
@@ -352,6 +427,7 @@ private constructor(
             }
 
             description()
+            state()?.validate()
             validated = true
         }
 
@@ -369,7 +445,8 @@ private constructor(
          *
          * Used for best match union deserialization.
          */
-        internal fun validity(): Int = (if (description.asKnown() == null) 0 else 1)
+        internal fun validity(): Int =
+            (if (description.asKnown() == null) 0 else 1) + (state.asKnown()?.validity() ?: 0)
 
         override fun equals(other: Any?): Boolean {
             if (this === other) {
@@ -378,15 +455,196 @@ private constructor(
 
             return other is Body &&
                 description == other.description &&
+                state == other.state &&
                 additionalProperties == other.additionalProperties
         }
 
-        private val hashCode: Int by lazy { Objects.hash(description, additionalProperties) }
+        private val hashCode: Int by lazy { Objects.hash(description, state, additionalProperties) }
 
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Body{description=$description, additionalProperties=$additionalProperties}"
+            "Body{description=$description, state=$state, additionalProperties=$additionalProperties}"
+    }
+
+    /**
+     * The two-letter United States Postal Service (USPS) abbreviation for the state the Lockbox
+     * Address should be located in.
+     */
+    class State @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
+
+        /**
+         * Returns this class instance's raw value.
+         *
+         * This is usually only useful if this instance was deserialized from data that doesn't
+         * match any known member, and you want to know that value. For example, if the SDK is on an
+         * older version than the API, then the API may respond with new members that the SDK is
+         * unaware of.
+         */
+        @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+        companion object {
+
+            /** Texas */
+            val TX = of("TX")
+
+            /** California */
+            val CA = of("CA")
+
+            /** Georgia */
+            val GA = of("GA")
+
+            /** Florida */
+            val FL = of("FL")
+
+            /** District of Columbia */
+            val DC = of("DC")
+
+            /** Indiana */
+            val IN = of("IN")
+
+            fun of(value: String) = State(JsonField.of(value))
+        }
+
+        /** An enum containing [State]'s known values. */
+        enum class Known {
+            /** Texas */
+            TX,
+            /** California */
+            CA,
+            /** Georgia */
+            GA,
+            /** Florida */
+            FL,
+            /** District of Columbia */
+            DC,
+            /** Indiana */
+            IN,
+        }
+
+        /**
+         * An enum containing [State]'s known values, as well as an [_UNKNOWN] member.
+         *
+         * An instance of [State] can contain an unknown value in a couple of cases:
+         * - It was deserialized from data that doesn't match any known member. For example, if the
+         *   SDK is on an older version than the API, then the API may respond with new members that
+         *   the SDK is unaware of.
+         * - It was constructed with an arbitrary value using the [of] method.
+         */
+        enum class Value {
+            /** Texas */
+            TX,
+            /** California */
+            CA,
+            /** Georgia */
+            GA,
+            /** Florida */
+            FL,
+            /** District of Columbia */
+            DC,
+            /** Indiana */
+            IN,
+            /** An enum member indicating that [State] was instantiated with an unknown value. */
+            _UNKNOWN,
+        }
+
+        /**
+         * Returns an enum member corresponding to this class instance's value, or [Value._UNKNOWN]
+         * if the class was instantiated with an unknown value.
+         *
+         * Use the [known] method instead if you're certain the value is always known or if you want
+         * to throw for the unknown case.
+         */
+        fun value(): Value =
+            when (this) {
+                TX -> Value.TX
+                CA -> Value.CA
+                GA -> Value.GA
+                FL -> Value.FL
+                DC -> Value.DC
+                IN -> Value.IN
+                else -> Value._UNKNOWN
+            }
+
+        /**
+         * Returns an enum member corresponding to this class instance's value.
+         *
+         * Use the [value] method instead if you're uncertain the value is always known and don't
+         * want to throw for the unknown case.
+         *
+         * @throws IncreaseInvalidDataException if this class instance's value is a not a known
+         *   member.
+         */
+        fun known(): Known =
+            when (this) {
+                TX -> Known.TX
+                CA -> Known.CA
+                GA -> Known.GA
+                FL -> Known.FL
+                DC -> Known.DC
+                IN -> Known.IN
+                else -> throw IncreaseInvalidDataException("Unknown State: $value")
+            }
+
+        /**
+         * Returns this class instance's primitive wire representation.
+         *
+         * This differs from the [toString] method because that method is primarily for debugging
+         * and generally doesn't throw.
+         *
+         * @throws IncreaseInvalidDataException if this class instance's value does not have the
+         *   expected primitive type.
+         */
+        fun asString(): String =
+            _value().asString() ?: throw IncreaseInvalidDataException("Value is not a String")
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws IncreaseInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): State = apply {
+            if (validated) {
+                return@apply
+            }
+
+            known()
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: IncreaseInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is State && value == other.value
+        }
+
+        override fun hashCode() = value.hashCode()
+
+        override fun toString() = value.toString()
     }
 
     override fun equals(other: Any?): Boolean {
