@@ -49,6 +49,7 @@ internal class FednowTransferListPageResponseTest {
                         .creditorAddress(
                             FednowTransfer.CreditorAddress.builder()
                                 .city("New York")
+                                .country("US")
                                 .line1("33 Liberty Street")
                                 .postalCode("10045")
                                 .state("NY")
@@ -59,6 +60,7 @@ internal class FednowTransferListPageResponseTest {
                         .debtorAddress(
                             FednowTransfer.DebtorAddress.builder()
                                 .city("New York")
+                                .country("US")
                                 .line1("33 Liberty Street")
                                 .postalCode("10045")
                                 .state("NY")
@@ -140,6 +142,7 @@ internal class FednowTransferListPageResponseTest {
                     .creditorAddress(
                         FednowTransfer.CreditorAddress.builder()
                             .city("New York")
+                            .country("US")
                             .line1("33 Liberty Street")
                             .postalCode("10045")
                             .state("NY")
@@ -150,6 +153,7 @@ internal class FednowTransferListPageResponseTest {
                     .debtorAddress(
                         FednowTransfer.DebtorAddress.builder()
                             .city("New York")
+                            .country("US")
                             .line1("33 Liberty Street")
                             .postalCode("10045")
                             .state("NY")
@@ -235,6 +239,7 @@ internal class FednowTransferListPageResponseTest {
                         .creditorAddress(
                             FednowTransfer.CreditorAddress.builder()
                                 .city("New York")
+                                .country("US")
                                 .line1("33 Liberty Street")
                                 .postalCode("10045")
                                 .state("NY")
@@ -245,6 +250,7 @@ internal class FednowTransferListPageResponseTest {
                         .debtorAddress(
                             FednowTransfer.DebtorAddress.builder()
                                 .city("New York")
+                                .country("US")
                                 .line1("33 Liberty Street")
                                 .postalCode("10045")
                                 .state("NY")
