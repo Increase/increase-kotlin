@@ -34,6 +34,7 @@ private constructor(
     private val accountId: JsonField<String>,
     private val cardId: JsonField<String>,
     private val cardholder: JsonField<Cardholder>,
+    private val companyName: JsonField<String>,
     private val createdAt: JsonField<OffsetDateTime>,
     private val expirationMonth: JsonField<Long>,
     private val expirationYear: JsonField<Long>,
@@ -53,6 +54,9 @@ private constructor(
         @JsonProperty("cardholder")
         @ExcludeMissing
         cardholder: JsonField<Cardholder> = JsonMissing.of(),
+        @JsonProperty("company_name")
+        @ExcludeMissing
+        companyName: JsonField<String> = JsonMissing.of(),
         @JsonProperty("created_at")
         @ExcludeMissing
         createdAt: JsonField<OffsetDateTime> = JsonMissing.of(),
@@ -76,6 +80,7 @@ private constructor(
         accountId,
         cardId,
         cardholder,
+        companyName,
         createdAt,
         expirationMonth,
         expirationYear,
@@ -118,6 +123,14 @@ private constructor(
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
     fun cardholder(): Cardholder = cardholder.getRequired("cardholder")
+
+    /**
+     * The company name printed on the back of the physical card.
+     *
+     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun companyName(): String? = companyName.getNullable("company_name")
 
     /**
      * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which the Physical
@@ -221,6 +234,15 @@ private constructor(
     fun _cardholder(): JsonField<Cardholder> = cardholder
 
     /**
+     * Returns the raw JSON value of [companyName].
+     *
+     * Unlike [companyName], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("company_name")
+    @ExcludeMissing
+    fun _companyName(): JsonField<String> = companyName
+
+    /**
      * Returns the raw JSON value of [createdAt].
      *
      * Unlike [createdAt], this method doesn't throw if the JSON field has an unexpected type.
@@ -310,6 +332,7 @@ private constructor(
          * .accountId()
          * .cardId()
          * .cardholder()
+         * .companyName()
          * .createdAt()
          * .expirationMonth()
          * .expirationYear()
@@ -330,6 +353,7 @@ private constructor(
         private var accountId: JsonField<String>? = null
         private var cardId: JsonField<String>? = null
         private var cardholder: JsonField<Cardholder>? = null
+        private var companyName: JsonField<String>? = null
         private var createdAt: JsonField<OffsetDateTime>? = null
         private var expirationMonth: JsonField<Long>? = null
         private var expirationYear: JsonField<Long>? = null
@@ -345,6 +369,7 @@ private constructor(
             accountId = physicalCard.accountId
             cardId = physicalCard.cardId
             cardholder = physicalCard.cardholder
+            companyName = physicalCard.companyName
             createdAt = physicalCard.createdAt
             expirationMonth = physicalCard.expirationMonth
             expirationYear = physicalCard.expirationYear
@@ -401,6 +426,18 @@ private constructor(
          * supported value.
          */
         fun cardholder(cardholder: JsonField<Cardholder>) = apply { this.cardholder = cardholder }
+
+        /** The company name printed on the back of the physical card. */
+        fun companyName(companyName: String?) = companyName(JsonField.ofNullable(companyName))
+
+        /**
+         * Sets [Builder.companyName] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.companyName] with a well-typed [String] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun companyName(companyName: JsonField<String>) = apply { this.companyName = companyName }
 
         /**
          * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which the
@@ -552,6 +589,7 @@ private constructor(
          * .accountId()
          * .cardId()
          * .cardholder()
+         * .companyName()
          * .createdAt()
          * .expirationMonth()
          * .expirationYear()
@@ -570,6 +608,7 @@ private constructor(
                 checkRequired("accountId", accountId),
                 checkRequired("cardId", cardId),
                 checkRequired("cardholder", cardholder),
+                checkRequired("companyName", companyName),
                 checkRequired("createdAt", createdAt),
                 checkRequired("expirationMonth", expirationMonth),
                 checkRequired("expirationYear", expirationYear),
@@ -601,6 +640,7 @@ private constructor(
         accountId()
         cardId()
         cardholder().validate()
+        companyName()
         createdAt()
         expirationMonth()
         expirationYear()
@@ -630,6 +670,7 @@ private constructor(
             (if (accountId.asKnown() == null) 0 else 1) +
             (if (cardId.asKnown() == null) 0 else 1) +
             (cardholder.asKnown()?.validity() ?: 0) +
+            (if (companyName.asKnown() == null) 0 else 1) +
             (if (createdAt.asKnown() == null) 0 else 1) +
             (if (expirationMonth.asKnown() == null) 0 else 1) +
             (if (expirationYear.asKnown() == null) 0 else 1) +
@@ -3568,6 +3609,7 @@ private constructor(
             accountId == other.accountId &&
             cardId == other.cardId &&
             cardholder == other.cardholder &&
+            companyName == other.companyName &&
             createdAt == other.createdAt &&
             expirationMonth == other.expirationMonth &&
             expirationYear == other.expirationYear &&
@@ -3585,6 +3627,7 @@ private constructor(
             accountId,
             cardId,
             cardholder,
+            companyName,
             createdAt,
             expirationMonth,
             expirationYear,
@@ -3600,5 +3643,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "PhysicalCard{id=$id, accountId=$accountId, cardId=$cardId, cardholder=$cardholder, createdAt=$createdAt, expirationMonth=$expirationMonth, expirationYear=$expirationYear, idempotencyKey=$idempotencyKey, physicalCardProfileId=$physicalCardProfileId, shipment=$shipment, status=$status, type=$type, additionalProperties=$additionalProperties}"
+        "PhysicalCard{id=$id, accountId=$accountId, cardId=$cardId, cardholder=$cardholder, companyName=$companyName, createdAt=$createdAt, expirationMonth=$expirationMonth, expirationYear=$expirationYear, idempotencyKey=$idempotencyKey, physicalCardProfileId=$physicalCardProfileId, shipment=$shipment, status=$status, type=$type, additionalProperties=$additionalProperties}"
 }

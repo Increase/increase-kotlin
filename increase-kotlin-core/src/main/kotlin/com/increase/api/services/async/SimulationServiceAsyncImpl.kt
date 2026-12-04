@@ -19,6 +19,8 @@ import com.increase.api.services.async.simulations.CardBalanceInquiryServiceAsyn
 import com.increase.api.services.async.simulations.CardBalanceInquiryServiceAsyncImpl
 import com.increase.api.services.async.simulations.CardDisputeServiceAsync
 import com.increase.api.services.async.simulations.CardDisputeServiceAsyncImpl
+import com.increase.api.services.async.simulations.CardFinancialServiceAsync
+import com.increase.api.services.async.simulations.CardFinancialServiceAsyncImpl
 import com.increase.api.services.async.simulations.CardFuelConfirmationServiceAsync
 import com.increase.api.services.async.simulations.CardFuelConfirmationServiceAsyncImpl
 import com.increase.api.services.async.simulations.CardIncrementServiceAsync
@@ -33,6 +35,8 @@ import com.increase.api.services.async.simulations.CardSettlementServiceAsync
 import com.increase.api.services.async.simulations.CardSettlementServiceAsyncImpl
 import com.increase.api.services.async.simulations.CardTokenServiceAsync
 import com.increase.api.services.async.simulations.CardTokenServiceAsyncImpl
+import com.increase.api.services.async.simulations.CardValidationServiceAsync
+import com.increase.api.services.async.simulations.CardValidationServiceAsyncImpl
 import com.increase.api.services.async.simulations.CheckDepositServiceAsync
 import com.increase.api.services.async.simulations.CheckDepositServiceAsyncImpl
 import com.increase.api.services.async.simulations.CheckTransferServiceAsync
@@ -99,6 +103,14 @@ class SimulationServiceAsyncImpl internal constructor(private val clientOptions:
 
     private val cardBalanceInquiries: CardBalanceInquiryServiceAsync by lazy {
         CardBalanceInquiryServiceAsyncImpl(clientOptions)
+    }
+
+    private val cardValidations: CardValidationServiceAsync by lazy {
+        CardValidationServiceAsyncImpl(clientOptions)
+    }
+
+    private val cardFinancials: CardFinancialServiceAsync by lazy {
+        CardFinancialServiceAsyncImpl(clientOptions)
     }
 
     private val cardAuthorizationExpirations: CardAuthorizationExpirationServiceAsync by lazy {
@@ -242,6 +254,10 @@ class SimulationServiceAsyncImpl internal constructor(private val clientOptions:
 
     override fun cardBalanceInquiries(): CardBalanceInquiryServiceAsync = cardBalanceInquiries
 
+    override fun cardValidations(): CardValidationServiceAsync = cardValidations
+
+    override fun cardFinancials(): CardFinancialServiceAsync = cardFinancials
+
     override fun cardAuthorizationExpirations(): CardAuthorizationExpirationServiceAsync =
         cardAuthorizationExpirations
 
@@ -334,6 +350,14 @@ class SimulationServiceAsyncImpl internal constructor(private val clientOptions:
 
         private val cardBalanceInquiries: CardBalanceInquiryServiceAsync.WithRawResponse by lazy {
             CardBalanceInquiryServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val cardValidations: CardValidationServiceAsync.WithRawResponse by lazy {
+            CardValidationServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val cardFinancials: CardFinancialServiceAsync.WithRawResponse by lazy {
+            CardFinancialServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
         private val cardAuthorizationExpirations:
@@ -495,6 +519,10 @@ class SimulationServiceAsyncImpl internal constructor(private val clientOptions:
 
         override fun cardBalanceInquiries(): CardBalanceInquiryServiceAsync.WithRawResponse =
             cardBalanceInquiries
+
+        override fun cardValidations(): CardValidationServiceAsync.WithRawResponse = cardValidations
+
+        override fun cardFinancials(): CardFinancialServiceAsync.WithRawResponse = cardFinancials
 
         override fun cardAuthorizationExpirations():
             CardAuthorizationExpirationServiceAsync.WithRawResponse = cardAuthorizationExpirations
