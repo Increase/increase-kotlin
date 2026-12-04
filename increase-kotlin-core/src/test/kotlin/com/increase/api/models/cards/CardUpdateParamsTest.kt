@@ -88,7 +88,7 @@ internal class CardUpdateParamsTest {
                                                     .SpendingLimit
                                                     .MerchantCategoryCode
                                                     .builder()
-                                                    .code("x")
+                                                    .code("0253")
                                                     .build()
                                             )
                                             .build()
@@ -235,7 +235,7 @@ internal class CardUpdateParamsTest {
                                                         .SpendingLimit
                                                         .MerchantCategoryCode
                                                         .builder()
-                                                        .code("x")
+                                                        .code("0253")
                                                         .build()
                                                 )
                                                 .build()
@@ -365,7 +365,7 @@ internal class CardUpdateParamsTest {
                                                     .SpendingLimit
                                                     .MerchantCategoryCode
                                                     .builder()
-                                                    .code("x")
+                                                    .code("0253")
                                                     .build()
                                             )
                                             .build()

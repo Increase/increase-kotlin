@@ -25,7 +25,7 @@ internal class ProgramServiceAsyncTest {
                 ProgramCreateParams.builder()
                     .name("For Benefit Of")
                     .bank(ProgramCreateParams.Bank.CORE_BANK)
-                    .lendingMaximumExtendableCredit(0L)
+                    .lendingMaximumExtendableCredit(1L)
                     .loanAccountsRequireLoanOffers(true)
                     .reserveAccountId("reserve_account_id")
                     .build()
