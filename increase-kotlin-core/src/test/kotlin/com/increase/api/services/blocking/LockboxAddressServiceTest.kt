@@ -23,7 +23,10 @@ internal class LockboxAddressServiceTest {
 
         val lockboxAddress =
             lockboxAddressService.create(
-                LockboxAddressCreateParams.builder().description("Lockbox Address 1").build()
+                LockboxAddressCreateParams.builder()
+                    .description("Lockbox Address 1")
+                    .state(LockboxAddressCreateParams.State.TX)
+                    .build()
             )
 
         lockboxAddress.validate()

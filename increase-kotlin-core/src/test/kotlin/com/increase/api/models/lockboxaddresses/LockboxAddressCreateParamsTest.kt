@@ -9,16 +9,24 @@ internal class LockboxAddressCreateParamsTest {
 
     @Test
     fun create() {
-        LockboxAddressCreateParams.builder().description("Lockbox Address 1").build()
+        LockboxAddressCreateParams.builder()
+            .description("Lockbox Address 1")
+            .state(LockboxAddressCreateParams.State.TX)
+            .build()
     }
 
     @Test
     fun body() {
-        val params = LockboxAddressCreateParams.builder().description("Lockbox Address 1").build()
+        val params =
+            LockboxAddressCreateParams.builder()
+                .description("Lockbox Address 1")
+                .state(LockboxAddressCreateParams.State.TX)
+                .build()
 
         val body = params._body()
 
         assertThat(body.description()).isEqualTo("Lockbox Address 1")
+        assertThat(body.state()).isEqualTo(LockboxAddressCreateParams.State.TX)
     }
 
     @Test
