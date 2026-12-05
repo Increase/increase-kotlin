@@ -1667,6 +1667,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardRefund
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .purchaseType(
                                                                 CardPayment.Element.CardRefund
@@ -2100,6 +2107,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceAmount(0L)
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardSettlement
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .purchaseType(
@@ -4217,6 +4231,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardRefund
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .purchaseType(
                                                                 CardPayment.Element.CardRefund
@@ -4650,6 +4671,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceAmount(0L)
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardSettlement
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .purchaseType(
@@ -6767,6 +6795,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardRefund
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .purchaseType(
                                                                 CardPayment.Element.CardRefund
@@ -7200,6 +7235,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceAmount(0L)
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardSettlement
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .purchaseType(
@@ -9317,6 +9359,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardRefund
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .purchaseType(
                                                                 CardPayment.Element.CardRefund
@@ -9750,6 +9799,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceAmount(0L)
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardSettlement
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .purchaseType(
@@ -11810,6 +11866,13 @@ internal class CardPaymentListPageResponseTest {
                                                         .netNonFuelPriceCurrency(
                                                             "net_non_fuel_price_currency"
                                                         )
+                                                        .addNonFuelProductCode(
+                                                            CardPayment.Element.CardRefund
+                                                                .PurchaseDetails
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
+                                                        )
                                                         .odometerReading(0L)
                                                         .purchaseType(
                                                             CardPayment.Element.CardRefund
@@ -12215,6 +12278,13 @@ internal class CardPaymentListPageResponseTest {
                                                         .netNonFuelPriceAmount(0L)
                                                         .netNonFuelPriceCurrency(
                                                             "net_non_fuel_price_currency"
+                                                        )
+                                                        .addNonFuelProductCode(
+                                                            CardPayment.Element.CardSettlement
+                                                                .PurchaseDetails
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
                                                         )
                                                         .odometerReading(0L)
                                                         .purchaseType(
@@ -14225,6 +14295,13 @@ internal class CardPaymentListPageResponseTest {
                                                         .netNonFuelPriceCurrency(
                                                             "net_non_fuel_price_currency"
                                                         )
+                                                        .addNonFuelProductCode(
+                                                            CardPayment.Element.CardRefund
+                                                                .PurchaseDetails
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
+                                                        )
                                                         .odometerReading(0L)
                                                         .purchaseType(
                                                             CardPayment.Element.CardRefund
@@ -14630,6 +14707,13 @@ internal class CardPaymentListPageResponseTest {
                                                         .netNonFuelPriceAmount(0L)
                                                         .netNonFuelPriceCurrency(
                                                             "net_non_fuel_price_currency"
+                                                        )
+                                                        .addNonFuelProductCode(
+                                                            CardPayment.Element.CardSettlement
+                                                                .PurchaseDetails
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
                                                         )
                                                         .odometerReading(0L)
                                                         .purchaseType(
@@ -16640,6 +16724,13 @@ internal class CardPaymentListPageResponseTest {
                                                         .netNonFuelPriceCurrency(
                                                             "net_non_fuel_price_currency"
                                                         )
+                                                        .addNonFuelProductCode(
+                                                            CardPayment.Element.CardRefund
+                                                                .PurchaseDetails
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
+                                                        )
                                                         .odometerReading(0L)
                                                         .purchaseType(
                                                             CardPayment.Element.CardRefund
@@ -17045,6 +17136,13 @@ internal class CardPaymentListPageResponseTest {
                                                         .netNonFuelPriceAmount(0L)
                                                         .netNonFuelPriceCurrency(
                                                             "net_non_fuel_price_currency"
+                                                        )
+                                                        .addNonFuelProductCode(
+                                                            CardPayment.Element.CardSettlement
+                                                                .PurchaseDetails
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
                                                         )
                                                         .odometerReading(0L)
                                                         .purchaseType(
@@ -19055,6 +19153,13 @@ internal class CardPaymentListPageResponseTest {
                                                         .netNonFuelPriceCurrency(
                                                             "net_non_fuel_price_currency"
                                                         )
+                                                        .addNonFuelProductCode(
+                                                            CardPayment.Element.CardRefund
+                                                                .PurchaseDetails
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
+                                                        )
                                                         .odometerReading(0L)
                                                         .purchaseType(
                                                             CardPayment.Element.CardRefund
@@ -19460,6 +19565,13 @@ internal class CardPaymentListPageResponseTest {
                                                         .netNonFuelPriceAmount(0L)
                                                         .netNonFuelPriceCurrency(
                                                             "net_non_fuel_price_currency"
+                                                        )
+                                                        .addNonFuelProductCode(
+                                                            CardPayment.Element.CardSettlement
+                                                                .PurchaseDetails
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
                                                         )
                                                         .odometerReading(0L)
                                                         .purchaseType(
@@ -21591,6 +21703,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardRefund
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .purchaseType(
                                                                 CardPayment.Element.CardRefund
@@ -22024,6 +22143,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceAmount(0L)
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardSettlement
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .purchaseType(
@@ -24141,6 +24267,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardRefund
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .purchaseType(
                                                                 CardPayment.Element.CardRefund
@@ -24574,6 +24707,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceAmount(0L)
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardSettlement
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .purchaseType(
@@ -26691,6 +26831,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardRefund
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .purchaseType(
                                                                 CardPayment.Element.CardRefund
@@ -27124,6 +27271,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceAmount(0L)
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardSettlement
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .purchaseType(
@@ -29241,6 +29395,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardRefund
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .purchaseType(
                                                                 CardPayment.Element.CardRefund
@@ -29674,6 +29835,13 @@ internal class CardPaymentListPageResponseTest {
                                                             .netNonFuelPriceAmount(0L)
                                                             .netNonFuelPriceCurrency(
                                                                 "net_non_fuel_price_currency"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardSettlement
+                                                                    .PurchaseDetails
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .purchaseType(

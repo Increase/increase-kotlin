@@ -11,6 +11,7 @@ import com.increase.api.services.blocking.simulations.CardAuthorizationExpiratio
 import com.increase.api.services.blocking.simulations.CardAuthorizationService
 import com.increase.api.services.blocking.simulations.CardBalanceInquiryService
 import com.increase.api.services.blocking.simulations.CardDisputeService
+import com.increase.api.services.blocking.simulations.CardFinancialService
 import com.increase.api.services.blocking.simulations.CardFuelConfirmationService
 import com.increase.api.services.blocking.simulations.CardIncrementService
 import com.increase.api.services.blocking.simulations.CardPurchaseSupplementService
@@ -18,6 +19,7 @@ import com.increase.api.services.blocking.simulations.CardRefundService
 import com.increase.api.services.blocking.simulations.CardReversalService
 import com.increase.api.services.blocking.simulations.CardSettlementService
 import com.increase.api.services.blocking.simulations.CardTokenService
+import com.increase.api.services.blocking.simulations.CardValidationService
 import com.increase.api.services.blocking.simulations.CheckDepositService
 import com.increase.api.services.blocking.simulations.CheckTransferService
 import com.increase.api.services.blocking.simulations.CheckbookService
@@ -62,6 +64,10 @@ interface SimulationService {
     fun cardAuthorizations(): CardAuthorizationService
 
     fun cardBalanceInquiries(): CardBalanceInquiryService
+
+    fun cardValidations(): CardValidationService
+
+    fun cardFinancials(): CardFinancialService
 
     fun cardAuthorizationExpirations(): CardAuthorizationExpirationService
 
@@ -148,6 +154,10 @@ interface SimulationService {
         fun cardAuthorizations(): CardAuthorizationService.WithRawResponse
 
         fun cardBalanceInquiries(): CardBalanceInquiryService.WithRawResponse
+
+        fun cardValidations(): CardValidationService.WithRawResponse
+
+        fun cardFinancials(): CardFinancialService.WithRawResponse
 
         fun cardAuthorizationExpirations(): CardAuthorizationExpirationService.WithRawResponse
 
