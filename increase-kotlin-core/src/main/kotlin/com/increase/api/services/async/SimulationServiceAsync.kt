@@ -11,6 +11,7 @@ import com.increase.api.services.async.simulations.CardAuthorizationExpirationSe
 import com.increase.api.services.async.simulations.CardAuthorizationServiceAsync
 import com.increase.api.services.async.simulations.CardBalanceInquiryServiceAsync
 import com.increase.api.services.async.simulations.CardDisputeServiceAsync
+import com.increase.api.services.async.simulations.CardFinancialServiceAsync
 import com.increase.api.services.async.simulations.CardFuelConfirmationServiceAsync
 import com.increase.api.services.async.simulations.CardIncrementServiceAsync
 import com.increase.api.services.async.simulations.CardPurchaseSupplementServiceAsync
@@ -18,6 +19,7 @@ import com.increase.api.services.async.simulations.CardRefundServiceAsync
 import com.increase.api.services.async.simulations.CardReversalServiceAsync
 import com.increase.api.services.async.simulations.CardSettlementServiceAsync
 import com.increase.api.services.async.simulations.CardTokenServiceAsync
+import com.increase.api.services.async.simulations.CardValidationServiceAsync
 import com.increase.api.services.async.simulations.CheckDepositServiceAsync
 import com.increase.api.services.async.simulations.CheckTransferServiceAsync
 import com.increase.api.services.async.simulations.CheckbookServiceAsync
@@ -62,6 +64,10 @@ interface SimulationServiceAsync {
     fun cardAuthorizations(): CardAuthorizationServiceAsync
 
     fun cardBalanceInquiries(): CardBalanceInquiryServiceAsync
+
+    fun cardValidations(): CardValidationServiceAsync
+
+    fun cardFinancials(): CardFinancialServiceAsync
 
     fun cardAuthorizationExpirations(): CardAuthorizationExpirationServiceAsync
 
@@ -151,6 +157,10 @@ interface SimulationServiceAsync {
         fun cardAuthorizations(): CardAuthorizationServiceAsync.WithRawResponse
 
         fun cardBalanceInquiries(): CardBalanceInquiryServiceAsync.WithRawResponse
+
+        fun cardValidations(): CardValidationServiceAsync.WithRawResponse
+
+        fun cardFinancials(): CardFinancialServiceAsync.WithRawResponse
 
         fun cardAuthorizationExpirations(): CardAuthorizationExpirationServiceAsync.WithRawResponse
 
