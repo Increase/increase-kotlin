@@ -11760,6 +11760,13 @@ private constructor(
                             of("visa_business_debit_acceptance_fee")
 
                         /**
+                         * The Business Credit Acceptance Fee is charged to issuers and is based on
+                         * the monthly sales volume on Business Credit card transactions.
+                         */
+                        val VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE =
+                            of("visa_business_credit_acceptance_fee")
+
+                        /**
                          * The Purchasing Card Acceptance Fee is charged to issuers and is based on
                          * the monthly sales volume on Commercial and Government Debit, Prepaid,
                          * Credit, Charge, or Deferred Debit card transactions.
@@ -11967,6 +11974,11 @@ private constructor(
                          */
                         VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE,
                         /**
+                         * The Business Credit Acceptance Fee is charged to issuers and is based on
+                         * the monthly sales volume on Business Credit card transactions.
+                         */
+                        VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE,
+                        /**
                          * The Purchasing Card Acceptance Fee is charged to issuers and is based on
                          * the monthly sales volume on Commercial and Government Debit, Prepaid,
                          * Credit, Charge, or Deferred Debit card transactions.
@@ -12157,6 +12169,11 @@ private constructor(
                          */
                         VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE,
                         /**
+                         * The Business Credit Acceptance Fee is charged to issuers and is based on
+                         * the monthly sales volume on Business Credit card transactions.
+                         */
+                        VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE,
+                        /**
                          * The Purchasing Card Acceptance Fee is charged to issuers and is based on
                          * the monthly sales volume on Commercial and Government Debit, Prepaid,
                          * Credit, Charge, or Deferred Debit card transactions.
@@ -12278,6 +12295,8 @@ private constructor(
                                 Value.VISA_CONSUMER_DEBIT_ACCEPTANCE_FEE
                             VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE ->
                                 Value.VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE
+                            VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE ->
+                                Value.VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE
                             VISA_PURCHASING_ACCEPTANCE_FEE -> Value.VISA_PURCHASING_ACCEPTANCE_FEE
                             VISA_PURCHASE_DOMESTIC -> Value.VISA_PURCHASE_DOMESTIC
                             VISA_PURCHASE_INTERNATIONAL -> Value.VISA_PURCHASE_INTERNATIONAL
@@ -12345,6 +12364,8 @@ private constructor(
                                 Known.VISA_CONSUMER_DEBIT_ACCEPTANCE_FEE
                             VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE ->
                                 Known.VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE
+                            VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE ->
+                                Known.VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE
                             VISA_PURCHASING_ACCEPTANCE_FEE -> Known.VISA_PURCHASING_ACCEPTANCE_FEE
                             VISA_PURCHASE_DOMESTIC -> Known.VISA_PURCHASE_DOMESTIC
                             VISA_PURCHASE_INTERNATIONAL -> Known.VISA_PURCHASE_INTERNATIONAL
