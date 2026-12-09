@@ -3376,6 +3376,12 @@ private constructor(
                 val INSTRUCTED_AGENT_SIGNED_OFF = of("instructed_agent_signed_off")
 
                 /**
+                 * The destination financial institution is currently suspended from Real-Time
+                 * Payments. Corresponds to the Real-Time Payments reason code "9947".
+                 */
+                val INSTRUCTED_AGENT_SUSPENDED = of("instructed_agent_suspended")
+
+                /**
                  * The transfer was rejected due to an internal Increase issue. We have been
                  * notified.
                  */
@@ -3484,6 +3490,11 @@ private constructor(
                  * Payments. Corresponds to the Real-Time Payments reason code "9910".
                  */
                 INSTRUCTED_AGENT_SIGNED_OFF,
+                /**
+                 * The destination financial institution is currently suspended from Real-Time
+                 * Payments. Corresponds to the Real-Time Payments reason code "9947".
+                 */
+                INSTRUCTED_AGENT_SUSPENDED,
                 /**
                  * The transfer was rejected due to an internal Increase issue. We have been
                  * notified.
@@ -3600,6 +3611,11 @@ private constructor(
                  */
                 INSTRUCTED_AGENT_SIGNED_OFF,
                 /**
+                 * The destination financial institution is currently suspended from Real-Time
+                 * Payments. Corresponds to the Real-Time Payments reason code "9947".
+                 */
+                INSTRUCTED_AGENT_SUSPENDED,
+                /**
                  * The transfer was rejected due to an internal Increase issue. We have been
                  * notified.
                  */
@@ -3642,6 +3658,7 @@ private constructor(
                     RECIPIENT_CONNECTION_NOT_AVAILABLE -> Value.RECIPIENT_CONNECTION_NOT_AVAILABLE
                     REAL_TIME_PAYMENTS_SUSPENDED -> Value.REAL_TIME_PAYMENTS_SUSPENDED
                     INSTRUCTED_AGENT_SIGNED_OFF -> Value.INSTRUCTED_AGENT_SIGNED_OFF
+                    INSTRUCTED_AGENT_SUSPENDED -> Value.INSTRUCTED_AGENT_SUSPENDED
                     PROCESSING_ERROR -> Value.PROCESSING_ERROR
                     OTHER -> Value.OTHER
                     else -> Value._UNKNOWN
@@ -3678,6 +3695,7 @@ private constructor(
                     RECIPIENT_CONNECTION_NOT_AVAILABLE -> Known.RECIPIENT_CONNECTION_NOT_AVAILABLE
                     REAL_TIME_PAYMENTS_SUSPENDED -> Known.REAL_TIME_PAYMENTS_SUSPENDED
                     INSTRUCTED_AGENT_SIGNED_OFF -> Known.INSTRUCTED_AGENT_SIGNED_OFF
+                    INSTRUCTED_AGENT_SUSPENDED -> Known.INSTRUCTED_AGENT_SUSPENDED
                     PROCESSING_ERROR -> Known.PROCESSING_ERROR
                     OTHER -> Known.OTHER
                     else -> throw IncreaseInvalidDataException("Unknown RejectReasonCode: $value")
