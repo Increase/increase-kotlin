@@ -627,6 +627,14 @@ private constructor(
                  */
                 val SEPA_INSTANT_TRANSFER_ACCEPTANCE = of("sepa_instant_transfer_acceptance")
 
+                /**
+                 * Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
+                 */
+                val LOAN_PURCHASE = of("loan_purchase")
+
+                /** Loan Distribution: details will be under the `loan_distribution` object. */
+                val LOAN_DISTRIBUTION = of("loan_distribution")
+
                 /** The Transaction was made for an undocumented or deprecated reason. */
                 val OTHER = of("other")
 
@@ -813,6 +821,12 @@ private constructor(
                  * `sepa_instant_transfer_acceptance` object.
                  */
                 SEPA_INSTANT_TRANSFER_ACCEPTANCE,
+                /**
+                 * Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
+                 */
+                LOAN_PURCHASE,
+                /** Loan Distribution: details will be under the `loan_distribution` object. */
+                LOAN_DISTRIBUTION,
                 /** The Transaction was made for an undocumented or deprecated reason. */
                 OTHER,
             }
@@ -1005,6 +1019,12 @@ private constructor(
                  * `sepa_instant_transfer_acceptance` object.
                  */
                 SEPA_INSTANT_TRANSFER_ACCEPTANCE,
+                /**
+                 * Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
+                 */
+                LOAN_PURCHASE,
+                /** Loan Distribution: details will be under the `loan_distribution` object. */
+                LOAN_DISTRIBUTION,
                 /** The Transaction was made for an undocumented or deprecated reason. */
                 OTHER,
                 /** An enum member indicating that [In] was instantiated with an unknown value. */
@@ -1071,6 +1091,8 @@ private constructor(
                     UK_FASTER_PAYMENT_SYSTEM_TRANSFER_ACCEPTANCE ->
                         Value.UK_FASTER_PAYMENT_SYSTEM_TRANSFER_ACCEPTANCE
                     SEPA_INSTANT_TRANSFER_ACCEPTANCE -> Value.SEPA_INSTANT_TRANSFER_ACCEPTANCE
+                    LOAN_PURCHASE -> Value.LOAN_PURCHASE
+                    LOAN_DISTRIBUTION -> Value.LOAN_DISTRIBUTION
                     OTHER -> Value.OTHER
                     else -> Value._UNKNOWN
                 }
@@ -1137,6 +1159,8 @@ private constructor(
                     UK_FASTER_PAYMENT_SYSTEM_TRANSFER_ACCEPTANCE ->
                         Known.UK_FASTER_PAYMENT_SYSTEM_TRANSFER_ACCEPTANCE
                     SEPA_INSTANT_TRANSFER_ACCEPTANCE -> Known.SEPA_INSTANT_TRANSFER_ACCEPTANCE
+                    LOAN_PURCHASE -> Known.LOAN_PURCHASE
+                    LOAN_DISTRIBUTION -> Known.LOAN_DISTRIBUTION
                     OTHER -> Known.OTHER
                     else -> throw IncreaseInvalidDataException("Unknown In: $value")
                 }
