@@ -503,6 +503,9 @@ private constructor(
             /** Indiana */
             val IN = of("IN")
 
+            /** North Carolina */
+            val NC = of("NC")
+
             fun of(value: String) = State(JsonField.of(value))
         }
 
@@ -520,6 +523,8 @@ private constructor(
             DC,
             /** Indiana */
             IN,
+            /** North Carolina */
+            NC,
         }
 
         /**
@@ -544,6 +549,8 @@ private constructor(
             DC,
             /** Indiana */
             IN,
+            /** North Carolina */
+            NC,
             /** An enum member indicating that [State] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -563,6 +570,7 @@ private constructor(
                 FL -> Value.FL
                 DC -> Value.DC
                 IN -> Value.IN
+                NC -> Value.NC
                 else -> Value._UNKNOWN
             }
 
@@ -583,6 +591,7 @@ private constructor(
                 FL -> Known.FL
                 DC -> Known.DC
                 IN -> Known.IN
+                NC -> Known.NC
                 else -> throw IncreaseInvalidDataException("Unknown State: $value")
             }
 

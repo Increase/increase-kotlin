@@ -138,6 +138,11 @@ internal class CheckTransferListPageResponseTest {
                                 )
                                 .build()
                         )
+                        .returnedToSender(
+                            CheckTransfer.ReturnedToSender.builder()
+                                .scanFileId("scan_file_id")
+                                .build()
+                        )
                         .routingNumber("101050001")
                         .sourceAccountNumberId("account_number_v18nkfqm6afpsrvy82b2")
                         .status(CheckTransfer.Status.MAILED)
@@ -308,6 +313,9 @@ internal class CheckTransferListPageResponseTest {
                             )
                             .build()
                     )
+                    .returnedToSender(
+                        CheckTransfer.ReturnedToSender.builder().scanFileId("scan_file_id").build()
+                    )
                     .routingNumber("101050001")
                     .sourceAccountNumberId("account_number_v18nkfqm6afpsrvy82b2")
                     .status(CheckTransfer.Status.MAILED)
@@ -476,6 +484,11 @@ internal class CheckTransferListPageResponseTest {
                                         .postalCode("postal_code")
                                         .build()
                                 )
+                                .build()
+                        )
+                        .returnedToSender(
+                            CheckTransfer.ReturnedToSender.builder()
+                                .scanFileId("scan_file_id")
                                 .build()
                         )
                         .routingNumber("101050001")
