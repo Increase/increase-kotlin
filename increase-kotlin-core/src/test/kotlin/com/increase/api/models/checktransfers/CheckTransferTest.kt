@@ -129,6 +129,9 @@ internal class CheckTransferTest {
                         )
                         .build()
                 )
+                .returnedToSender(
+                    CheckTransfer.ReturnedToSender.builder().scanFileId("scan_file_id").build()
+                )
                 .routingNumber("101050001")
                 .sourceAccountNumberId("account_number_v18nkfqm6afpsrvy82b2")
                 .status(CheckTransfer.Status.MAILED)
@@ -285,6 +288,8 @@ internal class CheckTransferTest {
                     )
                     .build()
             )
+        assertThat(checkTransfer.returnedToSender())
+            .isEqualTo(CheckTransfer.ReturnedToSender.builder().scanFileId("scan_file_id").build())
         assertThat(checkTransfer.routingNumber()).isEqualTo("101050001")
         assertThat(checkTransfer.sourceAccountNumberId())
             .isEqualTo("account_number_v18nkfqm6afpsrvy82b2")
@@ -441,6 +446,9 @@ internal class CheckTransferTest {
                                 .build()
                         )
                         .build()
+                )
+                .returnedToSender(
+                    CheckTransfer.ReturnedToSender.builder().scanFileId("scan_file_id").build()
                 )
                 .routingNumber("101050001")
                 .sourceAccountNumberId("account_number_v18nkfqm6afpsrvy82b2")

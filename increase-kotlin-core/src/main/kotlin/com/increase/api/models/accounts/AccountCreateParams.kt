@@ -1277,11 +1277,6 @@ private constructor(
                  */
                 val BALANCE = of("balance")
 
-                /**
-                 * The borrower must pay the accrued interest at the end of the statement period.
-                 */
-                val INTEREST_UNTIL_MATURITY = of("interest_until_maturity")
-
                 fun of(value: String) = StatementPaymentType(JsonField.of(value))
             }
 
@@ -1291,11 +1286,7 @@ private constructor(
                  * The borrower must pay the full balance of the loan at the end of the statement
                  * period.
                  */
-                BALANCE,
-                /**
-                 * The borrower must pay the accrued interest at the end of the statement period.
-                 */
-                INTEREST_UNTIL_MATURITY,
+                BALANCE
             }
 
             /**
@@ -1316,10 +1307,6 @@ private constructor(
                  */
                 BALANCE,
                 /**
-                 * The borrower must pay the accrued interest at the end of the statement period.
-                 */
-                INTEREST_UNTIL_MATURITY,
-                /**
                  * An enum member indicating that [StatementPaymentType] was instantiated with an
                  * unknown value.
                  */
@@ -1336,7 +1323,6 @@ private constructor(
             fun value(): Value =
                 when (this) {
                     BALANCE -> Value.BALANCE
-                    INTEREST_UNTIL_MATURITY -> Value.INTEREST_UNTIL_MATURITY
                     else -> Value._UNKNOWN
                 }
 
@@ -1352,7 +1338,6 @@ private constructor(
             fun known(): Known =
                 when (this) {
                     BALANCE -> Known.BALANCE
-                    INTEREST_UNTIL_MATURITY -> Known.INTEREST_UNTIL_MATURITY
                     else ->
                         throw IncreaseInvalidDataException("Unknown StatementPaymentType: $value")
                 }
