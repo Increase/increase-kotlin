@@ -3579,6 +3579,12 @@ private constructor(
                 val TIMEOUT = of("timeout")
 
                 /**
+                 * The destination financial institution is currently signed off of FedNow.
+                 * Corresponds to the FedNow reason code `E998`.
+                 */
+                val INSTRUCTED_AGENT_SIGNED_OFF = of("instructed_agent_signed_off")
+
+                /**
                  * The transfer was rejected due to an internal Increase issue. We have been
                  * notified.
                  */
@@ -3656,6 +3662,11 @@ private constructor(
                  * code `E997`.
                  */
                 TIMEOUT,
+                /**
+                 * The destination financial institution is currently signed off of FedNow.
+                 * Corresponds to the FedNow reason code `E998`.
+                 */
+                INSTRUCTED_AGENT_SIGNED_OFF,
                 /**
                  * The transfer was rejected due to an internal Increase issue. We have been
                  * notified.
@@ -3741,6 +3752,11 @@ private constructor(
                  */
                 TIMEOUT,
                 /**
+                 * The destination financial institution is currently signed off of FedNow.
+                 * Corresponds to the FedNow reason code `E998`.
+                 */
+                INSTRUCTED_AGENT_SIGNED_OFF,
+                /**
                  * The transfer was rejected due to an internal Increase issue. We have been
                  * notified.
                  */
@@ -3777,6 +3793,7 @@ private constructor(
                     INVALID_CREDITOR_ADDRESS -> Value.INVALID_CREDITOR_ADDRESS
                     INVALID_DEBTOR_ADDRESS -> Value.INVALID_DEBTOR_ADDRESS
                     TIMEOUT -> Value.TIMEOUT
+                    INSTRUCTED_AGENT_SIGNED_OFF -> Value.INSTRUCTED_AGENT_SIGNED_OFF
                     PROCESSING_ERROR -> Value.PROCESSING_ERROR
                     OTHER -> Value.OTHER
                     else -> Value._UNKNOWN
@@ -3807,6 +3824,7 @@ private constructor(
                     INVALID_CREDITOR_ADDRESS -> Known.INVALID_CREDITOR_ADDRESS
                     INVALID_DEBTOR_ADDRESS -> Known.INVALID_DEBTOR_ADDRESS
                     TIMEOUT -> Known.TIMEOUT
+                    INSTRUCTED_AGENT_SIGNED_OFF -> Known.INSTRUCTED_AGENT_SIGNED_OFF
                     PROCESSING_ERROR -> Known.PROCESSING_ERROR
                     OTHER -> Known.OTHER
                     else -> throw IncreaseInvalidDataException("Unknown RejectReasonCode: $value")
