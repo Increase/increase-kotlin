@@ -753,7 +753,7 @@ internal class TransactionListPageResponseTest {
                                             Transaction.Source.CardRevenuePayment.Currency.USD
                                         )
                                         .periodEnd(
-                                            OffsetDateTime.parse("2025-06-30T23:59:59+00:00")
+                                            OffsetDateTime.parse("2025-07-01T00:00:00+00:00")
                                         )
                                         .periodStart(
                                             OffsetDateTime.parse("2025-06-01T00:00:00+00:00")
@@ -1388,6 +1388,30 @@ internal class TransactionListPageResponseTest {
                                         .reason(
                                             Transaction.Source.InternalSource.Reason.SAMPLE_FUNDS
                                         )
+                                        .build()
+                                )
+                                .loanDistribution(
+                                    Transaction.Source.LoanDistribution.builder()
+                                        .id("loan_distribution_h7z0rzz6ytwk285yg312")
+                                        .amount(100L)
+                                        .createdAt(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
+                                        .destinationAccountId("account_in71c4amph0vgo2qllky")
+                                        .loanAccountId("account_in71c4amph0vgo2qllky")
+                                        .transactionId("transaction_uyrp7fld2ium70oa7oi")
+                                        .type(
+                                            Transaction.Source.LoanDistribution.Type
+                                                .LOAN_DISTRIBUTION
+                                        )
+                                        .build()
+                                )
+                                .loanPurchase(
+                                    Transaction.Source.LoanPurchase.builder()
+                                        .loanPurchaseOfferId(
+                                            "loan_purchase_offer_b9ehmaicc1smqm5aobya"
+                                        )
+                                        .purchasedAt(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
+                                        .sourceAccountId("account_in71c4amph0vgo2qllky")
+                                        .transactionId("transaction_uyrp7fld2ium70oa7oi")
                                         .build()
                                 )
                                 .other(Transaction.Source.Other.builder().build())
@@ -2137,7 +2161,7 @@ internal class TransactionListPageResponseTest {
                                 Transaction.Source.CardRevenuePayment.builder()
                                     .amount(100L)
                                     .currency(Transaction.Source.CardRevenuePayment.Currency.USD)
-                                    .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59+00:00"))
+                                    .periodEnd(OffsetDateTime.parse("2025-07-01T00:00:00+00:00"))
                                     .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
                                     .transactedOnAccountId("account_in71c4amph0vgo2qllky")
                                     .build()
@@ -2732,6 +2756,27 @@ internal class TransactionListPageResponseTest {
                                     .amount(100L)
                                     .currency(Transaction.Source.InternalSource.Currency.USD)
                                     .reason(Transaction.Source.InternalSource.Reason.SAMPLE_FUNDS)
+                                    .build()
+                            )
+                            .loanDistribution(
+                                Transaction.Source.LoanDistribution.builder()
+                                    .id("loan_distribution_h7z0rzz6ytwk285yg312")
+                                    .amount(100L)
+                                    .createdAt(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
+                                    .destinationAccountId("account_in71c4amph0vgo2qllky")
+                                    .loanAccountId("account_in71c4amph0vgo2qllky")
+                                    .transactionId("transaction_uyrp7fld2ium70oa7oi")
+                                    .type(
+                                        Transaction.Source.LoanDistribution.Type.LOAN_DISTRIBUTION
+                                    )
+                                    .build()
+                            )
+                            .loanPurchase(
+                                Transaction.Source.LoanPurchase.builder()
+                                    .loanPurchaseOfferId("loan_purchase_offer_b9ehmaicc1smqm5aobya")
+                                    .purchasedAt(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
+                                    .sourceAccountId("account_in71c4amph0vgo2qllky")
+                                    .transactionId("transaction_uyrp7fld2ium70oa7oi")
                                     .build()
                             )
                             .other(Transaction.Source.Other.builder().build())
@@ -3531,7 +3576,7 @@ internal class TransactionListPageResponseTest {
                                             Transaction.Source.CardRevenuePayment.Currency.USD
                                         )
                                         .periodEnd(
-                                            OffsetDateTime.parse("2025-06-30T23:59:59+00:00")
+                                            OffsetDateTime.parse("2025-07-01T00:00:00+00:00")
                                         )
                                         .periodStart(
                                             OffsetDateTime.parse("2025-06-01T00:00:00+00:00")
@@ -4166,6 +4211,30 @@ internal class TransactionListPageResponseTest {
                                         .reason(
                                             Transaction.Source.InternalSource.Reason.SAMPLE_FUNDS
                                         )
+                                        .build()
+                                )
+                                .loanDistribution(
+                                    Transaction.Source.LoanDistribution.builder()
+                                        .id("loan_distribution_h7z0rzz6ytwk285yg312")
+                                        .amount(100L)
+                                        .createdAt(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
+                                        .destinationAccountId("account_in71c4amph0vgo2qllky")
+                                        .loanAccountId("account_in71c4amph0vgo2qllky")
+                                        .transactionId("transaction_uyrp7fld2ium70oa7oi")
+                                        .type(
+                                            Transaction.Source.LoanDistribution.Type
+                                                .LOAN_DISTRIBUTION
+                                        )
+                                        .build()
+                                )
+                                .loanPurchase(
+                                    Transaction.Source.LoanPurchase.builder()
+                                        .loanPurchaseOfferId(
+                                            "loan_purchase_offer_b9ehmaicc1smqm5aobya"
+                                        )
+                                        .purchasedAt(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
+                                        .sourceAccountId("account_in71c4amph0vgo2qllky")
+                                        .transactionId("transaction_uyrp7fld2ium70oa7oi")
                                         .build()
                                 )
                                 .other(Transaction.Source.Other.builder().build())

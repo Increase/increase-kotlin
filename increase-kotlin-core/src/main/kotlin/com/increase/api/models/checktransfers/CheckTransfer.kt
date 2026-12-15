@@ -41,6 +41,7 @@ private constructor(
     private val mailing: JsonField<Mailing>,
     private val pendingTransactionId: JsonField<String>,
     private val physicalCheck: JsonField<PhysicalCheck>,
+    private val returnedToSender: JsonField<ReturnedToSender>,
     private val routingNumber: JsonField<String>,
     private val sourceAccountNumberId: JsonField<String>,
     private val status: JsonField<Status>,
@@ -93,6 +94,9 @@ private constructor(
         @JsonProperty("physical_check")
         @ExcludeMissing
         physicalCheck: JsonField<PhysicalCheck> = JsonMissing.of(),
+        @JsonProperty("returned_to_sender")
+        @ExcludeMissing
+        returnedToSender: JsonField<ReturnedToSender> = JsonMissing.of(),
         @JsonProperty("routing_number")
         @ExcludeMissing
         routingNumber: JsonField<String> = JsonMissing.of(),
@@ -131,6 +135,7 @@ private constructor(
         mailing,
         pendingTransactionId,
         physicalCheck,
+        returnedToSender,
         routingNumber,
         sourceAccountNumberId,
         status,
@@ -290,6 +295,15 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun physicalCheck(): PhysicalCheck? = physicalCheck.getNullable("physical_check")
+
+    /**
+     * If the check cannot be delivered and is returned to an Increase-managed return address, this
+     * will contain additional details.
+     *
+     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun returnedToSender(): ReturnedToSender? = returnedToSender.getNullable("returned_to_sender")
 
     /**
      * The routing number printed on the check.
@@ -505,6 +519,16 @@ private constructor(
     fun _physicalCheck(): JsonField<PhysicalCheck> = physicalCheck
 
     /**
+     * Returns the raw JSON value of [returnedToSender].
+     *
+     * Unlike [returnedToSender], this method doesn't throw if the JSON field has an unexpected
+     * type.
+     */
+    @JsonProperty("returned_to_sender")
+    @ExcludeMissing
+    fun _returnedToSender(): JsonField<ReturnedToSender> = returnedToSender
+
+    /**
      * Returns the raw JSON value of [routingNumber].
      *
      * Unlike [routingNumber], this method doesn't throw if the JSON field has an unexpected type.
@@ -610,6 +634,7 @@ private constructor(
          * .mailing()
          * .pendingTransactionId()
          * .physicalCheck()
+         * .returnedToSender()
          * .routingNumber()
          * .sourceAccountNumberId()
          * .status()
@@ -643,6 +668,7 @@ private constructor(
         private var mailing: JsonField<Mailing>? = null
         private var pendingTransactionId: JsonField<String>? = null
         private var physicalCheck: JsonField<PhysicalCheck>? = null
+        private var returnedToSender: JsonField<ReturnedToSender>? = null
         private var routingNumber: JsonField<String>? = null
         private var sourceAccountNumberId: JsonField<String>? = null
         private var status: JsonField<Status>? = null
@@ -671,6 +697,7 @@ private constructor(
             mailing = checkTransfer.mailing
             pendingTransactionId = checkTransfer.pendingTransactionId
             physicalCheck = checkTransfer.physicalCheck
+            returnedToSender = checkTransfer.returnedToSender
             routingNumber = checkTransfer.routingNumber
             sourceAccountNumberId = checkTransfer.sourceAccountNumberId
             status = checkTransfer.status
@@ -935,6 +962,24 @@ private constructor(
             this.physicalCheck = physicalCheck
         }
 
+        /**
+         * If the check cannot be delivered and is returned to an Increase-managed return address,
+         * this will contain additional details.
+         */
+        fun returnedToSender(returnedToSender: ReturnedToSender?) =
+            returnedToSender(JsonField.ofNullable(returnedToSender))
+
+        /**
+         * Sets [Builder.returnedToSender] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.returnedToSender] with a well-typed [ReturnedToSender]
+         * value instead. This method is primarily for setting the field to an undocumented or not
+         * yet supported value.
+         */
+        fun returnedToSender(returnedToSender: JsonField<ReturnedToSender>) = apply {
+            this.returnedToSender = returnedToSender
+        }
+
         /** The routing number printed on the check. */
         fun routingNumber(routingNumber: String) = routingNumber(JsonField.of(routingNumber))
 
@@ -1101,6 +1146,7 @@ private constructor(
          * .mailing()
          * .pendingTransactionId()
          * .physicalCheck()
+         * .returnedToSender()
          * .routingNumber()
          * .sourceAccountNumberId()
          * .status()
@@ -1132,6 +1178,7 @@ private constructor(
                 checkRequired("mailing", mailing),
                 checkRequired("pendingTransactionId", pendingTransactionId),
                 checkRequired("physicalCheck", physicalCheck),
+                checkRequired("returnedToSender", returnedToSender),
                 checkRequired("routingNumber", routingNumber),
                 checkRequired("sourceAccountNumberId", sourceAccountNumberId),
                 checkRequired("status", status),
@@ -1176,6 +1223,7 @@ private constructor(
         mailing()?.validate()
         pendingTransactionId()
         physicalCheck()?.validate()
+        returnedToSender()?.validate()
         routingNumber()
         sourceAccountNumberId()
         status().validate()
@@ -1218,6 +1266,7 @@ private constructor(
             (mailing.asKnown()?.validity() ?: 0) +
             (if (pendingTransactionId.asKnown() == null) 0 else 1) +
             (physicalCheck.asKnown()?.validity() ?: 0) +
+            (returnedToSender.asKnown()?.validity() ?: 0) +
             (if (routingNumber.asKnown() == null) 0 else 1) +
             (if (sourceAccountNumberId.asKnown() == null) 0 else 1) +
             (status.asKnown()?.validity() ?: 0) +
@@ -6198,6 +6247,187 @@ private constructor(
             "PhysicalCheck{attachmentFileId=$attachmentFileId, checkVoucherImageFileId=$checkVoucherImageFileId, mailingAddress=$mailingAddress, memo=$memo, note=$note, payee=$payee, payer=$payer, physicalCheckBatchId=$physicalCheckBatchId, returnAddress=$returnAddress, returnAddressName=$returnAddressName, shippingMethod=$shippingMethod, signature=$signature, trackingUpdates=$trackingUpdates, additionalProperties=$additionalProperties}"
     }
 
+    /**
+     * If the check cannot be delivered and is returned to an Increase-managed return address, this
+     * will contain additional details.
+     */
+    class ReturnedToSender
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    private constructor(
+        private val scanFileId: JsonField<String>,
+        private val additionalProperties: MutableMap<String, JsonValue>,
+    ) {
+
+        @JsonCreator
+        private constructor(
+            @JsonProperty("scan_file_id")
+            @ExcludeMissing
+            scanFileId: JsonField<String> = JsonMissing.of()
+        ) : this(scanFileId, mutableMapOf())
+
+        /**
+         * A scan of the returned check and its envelope. Occasionally, this will include
+         * information related to a forwarding address or alternate instructions to process the
+         * payment.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
+         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+         */
+        fun scanFileId(): String = scanFileId.getRequired("scan_file_id")
+
+        /**
+         * Returns the raw JSON value of [scanFileId].
+         *
+         * Unlike [scanFileId], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("scan_file_id")
+        @ExcludeMissing
+        fun _scanFileId(): JsonField<String> = scanFileId
+
+        @JsonAnySetter
+        private fun putAdditionalProperty(key: String, value: JsonValue) {
+            additionalProperties.put(key, value)
+        }
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> =
+            Collections.unmodifiableMap(additionalProperties)
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /**
+             * Returns a mutable builder for constructing an instance of [ReturnedToSender].
+             *
+             * The following fields are required:
+             * ```kotlin
+             * .scanFileId()
+             * ```
+             */
+            fun builder() = Builder()
+        }
+
+        /** A builder for [ReturnedToSender]. */
+        class Builder internal constructor() {
+
+            private var scanFileId: JsonField<String>? = null
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            internal fun from(returnedToSender: ReturnedToSender) = apply {
+                scanFileId = returnedToSender.scanFileId
+                additionalProperties = returnedToSender.additionalProperties.toMutableMap()
+            }
+
+            /**
+             * A scan of the returned check and its envelope. Occasionally, this will include
+             * information related to a forwarding address or alternate instructions to process the
+             * payment.
+             */
+            fun scanFileId(scanFileId: String) = scanFileId(JsonField.of(scanFileId))
+
+            /**
+             * Sets [Builder.scanFileId] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.scanFileId] with a well-typed [String] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun scanFileId(scanFileId: JsonField<String>) = apply { this.scanFileId = scanFileId }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [ReturnedToSender].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             *
+             * The following fields are required:
+             * ```kotlin
+             * .scanFileId()
+             * ```
+             *
+             * @throws IllegalStateException if any required field is unset.
+             */
+            fun build(): ReturnedToSender =
+                ReturnedToSender(
+                    checkRequired("scanFileId", scanFileId),
+                    additionalProperties.toMutableMap(),
+                )
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws IncreaseInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): ReturnedToSender = apply {
+            if (validated) {
+                return@apply
+            }
+
+            scanFileId()
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: IncreaseInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        internal fun validity(): Int = (if (scanFileId.asKnown() == null) 0 else 1)
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is ReturnedToSender &&
+                scanFileId == other.scanFileId &&
+                additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy { Objects.hash(scanFileId, additionalProperties) }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() =
+            "ReturnedToSender{scanFileId=$scanFileId, additionalProperties=$additionalProperties}"
+    }
+
     /** The lifecycle status of the transfer. */
     class Status @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
 
@@ -8074,6 +8304,7 @@ private constructor(
             mailing == other.mailing &&
             pendingTransactionId == other.pendingTransactionId &&
             physicalCheck == other.physicalCheck &&
+            returnedToSender == other.returnedToSender &&
             routingNumber == other.routingNumber &&
             sourceAccountNumberId == other.sourceAccountNumberId &&
             status == other.status &&
@@ -8104,6 +8335,7 @@ private constructor(
             mailing,
             pendingTransactionId,
             physicalCheck,
+            returnedToSender,
             routingNumber,
             sourceAccountNumberId,
             status,
@@ -8119,5 +8351,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "CheckTransfer{id=$id, accountId=$accountId, accountNumber=$accountNumber, amount=$amount, approval=$approval, approvedInboundCheckDepositId=$approvedInboundCheckDepositId, balanceCheck=$balanceCheck, cancellation=$cancellation, checkNumber=$checkNumber, createdAt=$createdAt, createdBy=$createdBy, currency=$currency, fulfillmentMethod=$fulfillmentMethod, idempotencyKey=$idempotencyKey, mailing=$mailing, pendingTransactionId=$pendingTransactionId, physicalCheck=$physicalCheck, routingNumber=$routingNumber, sourceAccountNumberId=$sourceAccountNumberId, status=$status, stopPaymentRequest=$stopPaymentRequest, submission=$submission, thirdParty=$thirdParty, type=$type, validUntilDate=$validUntilDate, additionalProperties=$additionalProperties}"
+        "CheckTransfer{id=$id, accountId=$accountId, accountNumber=$accountNumber, amount=$amount, approval=$approval, approvedInboundCheckDepositId=$approvedInboundCheckDepositId, balanceCheck=$balanceCheck, cancellation=$cancellation, checkNumber=$checkNumber, createdAt=$createdAt, createdBy=$createdBy, currency=$currency, fulfillmentMethod=$fulfillmentMethod, idempotencyKey=$idempotencyKey, mailing=$mailing, pendingTransactionId=$pendingTransactionId, physicalCheck=$physicalCheck, returnedToSender=$returnedToSender, routingNumber=$routingNumber, sourceAccountNumberId=$sourceAccountNumberId, status=$status, stopPaymentRequest=$stopPaymentRequest, submission=$submission, thirdParty=$thirdParty, type=$type, validUntilDate=$validUntilDate, additionalProperties=$additionalProperties}"
 }
