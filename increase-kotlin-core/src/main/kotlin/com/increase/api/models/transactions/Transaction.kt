@@ -878,6 +878,8 @@ private constructor(
         private val interestPayment: JsonField<InterestPayment>,
         private val internalSource: JsonField<InternalSource>,
         private val loanDistribution: JsonField<LoanDistribution>,
+        private val loanDraw: JsonField<LoanDraw>,
+        private val loanPayment: JsonField<LoanPayment>,
         private val loanPurchase: JsonField<LoanPurchase>,
         private val other: JsonField<Other>,
         private val realTimePaymentsTransferAcknowledgement:
@@ -1016,6 +1018,12 @@ private constructor(
             @JsonProperty("loan_distribution")
             @ExcludeMissing
             loanDistribution: JsonField<LoanDistribution> = JsonMissing.of(),
+            @JsonProperty("loan_draw")
+            @ExcludeMissing
+            loanDraw: JsonField<LoanDraw> = JsonMissing.of(),
+            @JsonProperty("loan_payment")
+            @ExcludeMissing
+            loanPayment: JsonField<LoanPayment> = JsonMissing.of(),
             @JsonProperty("loan_purchase")
             @ExcludeMissing
             loanPurchase: JsonField<LoanPurchase> = JsonMissing.of(),
@@ -1084,6 +1092,8 @@ private constructor(
             interestPayment,
             internalSource,
             loanDistribution,
+            loanDraw,
+            loanPayment,
             loanPurchase,
             other,
             realTimePaymentsTransferAcknowledgement,
@@ -1534,6 +1544,26 @@ private constructor(
          */
         fun loanDistribution(): LoanDistribution? =
             loanDistribution.getNullable("loan_distribution")
+
+        /**
+         * A Loan Draw Account Settlement object. This field will be present in the JSON response if
+         * and only if `category` is equal to `loan_draw`. A Loan Draw Account Settlement is created
+         * when a Loan Draw deposits funds into an Account.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun loanDraw(): LoanDraw? = loanDraw.getNullable("loan_draw")
+
+        /**
+         * A Loan Payment Account Settlement object. This field will be present in the JSON response
+         * if and only if `category` is equal to `loan_payment`. A Loan Payment Account Settlement
+         * is created when a Loan Payment moves funds out of an Account.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun loanPayment(): LoanPayment? = loanPayment.getNullable("loan_payment")
 
         /**
          * A Loan Purchase Offer Purchase object. This field will be present in the JSON response if
@@ -2019,6 +2049,22 @@ private constructor(
         fun _loanDistribution(): JsonField<LoanDistribution> = loanDistribution
 
         /**
+         * Returns the raw JSON value of [loanDraw].
+         *
+         * Unlike [loanDraw], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("loan_draw") @ExcludeMissing fun _loanDraw(): JsonField<LoanDraw> = loanDraw
+
+        /**
+         * Returns the raw JSON value of [loanPayment].
+         *
+         * Unlike [loanPayment], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("loan_payment")
+        @ExcludeMissing
+        fun _loanPayment(): JsonField<LoanPayment> = loanPayment
+
+        /**
          * Returns the raw JSON value of [loanPurchase].
          *
          * Unlike [loanPurchase], this method doesn't throw if the JSON field has an unexpected
@@ -2193,6 +2239,8 @@ private constructor(
             private var interestPayment: JsonField<InterestPayment> = JsonMissing.of()
             private var internalSource: JsonField<InternalSource> = JsonMissing.of()
             private var loanDistribution: JsonField<LoanDistribution> = JsonMissing.of()
+            private var loanDraw: JsonField<LoanDraw> = JsonMissing.of()
+            private var loanPayment: JsonField<LoanPayment> = JsonMissing.of()
             private var loanPurchase: JsonField<LoanPurchase> = JsonMissing.of()
             private var other: JsonField<Other> = JsonMissing.of()
             private var realTimePaymentsTransferAcknowledgement:
@@ -2249,6 +2297,8 @@ private constructor(
                 interestPayment = source.interestPayment
                 internalSource = source.internalSource
                 loanDistribution = source.loanDistribution
+                loanDraw = source.loanDraw
+                loanPayment = source.loanPayment
                 loanPurchase = source.loanPurchase
                 other = source.other
                 realTimePaymentsTransferAcknowledgement =
@@ -3058,6 +3108,41 @@ private constructor(
             }
 
             /**
+             * A Loan Draw Account Settlement object. This field will be present in the JSON
+             * response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+             * Settlement is created when a Loan Draw deposits funds into an Account.
+             */
+            fun loanDraw(loanDraw: LoanDraw?) = loanDraw(JsonField.ofNullable(loanDraw))
+
+            /**
+             * Sets [Builder.loanDraw] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.loanDraw] with a well-typed [LoanDraw] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun loanDraw(loanDraw: JsonField<LoanDraw>) = apply { this.loanDraw = loanDraw }
+
+            /**
+             * A Loan Payment Account Settlement object. This field will be present in the JSON
+             * response if and only if `category` is equal to `loan_payment`. A Loan Payment Account
+             * Settlement is created when a Loan Payment moves funds out of an Account.
+             */
+            fun loanPayment(loanPayment: LoanPayment?) =
+                loanPayment(JsonField.ofNullable(loanPayment))
+
+            /**
+             * Sets [Builder.loanPayment] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.loanPayment] with a well-typed [LoanPayment] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun loanPayment(loanPayment: JsonField<LoanPayment>) = apply {
+                this.loanPayment = loanPayment
+            }
+
+            /**
              * A Loan Purchase Offer Purchase object. This field will be present in the JSON
              * response if and only if `category` is equal to `loan_purchase`. A Loan Purchase Offer
              * Purchase is created when a Loan Purchase Offer is purchased. Increase moves the funds
@@ -3318,6 +3403,8 @@ private constructor(
                     interestPayment,
                     internalSource,
                     loanDistribution,
+                    loanDraw,
+                    loanPayment,
                     loanPurchase,
                     other,
                     realTimePaymentsTransferAcknowledgement,
@@ -3384,6 +3471,8 @@ private constructor(
             interestPayment()?.validate()
             internalSource()?.validate()
             loanDistribution()?.validate()
+            loanDraw()?.validate()
+            loanPayment()?.validate()
             loanPurchase()?.validate()
             other()?.validate()
             realTimePaymentsTransferAcknowledgement()?.validate()
@@ -3448,6 +3537,8 @@ private constructor(
                 (interestPayment.asKnown()?.validity() ?: 0) +
                 (internalSource.asKnown()?.validity() ?: 0) +
                 (loanDistribution.asKnown()?.validity() ?: 0) +
+                (loanDraw.asKnown()?.validity() ?: 0) +
+                (loanPayment.asKnown()?.validity() ?: 0) +
                 (loanPurchase.asKnown()?.validity() ?: 0) +
                 (other.asKnown()?.validity() ?: 0) +
                 (realTimePaymentsTransferAcknowledgement.asKnown()?.validity() ?: 0) +
@@ -3714,6 +3805,14 @@ private constructor(
                 /** Loan Distribution: details will be under the `loan_distribution` object. */
                 val LOAN_DISTRIBUTION = of("loan_distribution")
 
+                /** Loan Draw Account Settlement: details will be under the `loan_draw` object. */
+                val LOAN_DRAW = of("loan_draw")
+
+                /**
+                 * Loan Payment Account Settlement: details will be under the `loan_payment` object.
+                 */
+                val LOAN_PAYMENT = of("loan_payment")
+
                 /** The Transaction was made for an undocumented or deprecated reason. */
                 val OTHER = of("other")
 
@@ -3906,6 +4005,12 @@ private constructor(
                 LOAN_PURCHASE,
                 /** Loan Distribution: details will be under the `loan_distribution` object. */
                 LOAN_DISTRIBUTION,
+                /** Loan Draw Account Settlement: details will be under the `loan_draw` object. */
+                LOAN_DRAW,
+                /**
+                 * Loan Payment Account Settlement: details will be under the `loan_payment` object.
+                 */
+                LOAN_PAYMENT,
                 /** The Transaction was made for an undocumented or deprecated reason. */
                 OTHER,
             }
@@ -4104,6 +4209,12 @@ private constructor(
                 LOAN_PURCHASE,
                 /** Loan Distribution: details will be under the `loan_distribution` object. */
                 LOAN_DISTRIBUTION,
+                /** Loan Draw Account Settlement: details will be under the `loan_draw` object. */
+                LOAN_DRAW,
+                /**
+                 * Loan Payment Account Settlement: details will be under the `loan_payment` object.
+                 */
+                LOAN_PAYMENT,
                 /** The Transaction was made for an undocumented or deprecated reason. */
                 OTHER,
                 /**
@@ -4174,6 +4285,8 @@ private constructor(
                     SEPA_INSTANT_TRANSFER_ACCEPTANCE -> Value.SEPA_INSTANT_TRANSFER_ACCEPTANCE
                     LOAN_PURCHASE -> Value.LOAN_PURCHASE
                     LOAN_DISTRIBUTION -> Value.LOAN_DISTRIBUTION
+                    LOAN_DRAW -> Value.LOAN_DRAW
+                    LOAN_PAYMENT -> Value.LOAN_PAYMENT
                     OTHER -> Value.OTHER
                     else -> Value._UNKNOWN
                 }
@@ -4242,6 +4355,8 @@ private constructor(
                     SEPA_INSTANT_TRANSFER_ACCEPTANCE -> Known.SEPA_INSTANT_TRANSFER_ACCEPTANCE
                     LOAN_PURCHASE -> Known.LOAN_PURCHASE
                     LOAN_DISTRIBUTION -> Known.LOAN_DISTRIBUTION
+                    LOAN_DRAW -> Known.LOAN_DRAW
+                    LOAN_PAYMENT -> Known.LOAN_PAYMENT
                     OTHER -> Known.OTHER
                     else -> throw IncreaseInvalidDataException("Unknown Category: $value")
                 }
@@ -67227,6 +67342,236 @@ private constructor(
         }
 
         /**
+         * A Loan Draw Account Settlement object. This field will be present in the JSON response if
+         * and only if `category` is equal to `loan_draw`. A Loan Draw Account Settlement is created
+         * when a Loan Draw deposits funds into an Account.
+         */
+        class LoanDraw
+        @JsonCreator
+        private constructor(
+            @com.fasterxml.jackson.annotation.JsonValue
+            private val additionalProperties: Map<String, JsonValue>
+        ) {
+
+            @JsonAnyGetter
+            @ExcludeMissing
+            fun _additionalProperties(): Map<String, JsonValue> = additionalProperties
+
+            fun toBuilder() = Builder().from(this)
+
+            companion object {
+
+                /** Returns a mutable builder for constructing an instance of [LoanDraw]. */
+                fun builder() = Builder()
+            }
+
+            /** A builder for [LoanDraw]. */
+            class Builder internal constructor() {
+
+                private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                internal fun from(loanDraw: LoanDraw) = apply {
+                    additionalProperties = loanDraw.additionalProperties.toMutableMap()
+                }
+
+                fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                    this.additionalProperties.clear()
+                    putAllAdditionalProperties(additionalProperties)
+                }
+
+                fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                    additionalProperties.put(key, value)
+                }
+
+                fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                    apply {
+                        this.additionalProperties.putAll(additionalProperties)
+                    }
+
+                fun removeAdditionalProperty(key: String) = apply {
+                    additionalProperties.remove(key)
+                }
+
+                fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                    keys.forEach(::removeAdditionalProperty)
+                }
+
+                /**
+                 * Returns an immutable instance of [LoanDraw].
+                 *
+                 * Further updates to this [Builder] will not mutate the returned instance.
+                 */
+                fun build(): LoanDraw = LoanDraw(additionalProperties.toImmutable())
+            }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws IncreaseInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): LoanDraw = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: IncreaseInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            internal fun validity(): Int =
+                additionalProperties.count { (_, value) -> !value.isNull() && !value.isMissing() }
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is LoanDraw && additionalProperties == other.additionalProperties
+            }
+
+            private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+            override fun hashCode(): Int = hashCode
+
+            override fun toString() = "LoanDraw{additionalProperties=$additionalProperties}"
+        }
+
+        /**
+         * A Loan Payment Account Settlement object. This field will be present in the JSON response
+         * if and only if `category` is equal to `loan_payment`. A Loan Payment Account Settlement
+         * is created when a Loan Payment moves funds out of an Account.
+         */
+        class LoanPayment
+        @JsonCreator
+        private constructor(
+            @com.fasterxml.jackson.annotation.JsonValue
+            private val additionalProperties: Map<String, JsonValue>
+        ) {
+
+            @JsonAnyGetter
+            @ExcludeMissing
+            fun _additionalProperties(): Map<String, JsonValue> = additionalProperties
+
+            fun toBuilder() = Builder().from(this)
+
+            companion object {
+
+                /** Returns a mutable builder for constructing an instance of [LoanPayment]. */
+                fun builder() = Builder()
+            }
+
+            /** A builder for [LoanPayment]. */
+            class Builder internal constructor() {
+
+                private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                internal fun from(loanPayment: LoanPayment) = apply {
+                    additionalProperties = loanPayment.additionalProperties.toMutableMap()
+                }
+
+                fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                    this.additionalProperties.clear()
+                    putAllAdditionalProperties(additionalProperties)
+                }
+
+                fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                    additionalProperties.put(key, value)
+                }
+
+                fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                    apply {
+                        this.additionalProperties.putAll(additionalProperties)
+                    }
+
+                fun removeAdditionalProperty(key: String) = apply {
+                    additionalProperties.remove(key)
+                }
+
+                fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                    keys.forEach(::removeAdditionalProperty)
+                }
+
+                /**
+                 * Returns an immutable instance of [LoanPayment].
+                 *
+                 * Further updates to this [Builder] will not mutate the returned instance.
+                 */
+                fun build(): LoanPayment = LoanPayment(additionalProperties.toImmutable())
+            }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws IncreaseInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): LoanPayment = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: IncreaseInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            internal fun validity(): Int =
+                additionalProperties.count { (_, value) -> !value.isNull() && !value.isMissing() }
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is LoanPayment && additionalProperties == other.additionalProperties
+            }
+
+            private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+            override fun hashCode(): Int = hashCode
+
+            override fun toString() = "LoanPayment{additionalProperties=$additionalProperties}"
+        }
+
+        /**
          * A Loan Purchase Offer Purchase object. This field will be present in the JSON response if
          * and only if `category` is equal to `loan_purchase`. A Loan Purchase Offer Purchase is
          * created when a Loan Purchase Offer is purchased. Increase moves the funds out of the
@@ -69544,6 +69889,8 @@ private constructor(
                 interestPayment == other.interestPayment &&
                 internalSource == other.internalSource &&
                 loanDistribution == other.loanDistribution &&
+                loanDraw == other.loanDraw &&
+                loanPayment == other.loanPayment &&
                 loanPurchase == other.loanPurchase &&
                 this.other == other.other &&
                 realTimePaymentsTransferAcknowledgement ==
@@ -69597,6 +69944,8 @@ private constructor(
                 interestPayment,
                 internalSource,
                 loanDistribution,
+                loanDraw,
+                loanPayment,
                 loanPurchase,
                 other,
                 realTimePaymentsTransferAcknowledgement,
@@ -69613,7 +69962,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Source{category=$category, accountRevenuePayment=$accountRevenuePayment, accountTransferIntention=$accountTransferIntention, achTransferIntention=$achTransferIntention, achTransferRejection=$achTransferRejection, achTransferReturn=$achTransferReturn, blockchainOfframpTransferSettlement=$blockchainOfframpTransferSettlement, blockchainOnrampTransferIntention=$blockchainOnrampTransferIntention, cardDisputeAcceptance=$cardDisputeAcceptance, cardDisputeFinancial=$cardDisputeFinancial, cardDisputeLoss=$cardDisputeLoss, cardDisputeProvisionalCredit=$cardDisputeProvisionalCredit, cardFinancial=$cardFinancial, cardPushTransferAcceptance=$cardPushTransferAcceptance, cardRefund=$cardRefund, cardRevenuePayment=$cardRevenuePayment, cardSettlement=$cardSettlement, cashbackPayment=$cashbackPayment, checkDepositAcceptance=$checkDepositAcceptance, checkDepositReturn=$checkDepositReturn, checkTransferDeposit=$checkTransferDeposit, fednowTransferAcknowledgement=$fednowTransferAcknowledgement, fednowTransferReturn=$fednowTransferReturn, feePayment=$feePayment, inboundAchTransfer=$inboundAchTransfer, inboundAchTransferReturnIntention=$inboundAchTransferReturnIntention, inboundCheckAdjustment=$inboundCheckAdjustment, inboundCheckDepositReturnIntention=$inboundCheckDepositReturnIntention, inboundFednowTransferConfirmation=$inboundFednowTransferConfirmation, inboundFednowTransferReturnAcknowledgement=$inboundFednowTransferReturnAcknowledgement, inboundRealTimePaymentsTransferConfirmation=$inboundRealTimePaymentsTransferConfirmation, inboundWireReversal=$inboundWireReversal, inboundWireTransfer=$inboundWireTransfer, inboundWireTransferReversal=$inboundWireTransferReversal, interestPayment=$interestPayment, internalSource=$internalSource, loanDistribution=$loanDistribution, loanPurchase=$loanPurchase, other=$other, realTimePaymentsTransferAcknowledgement=$realTimePaymentsTransferAcknowledgement, sampleFunds=$sampleFunds, sepaInstantTransferAcceptance=$sepaInstantTransferAcceptance, swiftTransferIntention=$swiftTransferIntention, swiftTransferReturn=$swiftTransferReturn, ukFasterPaymentSystemTransferAcceptance=$ukFasterPaymentSystemTransferAcceptance, wireTransferIntention=$wireTransferIntention, additionalProperties=$additionalProperties}"
+            "Source{category=$category, accountRevenuePayment=$accountRevenuePayment, accountTransferIntention=$accountTransferIntention, achTransferIntention=$achTransferIntention, achTransferRejection=$achTransferRejection, achTransferReturn=$achTransferReturn, blockchainOfframpTransferSettlement=$blockchainOfframpTransferSettlement, blockchainOnrampTransferIntention=$blockchainOnrampTransferIntention, cardDisputeAcceptance=$cardDisputeAcceptance, cardDisputeFinancial=$cardDisputeFinancial, cardDisputeLoss=$cardDisputeLoss, cardDisputeProvisionalCredit=$cardDisputeProvisionalCredit, cardFinancial=$cardFinancial, cardPushTransferAcceptance=$cardPushTransferAcceptance, cardRefund=$cardRefund, cardRevenuePayment=$cardRevenuePayment, cardSettlement=$cardSettlement, cashbackPayment=$cashbackPayment, checkDepositAcceptance=$checkDepositAcceptance, checkDepositReturn=$checkDepositReturn, checkTransferDeposit=$checkTransferDeposit, fednowTransferAcknowledgement=$fednowTransferAcknowledgement, fednowTransferReturn=$fednowTransferReturn, feePayment=$feePayment, inboundAchTransfer=$inboundAchTransfer, inboundAchTransferReturnIntention=$inboundAchTransferReturnIntention, inboundCheckAdjustment=$inboundCheckAdjustment, inboundCheckDepositReturnIntention=$inboundCheckDepositReturnIntention, inboundFednowTransferConfirmation=$inboundFednowTransferConfirmation, inboundFednowTransferReturnAcknowledgement=$inboundFednowTransferReturnAcknowledgement, inboundRealTimePaymentsTransferConfirmation=$inboundRealTimePaymentsTransferConfirmation, inboundWireReversal=$inboundWireReversal, inboundWireTransfer=$inboundWireTransfer, inboundWireTransferReversal=$inboundWireTransferReversal, interestPayment=$interestPayment, internalSource=$internalSource, loanDistribution=$loanDistribution, loanDraw=$loanDraw, loanPayment=$loanPayment, loanPurchase=$loanPurchase, other=$other, realTimePaymentsTransferAcknowledgement=$realTimePaymentsTransferAcknowledgement, sampleFunds=$sampleFunds, sepaInstantTransferAcceptance=$sepaInstantTransferAcceptance, swiftTransferIntention=$swiftTransferIntention, swiftTransferReturn=$swiftTransferReturn, ukFasterPaymentSystemTransferAcceptance=$ukFasterPaymentSystemTransferAcceptance, wireTransferIntention=$wireTransferIntention, additionalProperties=$additionalProperties}"
     }
 
     /**
