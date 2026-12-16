@@ -212,6 +212,15 @@ internal class CardAuthorizationCreateResponseTest {
                                                                 .driverOrVehicleIdentifier(
                                                                     "driver_or_vehicle_identifier"
                                                                 )
+                                                                .addNonFuelProductCode(
+                                                                    DeclinedTransaction.Source
+                                                                        .CardDecline
+                                                                        .NetworkDetails
+                                                                        .Visa
+                                                                        .Fleet
+                                                                        .NonFuelProductCode
+                                                                        .MOTOR_OIL
+                                                                )
                                                                 .odometerReading(0L)
                                                                 .build()
                                                         )
@@ -668,6 +677,15 @@ internal class CardAuthorizationCreateResponseTest {
                                                                 .builder()
                                                                 .driverOrVehicleIdentifier(
                                                                     "driver_or_vehicle_identifier"
+                                                                )
+                                                                .addNonFuelProductCode(
+                                                                    PendingTransaction.Source
+                                                                        .CardAuthorization
+                                                                        .NetworkDetails
+                                                                        .Visa
+                                                                        .Fleet
+                                                                        .NonFuelProductCode
+                                                                        .MOTOR_OIL
                                                                 )
                                                                 .odometerReading(0L)
                                                                 .build()
@@ -1130,6 +1148,15 @@ internal class CardAuthorizationCreateResponseTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                DeclinedTransaction.Source
+                                                                    .CardDecline
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -1569,6 +1596,15 @@ internal class CardAuthorizationCreateResponseTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                PendingTransaction.Source
+                                                                    .CardAuthorization
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -2022,6 +2058,15 @@ internal class CardAuthorizationCreateResponseTest {
                                                                 .builder()
                                                                 .driverOrVehicleIdentifier(
                                                                     "driver_or_vehicle_identifier"
+                                                                )
+                                                                .addNonFuelProductCode(
+                                                                    DeclinedTransaction.Source
+                                                                        .CardDecline
+                                                                        .NetworkDetails
+                                                                        .Visa
+                                                                        .Fleet
+                                                                        .NonFuelProductCode
+                                                                        .MOTOR_OIL
                                                                 )
                                                                 .odometerReading(0L)
                                                                 .build()
@@ -2479,6 +2524,15 @@ internal class CardAuthorizationCreateResponseTest {
                                                                 .builder()
                                                                 .driverOrVehicleIdentifier(
                                                                     "driver_or_vehicle_identifier"
+                                                                )
+                                                                .addNonFuelProductCode(
+                                                                    PendingTransaction.Source
+                                                                        .CardAuthorization
+                                                                        .NetworkDetails
+                                                                        .Visa
+                                                                        .Fleet
+                                                                        .NonFuelProductCode
+                                                                        .MOTOR_OIL
                                                                 )
                                                                 .odometerReading(0L)
                                                                 .build()
