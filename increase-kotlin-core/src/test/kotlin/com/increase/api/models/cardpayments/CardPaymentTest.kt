@@ -341,6 +341,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardAuthorization
                                                             .NetworkDetails
@@ -602,6 +614,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardBalanceInquiry
                                                             .NetworkDetails
@@ -827,6 +851,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardDecline
@@ -1054,6 +1090,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardFinancial
                                                             .NetworkDetails
@@ -1161,6 +1209,86 @@ internal class CardPaymentTest {
                                     .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                                     .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                                     .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                                    .networkDetails(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .builder()
+                                            .category(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Category
+                                                    .VISA
+                                            )
+                                            .pulse(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Pulse
+                                                    .builder()
+                                                    .build()
+                                            )
+                                            .visa(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .builder()
+                                                    .fleet(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(null)
+                                                            .fuelQuantity("11.436")
+                                                            .fuelType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelType
+                                                                    .REGULAR
+                                                            )
+                                                            .fuelUnitCostAmount(529L)
+                                                            .fuelUnitCostCurrency("USD")
+                                                            .fuelUnitOfMeasure(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelUnitOfMeasure
+                                                                    .US_GALLON
+                                                            )
+                                                            .grossFuelPriceAmount(6060L)
+                                                            .grossFuelPriceCurrency("USD")
+                                                            .grossNonFuelPriceAmount(null)
+                                                            .grossNonFuelPriceCurrency("USD")
+                                                            .netNonFuelPriceAmount(null)
+                                                            .netNonFuelPriceCurrency("USD")
+                                                            .odometerReading(null)
+                                                            .purchaseType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .PurchaseType
+                                                                    .FUEL_PURCHASE
+                                                            )
+                                                            .serviceType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .ServiceType
+                                                                    .SELF_SERVICE
+                                                            )
+                                                            .build()
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
                                     .networkIdentifiers(
                                         CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                             .builder()
@@ -2180,6 +2308,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardValidation
@@ -2600,6 +2740,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardAuthorization
                                                             .NetworkDetails
@@ -2861,6 +3013,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardBalanceInquiry
                                                             .NetworkDetails
@@ -3086,6 +3250,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardDecline
@@ -3313,6 +3489,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardFinancial
                                                             .NetworkDetails
@@ -3420,6 +3608,86 @@ internal class CardPaymentTest {
                                     .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                                     .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                                     .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                                    .networkDetails(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .builder()
+                                            .category(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Category
+                                                    .VISA
+                                            )
+                                            .pulse(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Pulse
+                                                    .builder()
+                                                    .build()
+                                            )
+                                            .visa(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .builder()
+                                                    .fleet(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(null)
+                                                            .fuelQuantity("11.436")
+                                                            .fuelType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelType
+                                                                    .REGULAR
+                                                            )
+                                                            .fuelUnitCostAmount(529L)
+                                                            .fuelUnitCostCurrency("USD")
+                                                            .fuelUnitOfMeasure(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelUnitOfMeasure
+                                                                    .US_GALLON
+                                                            )
+                                                            .grossFuelPriceAmount(6060L)
+                                                            .grossFuelPriceCurrency("USD")
+                                                            .grossNonFuelPriceAmount(null)
+                                                            .grossNonFuelPriceCurrency("USD")
+                                                            .netNonFuelPriceAmount(null)
+                                                            .netNonFuelPriceCurrency("USD")
+                                                            .odometerReading(null)
+                                                            .purchaseType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .PurchaseType
+                                                                    .FUEL_PURCHASE
+                                                            )
+                                                            .serviceType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .ServiceType
+                                                                    .SELF_SERVICE
+                                                            )
+                                                            .build()
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
                                     .networkIdentifiers(
                                         CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                             .builder()
@@ -4439,6 +4707,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardValidation
@@ -4859,6 +5139,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardAuthorization
                                                             .NetworkDetails
@@ -5120,6 +5412,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardBalanceInquiry
                                                             .NetworkDetails
@@ -5345,6 +5649,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardDecline
@@ -5572,6 +5888,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardFinancial
                                                             .NetworkDetails
@@ -5679,6 +6007,86 @@ internal class CardPaymentTest {
                                     .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                                     .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                                     .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                                    .networkDetails(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .builder()
+                                            .category(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Category
+                                                    .VISA
+                                            )
+                                            .pulse(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Pulse
+                                                    .builder()
+                                                    .build()
+                                            )
+                                            .visa(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .builder()
+                                                    .fleet(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(null)
+                                                            .fuelQuantity("11.436")
+                                                            .fuelType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelType
+                                                                    .REGULAR
+                                                            )
+                                                            .fuelUnitCostAmount(529L)
+                                                            .fuelUnitCostCurrency("USD")
+                                                            .fuelUnitOfMeasure(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelUnitOfMeasure
+                                                                    .US_GALLON
+                                                            )
+                                                            .grossFuelPriceAmount(6060L)
+                                                            .grossFuelPriceCurrency("USD")
+                                                            .grossNonFuelPriceAmount(null)
+                                                            .grossNonFuelPriceCurrency("USD")
+                                                            .netNonFuelPriceAmount(null)
+                                                            .netNonFuelPriceCurrency("USD")
+                                                            .odometerReading(null)
+                                                            .purchaseType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .PurchaseType
+                                                                    .FUEL_PURCHASE
+                                                            )
+                                                            .serviceType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .ServiceType
+                                                                    .SELF_SERVICE
+                                                            )
+                                                            .build()
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
                                     .networkIdentifiers(
                                         CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                             .builder()
@@ -6698,6 +7106,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardValidation
@@ -7118,6 +7538,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardAuthorization
                                                             .NetworkDetails
@@ -7379,6 +7811,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardBalanceInquiry
                                                             .NetworkDetails
@@ -7604,6 +8048,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardDecline
@@ -7831,6 +8287,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardFinancial
                                                             .NetworkDetails
@@ -7938,6 +8406,86 @@ internal class CardPaymentTest {
                                     .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                                     .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                                     .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                                    .networkDetails(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .builder()
+                                            .category(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Category
+                                                    .VISA
+                                            )
+                                            .pulse(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Pulse
+                                                    .builder()
+                                                    .build()
+                                            )
+                                            .visa(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .builder()
+                                                    .fleet(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(null)
+                                                            .fuelQuantity("11.436")
+                                                            .fuelType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelType
+                                                                    .REGULAR
+                                                            )
+                                                            .fuelUnitCostAmount(529L)
+                                                            .fuelUnitCostCurrency("USD")
+                                                            .fuelUnitOfMeasure(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelUnitOfMeasure
+                                                                    .US_GALLON
+                                                            )
+                                                            .grossFuelPriceAmount(6060L)
+                                                            .grossFuelPriceCurrency("USD")
+                                                            .grossNonFuelPriceAmount(null)
+                                                            .grossNonFuelPriceCurrency("USD")
+                                                            .netNonFuelPriceAmount(null)
+                                                            .netNonFuelPriceCurrency("USD")
+                                                            .odometerReading(null)
+                                                            .purchaseType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .PurchaseType
+                                                                    .FUEL_PURCHASE
+                                                            )
+                                                            .serviceType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .ServiceType
+                                                                    .SELF_SERVICE
+                                                            )
+                                                            .build()
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
                                     .networkIdentifiers(
                                         CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                             .builder()
@@ -8958,6 +9506,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardValidation
                                                             .NetworkDetails
@@ -9363,6 +9923,17 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardAuthorization.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardAuthorization.NetworkDetails
                                                     .Visa
@@ -9591,6 +10162,18 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardBalanceInquiry
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardBalanceInquiry
                                                     .NetworkDetails
@@ -9794,6 +10377,16 @@ internal class CardPaymentTest {
                                                 CardPayment.Element.CardDecline.NetworkDetails.Visa
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
+                                            )
+                                            .fleet(
+                                                CardPayment.Element.CardDecline.NetworkDetails.Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
                                             )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardDecline.NetworkDetails.Visa
@@ -10000,6 +10593,17 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardFinancial.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardFinancial.NetworkDetails
                                                     .Visa
@@ -10100,6 +10704,77 @@ internal class CardPaymentTest {
                             .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                             .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                             .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                            .networkDetails(
+                                CardPayment.Element.CardFuelConfirmation.NetworkDetails.builder()
+                                    .category(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .Category
+                                            .VISA
+                                    )
+                                    .pulse(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .Pulse
+                                            .builder()
+                                            .build()
+                                    )
+                                    .visa(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails.Visa
+                                            .builder()
+                                            .fleet(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(null)
+                                                    .fuelQuantity("11.436")
+                                                    .fuelType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .FuelType
+                                                            .REGULAR
+                                                    )
+                                                    .fuelUnitCostAmount(529L)
+                                                    .fuelUnitCostCurrency("USD")
+                                                    .fuelUnitOfMeasure(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .FuelUnitOfMeasure
+                                                            .US_GALLON
+                                                    )
+                                                    .grossFuelPriceAmount(6060L)
+                                                    .grossFuelPriceCurrency("USD")
+                                                    .grossNonFuelPriceAmount(null)
+                                                    .grossNonFuelPriceCurrency("USD")
+                                                    .netNonFuelPriceAmount(null)
+                                                    .netNonFuelPriceCurrency("USD")
+                                                    .odometerReading(null)
+                                                    .purchaseType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .PurchaseType
+                                                            .FUEL_PURCHASE
+                                                    )
+                                                    .serviceType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .ServiceType
+                                                            .SELF_SERVICE
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .networkIdentifiers(
                                 CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                     .builder()
@@ -11004,6 +11679,17 @@ internal class CardPaymentTest {
                                                     .Visa
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
+                                            )
+                                            .fleet(
+                                                CardPayment.Element.CardValidation.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
                                             )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardValidation.NetworkDetails
@@ -11376,6 +12062,17 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardAuthorization.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardAuthorization.NetworkDetails
                                                     .Visa
@@ -11604,6 +12301,18 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardBalanceInquiry
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardBalanceInquiry
                                                     .NetworkDetails
@@ -11807,6 +12516,16 @@ internal class CardPaymentTest {
                                                 CardPayment.Element.CardDecline.NetworkDetails.Visa
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
+                                            )
+                                            .fleet(
+                                                CardPayment.Element.CardDecline.NetworkDetails.Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
                                             )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardDecline.NetworkDetails.Visa
@@ -12013,6 +12732,17 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardFinancial.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardFinancial.NetworkDetails
                                                     .Visa
@@ -12113,6 +12843,77 @@ internal class CardPaymentTest {
                             .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                             .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                             .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                            .networkDetails(
+                                CardPayment.Element.CardFuelConfirmation.NetworkDetails.builder()
+                                    .category(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .Category
+                                            .VISA
+                                    )
+                                    .pulse(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .Pulse
+                                            .builder()
+                                            .build()
+                                    )
+                                    .visa(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails.Visa
+                                            .builder()
+                                            .fleet(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(null)
+                                                    .fuelQuantity("11.436")
+                                                    .fuelType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .FuelType
+                                                            .REGULAR
+                                                    )
+                                                    .fuelUnitCostAmount(529L)
+                                                    .fuelUnitCostCurrency("USD")
+                                                    .fuelUnitOfMeasure(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .FuelUnitOfMeasure
+                                                            .US_GALLON
+                                                    )
+                                                    .grossFuelPriceAmount(6060L)
+                                                    .grossFuelPriceCurrency("USD")
+                                                    .grossNonFuelPriceAmount(null)
+                                                    .grossNonFuelPriceCurrency("USD")
+                                                    .netNonFuelPriceAmount(null)
+                                                    .netNonFuelPriceCurrency("USD")
+                                                    .odometerReading(null)
+                                                    .purchaseType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .PurchaseType
+                                                            .FUEL_PURCHASE
+                                                    )
+                                                    .serviceType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .ServiceType
+                                                            .SELF_SERVICE
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .networkIdentifiers(
                                 CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                     .builder()
@@ -13017,6 +13818,17 @@ internal class CardPaymentTest {
                                                     .Visa
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
+                                            )
+                                            .fleet(
+                                                CardPayment.Element.CardValidation.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
                                             )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardValidation.NetworkDetails
@@ -13389,6 +14201,17 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardAuthorization.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardAuthorization.NetworkDetails
                                                     .Visa
@@ -13617,6 +14440,18 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardBalanceInquiry
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardBalanceInquiry
                                                     .NetworkDetails
@@ -13820,6 +14655,16 @@ internal class CardPaymentTest {
                                                 CardPayment.Element.CardDecline.NetworkDetails.Visa
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
+                                            )
+                                            .fleet(
+                                                CardPayment.Element.CardDecline.NetworkDetails.Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
                                             )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardDecline.NetworkDetails.Visa
@@ -14026,6 +14871,17 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardFinancial.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardFinancial.NetworkDetails
                                                     .Visa
@@ -14126,6 +14982,77 @@ internal class CardPaymentTest {
                             .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                             .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                             .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                            .networkDetails(
+                                CardPayment.Element.CardFuelConfirmation.NetworkDetails.builder()
+                                    .category(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .Category
+                                            .VISA
+                                    )
+                                    .pulse(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .Pulse
+                                            .builder()
+                                            .build()
+                                    )
+                                    .visa(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails.Visa
+                                            .builder()
+                                            .fleet(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(null)
+                                                    .fuelQuantity("11.436")
+                                                    .fuelType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .FuelType
+                                                            .REGULAR
+                                                    )
+                                                    .fuelUnitCostAmount(529L)
+                                                    .fuelUnitCostCurrency("USD")
+                                                    .fuelUnitOfMeasure(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .FuelUnitOfMeasure
+                                                            .US_GALLON
+                                                    )
+                                                    .grossFuelPriceAmount(6060L)
+                                                    .grossFuelPriceCurrency("USD")
+                                                    .grossNonFuelPriceAmount(null)
+                                                    .grossNonFuelPriceCurrency("USD")
+                                                    .netNonFuelPriceAmount(null)
+                                                    .netNonFuelPriceCurrency("USD")
+                                                    .odometerReading(null)
+                                                    .purchaseType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .PurchaseType
+                                                            .FUEL_PURCHASE
+                                                    )
+                                                    .serviceType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .ServiceType
+                                                            .SELF_SERVICE
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .networkIdentifiers(
                                 CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                     .builder()
@@ -15030,6 +15957,17 @@ internal class CardPaymentTest {
                                                     .Visa
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
+                                            )
+                                            .fleet(
+                                                CardPayment.Element.CardValidation.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
                                             )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardValidation.NetworkDetails
@@ -15402,6 +16340,17 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardAuthorization.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardAuthorization.NetworkDetails
                                                     .Visa
@@ -15630,6 +16579,18 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardBalanceInquiry
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardBalanceInquiry
                                                     .NetworkDetails
@@ -15833,6 +16794,16 @@ internal class CardPaymentTest {
                                                 CardPayment.Element.CardDecline.NetworkDetails.Visa
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
+                                            )
+                                            .fleet(
+                                                CardPayment.Element.CardDecline.NetworkDetails.Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
                                             )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardDecline.NetworkDetails.Visa
@@ -16039,6 +17010,17 @@ internal class CardPaymentTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                CardPayment.Element.CardFinancial.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardFinancial.NetworkDetails
                                                     .Visa
@@ -16139,6 +17121,77 @@ internal class CardPaymentTest {
                             .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                             .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                             .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                            .networkDetails(
+                                CardPayment.Element.CardFuelConfirmation.NetworkDetails.builder()
+                                    .category(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .Category
+                                            .VISA
+                                    )
+                                    .pulse(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .Pulse
+                                            .builder()
+                                            .build()
+                                    )
+                                    .visa(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails.Visa
+                                            .builder()
+                                            .fleet(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(null)
+                                                    .fuelQuantity("11.436")
+                                                    .fuelType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .FuelType
+                                                            .REGULAR
+                                                    )
+                                                    .fuelUnitCostAmount(529L)
+                                                    .fuelUnitCostCurrency("USD")
+                                                    .fuelUnitOfMeasure(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .FuelUnitOfMeasure
+                                                            .US_GALLON
+                                                    )
+                                                    .grossFuelPriceAmount(6060L)
+                                                    .grossFuelPriceCurrency("USD")
+                                                    .grossNonFuelPriceAmount(null)
+                                                    .grossNonFuelPriceCurrency("USD")
+                                                    .netNonFuelPriceAmount(null)
+                                                    .netNonFuelPriceCurrency("USD")
+                                                    .odometerReading(null)
+                                                    .purchaseType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .PurchaseType
+                                                            .FUEL_PURCHASE
+                                                    )
+                                                    .serviceType(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .ServiceType
+                                                            .SELF_SERVICE
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .networkIdentifiers(
                                 CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                     .builder()
@@ -17043,6 +18096,17 @@ internal class CardPaymentTest {
                                                     .Visa
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
+                                            )
+                                            .fleet(
+                                                CardPayment.Element.CardValidation.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
                                             )
                                             .pointOfServiceEntryMode(
                                                 CardPayment.Element.CardValidation.NetworkDetails
@@ -17482,6 +18546,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardAuthorization
                                                             .NetworkDetails
@@ -17743,6 +18819,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardBalanceInquiry
                                                             .NetworkDetails
@@ -17968,6 +19056,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardDecline
@@ -18195,6 +19295,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardFinancial
                                                             .NetworkDetails
@@ -18302,6 +19414,86 @@ internal class CardPaymentTest {
                                     .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                                     .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                                     .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                                    .networkDetails(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .builder()
+                                            .category(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Category
+                                                    .VISA
+                                            )
+                                            .pulse(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Pulse
+                                                    .builder()
+                                                    .build()
+                                            )
+                                            .visa(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .builder()
+                                                    .fleet(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(null)
+                                                            .fuelQuantity("11.436")
+                                                            .fuelType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelType
+                                                                    .REGULAR
+                                                            )
+                                                            .fuelUnitCostAmount(529L)
+                                                            .fuelUnitCostCurrency("USD")
+                                                            .fuelUnitOfMeasure(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelUnitOfMeasure
+                                                                    .US_GALLON
+                                                            )
+                                                            .grossFuelPriceAmount(6060L)
+                                                            .grossFuelPriceCurrency("USD")
+                                                            .grossNonFuelPriceAmount(null)
+                                                            .grossNonFuelPriceCurrency("USD")
+                                                            .netNonFuelPriceAmount(null)
+                                                            .netNonFuelPriceCurrency("USD")
+                                                            .odometerReading(null)
+                                                            .purchaseType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .PurchaseType
+                                                                    .FUEL_PURCHASE
+                                                            )
+                                                            .serviceType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .ServiceType
+                                                                    .SELF_SERVICE
+                                                            )
+                                                            .build()
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
                                     .networkIdentifiers(
                                         CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                             .builder()
@@ -19321,6 +20513,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardValidation
@@ -19741,6 +20945,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardAuthorization
                                                             .NetworkDetails
@@ -20002,6 +21218,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardBalanceInquiry
                                                             .NetworkDetails
@@ -20227,6 +21455,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardDecline
@@ -20454,6 +21694,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardFinancial
                                                             .NetworkDetails
@@ -20561,6 +21813,86 @@ internal class CardPaymentTest {
                                     .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                                     .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                                     .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                                    .networkDetails(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .builder()
+                                            .category(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Category
+                                                    .VISA
+                                            )
+                                            .pulse(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Pulse
+                                                    .builder()
+                                                    .build()
+                                            )
+                                            .visa(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .builder()
+                                                    .fleet(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(null)
+                                                            .fuelQuantity("11.436")
+                                                            .fuelType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelType
+                                                                    .REGULAR
+                                                            )
+                                                            .fuelUnitCostAmount(529L)
+                                                            .fuelUnitCostCurrency("USD")
+                                                            .fuelUnitOfMeasure(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelUnitOfMeasure
+                                                                    .US_GALLON
+                                                            )
+                                                            .grossFuelPriceAmount(6060L)
+                                                            .grossFuelPriceCurrency("USD")
+                                                            .grossNonFuelPriceAmount(null)
+                                                            .grossNonFuelPriceCurrency("USD")
+                                                            .netNonFuelPriceAmount(null)
+                                                            .netNonFuelPriceCurrency("USD")
+                                                            .odometerReading(null)
+                                                            .purchaseType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .PurchaseType
+                                                                    .FUEL_PURCHASE
+                                                            )
+                                                            .serviceType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .ServiceType
+                                                                    .SELF_SERVICE
+                                                            )
+                                                            .build()
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
                                     .networkIdentifiers(
                                         CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                             .builder()
@@ -21580,6 +22912,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardValidation
@@ -22000,6 +23344,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardAuthorization
                                                             .NetworkDetails
@@ -22261,6 +23617,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardBalanceInquiry
                                                             .NetworkDetails
@@ -22486,6 +23854,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardDecline
@@ -22713,6 +24093,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardFinancial
                                                             .NetworkDetails
@@ -22820,6 +24212,86 @@ internal class CardPaymentTest {
                                     .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                                     .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                                     .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                                    .networkDetails(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .builder()
+                                            .category(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Category
+                                                    .VISA
+                                            )
+                                            .pulse(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Pulse
+                                                    .builder()
+                                                    .build()
+                                            )
+                                            .visa(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .builder()
+                                                    .fleet(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(null)
+                                                            .fuelQuantity("11.436")
+                                                            .fuelType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelType
+                                                                    .REGULAR
+                                                            )
+                                                            .fuelUnitCostAmount(529L)
+                                                            .fuelUnitCostCurrency("USD")
+                                                            .fuelUnitOfMeasure(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelUnitOfMeasure
+                                                                    .US_GALLON
+                                                            )
+                                                            .grossFuelPriceAmount(6060L)
+                                                            .grossFuelPriceCurrency("USD")
+                                                            .grossNonFuelPriceAmount(null)
+                                                            .grossNonFuelPriceCurrency("USD")
+                                                            .netNonFuelPriceAmount(null)
+                                                            .netNonFuelPriceCurrency("USD")
+                                                            .odometerReading(null)
+                                                            .purchaseType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .PurchaseType
+                                                                    .FUEL_PURCHASE
+                                                            )
+                                                            .serviceType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .ServiceType
+                                                                    .SELF_SERVICE
+                                                            )
+                                                            .build()
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
                                     .networkIdentifiers(
                                         CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                             .builder()
@@ -23839,6 +25311,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardValidation
@@ -24259,6 +25743,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardAuthorization
                                                             .NetworkDetails
@@ -24520,6 +26016,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardBalanceInquiry
                                                             .NetworkDetails
@@ -24745,6 +26253,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardDecline
@@ -24972,6 +26492,18 @@ internal class CardPaymentTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardFinancial
                                                             .NetworkDetails
@@ -25079,6 +26611,86 @@ internal class CardPaymentTest {
                                     .cardAuthorizationId("card_authorization_6iqxap6ivd0fo5eu3i8x")
                                     .currency(CardPayment.Element.CardFuelConfirmation.Currency.USD)
                                     .network(CardPayment.Element.CardFuelConfirmation.Network.VISA)
+                                    .networkDetails(
+                                        CardPayment.Element.CardFuelConfirmation.NetworkDetails
+                                            .builder()
+                                            .category(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Category
+                                                    .VISA
+                                            )
+                                            .pulse(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Pulse
+                                                    .builder()
+                                                    .build()
+                                            )
+                                            .visa(
+                                                CardPayment.Element.CardFuelConfirmation
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .builder()
+                                                    .fleet(
+                                                        CardPayment.Element.CardFuelConfirmation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(null)
+                                                            .fuelQuantity("11.436")
+                                                            .fuelType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelType
+                                                                    .REGULAR
+                                                            )
+                                                            .fuelUnitCostAmount(529L)
+                                                            .fuelUnitCostCurrency("USD")
+                                                            .fuelUnitOfMeasure(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .FuelUnitOfMeasure
+                                                                    .US_GALLON
+                                                            )
+                                                            .grossFuelPriceAmount(6060L)
+                                                            .grossFuelPriceCurrency("USD")
+                                                            .grossNonFuelPriceAmount(null)
+                                                            .grossNonFuelPriceCurrency("USD")
+                                                            .netNonFuelPriceAmount(null)
+                                                            .netNonFuelPriceCurrency("USD")
+                                                            .odometerReading(null)
+                                                            .purchaseType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .PurchaseType
+                                                                    .FUEL_PURCHASE
+                                                            )
+                                                            .serviceType(
+                                                                CardPayment.Element
+                                                                    .CardFuelConfirmation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .ServiceType
+                                                                    .SELF_SERVICE
+                                                            )
+                                                            .build()
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
                                     .networkIdentifiers(
                                         CardPayment.Element.CardFuelConfirmation.NetworkIdentifiers
                                             .builder()
@@ -26098,6 +27710,18 @@ internal class CardPaymentTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         CardPayment.Element.CardValidation

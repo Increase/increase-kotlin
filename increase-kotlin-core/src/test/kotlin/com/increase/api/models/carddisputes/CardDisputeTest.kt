@@ -858,6 +858,13 @@ internal class CardDisputeTest {
                                                         .MerchantResolutionAttempted
                                                         .ATTEMPTED
                                                 )
+                                                .neverDelivered(
+                                                    CardDispute.Visa.UserSubmission.Chargeback
+                                                        .ConsumerMerchandiseNotReceived
+                                                        .NeverDelivered
+                                                        .builder()
+                                                        .build()
+                                                )
                                                 .noCancellation(
                                                     CardDispute.Visa.UserSubmission.Chargeback
                                                         .ConsumerMerchandiseNotReceived
@@ -2055,6 +2062,13 @@ internal class CardDisputeTest {
                                                     .ConsumerMerchandiseNotReceived
                                                     .MerchantResolutionAttempted
                                                     .ATTEMPTED
+                                            )
+                                            .neverDelivered(
+                                                CardDispute.Visa.UserSubmission.Chargeback
+                                                    .ConsumerMerchandiseNotReceived
+                                                    .NeverDelivered
+                                                    .builder()
+                                                    .build()
                                             )
                                             .noCancellation(
                                                 CardDispute.Visa.UserSubmission.Chargeback
@@ -3285,6 +3299,13 @@ internal class CardDisputeTest {
                                                         .ConsumerMerchandiseNotReceived
                                                         .MerchantResolutionAttempted
                                                         .ATTEMPTED
+                                                )
+                                                .neverDelivered(
+                                                    CardDispute.Visa.UserSubmission.Chargeback
+                                                        .ConsumerMerchandiseNotReceived
+                                                        .NeverDelivered
+                                                        .builder()
+                                                        .build()
                                                 )
                                                 .noCancellation(
                                                     CardDispute.Visa.UserSubmission.Chargeback

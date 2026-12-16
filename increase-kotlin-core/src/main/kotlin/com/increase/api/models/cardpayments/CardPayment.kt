@@ -14230,6 +14230,7 @@ private constructor(
                 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
                 private constructor(
                     private val electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>,
+                    private val fleet: JsonField<Fleet>,
                     private val pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>,
                     private val standInProcessingReason: JsonField<StandInProcessingReason>,
                     private val terminalEntryCapability: JsonField<TerminalEntryCapability>,
@@ -14242,6 +14243,9 @@ private constructor(
                         @ExcludeMissing
                         electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator> =
                             JsonMissing.of(),
+                        @JsonProperty("fleet")
+                        @ExcludeMissing
+                        fleet: JsonField<Fleet> = JsonMissing.of(),
                         @JsonProperty("point_of_service_entry_mode")
                         @ExcludeMissing
                         pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode> =
@@ -14256,6 +14260,7 @@ private constructor(
                             JsonMissing.of(),
                     ) : this(
                         electronicCommerceIndicator,
+                        fleet,
                         pointOfServiceEntryMode,
                         standInProcessingReason,
                         terminalEntryCapability,
@@ -14272,6 +14277,16 @@ private constructor(
                      */
                     fun electronicCommerceIndicator(): ElectronicCommerceIndicator? =
                         electronicCommerceIndicator.getNullable("electronic_commerce_indicator")
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun fleet(): Fleet? = fleet.getNullable("fleet")
 
                     /**
                      * The method used to enter the cardholder's primary account number and card
@@ -14316,6 +14331,14 @@ private constructor(
                     @ExcludeMissing
                     fun _electronicCommerceIndicator(): JsonField<ElectronicCommerceIndicator> =
                         electronicCommerceIndicator
+
+                    /**
+                     * Returns the raw JSON value of [fleet].
+                     *
+                     * Unlike [fleet], this method doesn't throw if the JSON field has an unexpected
+                     * type.
+                     */
+                    @JsonProperty("fleet") @ExcludeMissing fun _fleet(): JsonField<Fleet> = fleet
 
                     /**
                      * Returns the raw JSON value of [pointOfServiceEntryMode].
@@ -14370,6 +14393,7 @@ private constructor(
                          * The following fields are required:
                          * ```kotlin
                          * .electronicCommerceIndicator()
+                         * .fleet()
                          * .pointOfServiceEntryMode()
                          * .standInProcessingReason()
                          * .terminalEntryCapability()
@@ -14384,6 +14408,7 @@ private constructor(
                         private var electronicCommerceIndicator:
                             JsonField<ElectronicCommerceIndicator>? =
                             null
+                        private var fleet: JsonField<Fleet>? = null
                         private var pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>? =
                             null
                         private var standInProcessingReason: JsonField<StandInProcessingReason>? =
@@ -14395,6 +14420,7 @@ private constructor(
 
                         internal fun from(visa: Visa) = apply {
                             electronicCommerceIndicator = visa.electronicCommerceIndicator
+                            fleet = visa.fleet
                             pointOfServiceEntryMode = visa.pointOfServiceEntryMode
                             standInProcessingReason = visa.standInProcessingReason
                             terminalEntryCapability = visa.terminalEntryCapability
@@ -14425,6 +14451,22 @@ private constructor(
                         fun electronicCommerceIndicator(
                             electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>
                         ) = apply { this.electronicCommerceIndicator = electronicCommerceIndicator }
+
+                        /**
+                         * Fleet details reported by the merchant with the authorization request.
+                         * The quantity and type of fuel are not known until fueling completes and
+                         * are reported on the Card Fuel Confirmation and Card Settlement.
+                         */
+                        fun fleet(fleet: Fleet?) = fleet(JsonField.ofNullable(fleet))
+
+                        /**
+                         * Sets [Builder.fleet] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.fleet] with a well-typed [Fleet] value
+                         * instead. This method is primarily for setting the field to an
+                         * undocumented or not yet supported value.
+                         */
+                        fun fleet(fleet: JsonField<Fleet>) = apply { this.fleet = fleet }
 
                         /**
                          * The method used to enter the cardholder's primary account number and card
@@ -14519,6 +14561,7 @@ private constructor(
                          * The following fields are required:
                          * ```kotlin
                          * .electronicCommerceIndicator()
+                         * .fleet()
                          * .pointOfServiceEntryMode()
                          * .standInProcessingReason()
                          * .terminalEntryCapability()
@@ -14532,6 +14575,7 @@ private constructor(
                                     "electronicCommerceIndicator",
                                     electronicCommerceIndicator,
                                 ),
+                                checkRequired("fleet", fleet),
                                 checkRequired("pointOfServiceEntryMode", pointOfServiceEntryMode),
                                 checkRequired("standInProcessingReason", standInProcessingReason),
                                 checkRequired("terminalEntryCapability", terminalEntryCapability),
@@ -14557,6 +14601,7 @@ private constructor(
                         }
 
                         electronicCommerceIndicator()?.validate()
+                        fleet()?.validate()
                         pointOfServiceEntryMode()?.validate()
                         standInProcessingReason()?.validate()
                         terminalEntryCapability()?.validate()
@@ -14579,6 +14624,7 @@ private constructor(
                      */
                     internal fun validity(): Int =
                         (electronicCommerceIndicator.asKnown()?.validity() ?: 0) +
+                            (fleet.asKnown()?.validity() ?: 0) +
                             (pointOfServiceEntryMode.asKnown()?.validity() ?: 0) +
                             (standInProcessingReason.asKnown()?.validity() ?: 0) +
                             (terminalEntryCapability.asKnown()?.validity() ?: 0)
@@ -14909,6 +14955,260 @@ private constructor(
                         override fun hashCode() = value.hashCode()
 
                         override fun toString() = value.toString()
+                    }
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     */
+                    class Fleet
+                    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                    private constructor(
+                        private val driverOrVehicleIdentifier: JsonField<String>,
+                        private val odometerReading: JsonField<Long>,
+                        private val additionalProperties: MutableMap<String, JsonValue>,
+                    ) {
+
+                        @JsonCreator
+                        private constructor(
+                            @JsonProperty("driver_or_vehicle_identifier")
+                            @ExcludeMissing
+                            driverOrVehicleIdentifier: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("odometer_reading")
+                            @ExcludeMissing
+                            odometerReading: JsonField<Long> = JsonMissing.of(),
+                        ) : this(driverOrVehicleIdentifier, odometerReading, mutableMapOf())
+
+                        /**
+                         * The driver or vehicle identifier entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun driverOrVehicleIdentifier(): String? =
+                            driverOrVehicleIdentifier.getNullable("driver_or_vehicle_identifier")
+
+                        /**
+                         * The odometer reading entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun odometerReading(): Long? =
+                            odometerReading.getNullable("odometer_reading")
+
+                        /**
+                         * Returns the raw JSON value of [driverOrVehicleIdentifier].
+                         *
+                         * Unlike [driverOrVehicleIdentifier], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("driver_or_vehicle_identifier")
+                        @ExcludeMissing
+                        fun _driverOrVehicleIdentifier(): JsonField<String> =
+                            driverOrVehicleIdentifier
+
+                        /**
+                         * Returns the raw JSON value of [odometerReading].
+                         *
+                         * Unlike [odometerReading], this method doesn't throw if the JSON field has
+                         * an unexpected type.
+                         */
+                        @JsonProperty("odometer_reading")
+                        @ExcludeMissing
+                        fun _odometerReading(): JsonField<Long> = odometerReading
+
+                        @JsonAnySetter
+                        private fun putAdditionalProperty(key: String, value: JsonValue) {
+                            additionalProperties.put(key, value)
+                        }
+
+                        @JsonAnyGetter
+                        @ExcludeMissing
+                        fun _additionalProperties(): Map<String, JsonValue> =
+                            Collections.unmodifiableMap(additionalProperties)
+
+                        fun toBuilder() = Builder().from(this)
+
+                        companion object {
+
+                            /**
+                             * Returns a mutable builder for constructing an instance of [Fleet].
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .odometerReading()
+                             * ```
+                             */
+                            fun builder() = Builder()
+                        }
+
+                        /** A builder for [Fleet]. */
+                        class Builder internal constructor() {
+
+                            private var driverOrVehicleIdentifier: JsonField<String>? = null
+                            private var odometerReading: JsonField<Long>? = null
+                            private var additionalProperties: MutableMap<String, JsonValue> =
+                                mutableMapOf()
+
+                            internal fun from(fleet: Fleet) = apply {
+                                driverOrVehicleIdentifier = fleet.driverOrVehicleIdentifier
+                                odometerReading = fleet.odometerReading
+                                additionalProperties = fleet.additionalProperties.toMutableMap()
+                            }
+
+                            /** The driver or vehicle identifier entered at the terminal. */
+                            fun driverOrVehicleIdentifier(driverOrVehicleIdentifier: String?) =
+                                driverOrVehicleIdentifier(
+                                    JsonField.ofNullable(driverOrVehicleIdentifier)
+                                )
+
+                            /**
+                             * Sets [Builder.driverOrVehicleIdentifier] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.driverOrVehicleIdentifier] with a
+                             * well-typed [String] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun driverOrVehicleIdentifier(
+                                driverOrVehicleIdentifier: JsonField<String>
+                            ) = apply { this.driverOrVehicleIdentifier = driverOrVehicleIdentifier }
+
+                            /** The odometer reading entered at the terminal. */
+                            fun odometerReading(odometerReading: Long?) =
+                                odometerReading(JsonField.ofNullable(odometerReading))
+
+                            /**
+                             * Alias for [Builder.odometerReading].
+                             *
+                             * This unboxed primitive overload exists for backwards compatibility.
+                             */
+                            fun odometerReading(odometerReading: Long) =
+                                odometerReading(odometerReading as Long?)
+
+                            /**
+                             * Sets [Builder.odometerReading] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.odometerReading] with a well-typed
+                             * [Long] value instead. This method is primarily for setting the field
+                             * to an undocumented or not yet supported value.
+                             */
+                            fun odometerReading(odometerReading: JsonField<Long>) = apply {
+                                this.odometerReading = odometerReading
+                            }
+
+                            fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                                apply {
+                                    this.additionalProperties.clear()
+                                    putAllAdditionalProperties(additionalProperties)
+                                }
+
+                            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                                additionalProperties.put(key, value)
+                            }
+
+                            fun putAllAdditionalProperties(
+                                additionalProperties: Map<String, JsonValue>
+                            ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                            fun removeAdditionalProperty(key: String) = apply {
+                                additionalProperties.remove(key)
+                            }
+
+                            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                                keys.forEach(::removeAdditionalProperty)
+                            }
+
+                            /**
+                             * Returns an immutable instance of [Fleet].
+                             *
+                             * Further updates to this [Builder] will not mutate the returned
+                             * instance.
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .odometerReading()
+                             * ```
+                             *
+                             * @throws IllegalStateException if any required field is unset.
+                             */
+                            fun build(): Fleet =
+                                Fleet(
+                                    checkRequired(
+                                        "driverOrVehicleIdentifier",
+                                        driverOrVehicleIdentifier,
+                                    ),
+                                    checkRequired("odometerReading", odometerReading),
+                                    additionalProperties.toMutableMap(),
+                                )
+                        }
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws IncreaseInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): Fleet = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            driverOrVehicleIdentifier()
+                            odometerReading()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: IncreaseInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        internal fun validity(): Int =
+                            (if (driverOrVehicleIdentifier.asKnown() == null) 0 else 1) +
+                                (if (odometerReading.asKnown() == null) 0 else 1)
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is Fleet &&
+                                driverOrVehicleIdentifier == other.driverOrVehicleIdentifier &&
+                                odometerReading == other.odometerReading &&
+                                additionalProperties == other.additionalProperties
+                        }
+
+                        private val hashCode: Int by lazy {
+                            Objects.hash(
+                                driverOrVehicleIdentifier,
+                                odometerReading,
+                                additionalProperties,
+                            )
+                        }
+
+                        override fun hashCode(): Int = hashCode
+
+                        override fun toString() =
+                            "Fleet{driverOrVehicleIdentifier=$driverOrVehicleIdentifier, odometerReading=$odometerReading, additionalProperties=$additionalProperties}"
                     }
 
                     /**
@@ -15679,6 +15979,7 @@ private constructor(
 
                         return other is Visa &&
                             electronicCommerceIndicator == other.electronicCommerceIndicator &&
+                            fleet == other.fleet &&
                             pointOfServiceEntryMode == other.pointOfServiceEntryMode &&
                             standInProcessingReason == other.standInProcessingReason &&
                             terminalEntryCapability == other.terminalEntryCapability &&
@@ -15688,6 +15989,7 @@ private constructor(
                     private val hashCode: Int by lazy {
                         Objects.hash(
                             electronicCommerceIndicator,
+                            fleet,
                             pointOfServiceEntryMode,
                             standInProcessingReason,
                             terminalEntryCapability,
@@ -15698,7 +16000,7 @@ private constructor(
                     override fun hashCode(): Int = hashCode
 
                     override fun toString() =
-                        "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
+                        "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, fleet=$fleet, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
                 }
 
                 override fun equals(other: Any?): Boolean {
@@ -25218,6 +25520,7 @@ private constructor(
                 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
                 private constructor(
                     private val electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>,
+                    private val fleet: JsonField<Fleet>,
                     private val pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>,
                     private val standInProcessingReason: JsonField<StandInProcessingReason>,
                     private val terminalEntryCapability: JsonField<TerminalEntryCapability>,
@@ -25230,6 +25533,9 @@ private constructor(
                         @ExcludeMissing
                         electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator> =
                             JsonMissing.of(),
+                        @JsonProperty("fleet")
+                        @ExcludeMissing
+                        fleet: JsonField<Fleet> = JsonMissing.of(),
                         @JsonProperty("point_of_service_entry_mode")
                         @ExcludeMissing
                         pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode> =
@@ -25244,6 +25550,7 @@ private constructor(
                             JsonMissing.of(),
                     ) : this(
                         electronicCommerceIndicator,
+                        fleet,
                         pointOfServiceEntryMode,
                         standInProcessingReason,
                         terminalEntryCapability,
@@ -25260,6 +25567,16 @@ private constructor(
                      */
                     fun electronicCommerceIndicator(): ElectronicCommerceIndicator? =
                         electronicCommerceIndicator.getNullable("electronic_commerce_indicator")
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun fleet(): Fleet? = fleet.getNullable("fleet")
 
                     /**
                      * The method used to enter the cardholder's primary account number and card
@@ -25304,6 +25621,14 @@ private constructor(
                     @ExcludeMissing
                     fun _electronicCommerceIndicator(): JsonField<ElectronicCommerceIndicator> =
                         electronicCommerceIndicator
+
+                    /**
+                     * Returns the raw JSON value of [fleet].
+                     *
+                     * Unlike [fleet], this method doesn't throw if the JSON field has an unexpected
+                     * type.
+                     */
+                    @JsonProperty("fleet") @ExcludeMissing fun _fleet(): JsonField<Fleet> = fleet
 
                     /**
                      * Returns the raw JSON value of [pointOfServiceEntryMode].
@@ -25358,6 +25683,7 @@ private constructor(
                          * The following fields are required:
                          * ```kotlin
                          * .electronicCommerceIndicator()
+                         * .fleet()
                          * .pointOfServiceEntryMode()
                          * .standInProcessingReason()
                          * .terminalEntryCapability()
@@ -25372,6 +25698,7 @@ private constructor(
                         private var electronicCommerceIndicator:
                             JsonField<ElectronicCommerceIndicator>? =
                             null
+                        private var fleet: JsonField<Fleet>? = null
                         private var pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>? =
                             null
                         private var standInProcessingReason: JsonField<StandInProcessingReason>? =
@@ -25383,6 +25710,7 @@ private constructor(
 
                         internal fun from(visa: Visa) = apply {
                             electronicCommerceIndicator = visa.electronicCommerceIndicator
+                            fleet = visa.fleet
                             pointOfServiceEntryMode = visa.pointOfServiceEntryMode
                             standInProcessingReason = visa.standInProcessingReason
                             terminalEntryCapability = visa.terminalEntryCapability
@@ -25413,6 +25741,22 @@ private constructor(
                         fun electronicCommerceIndicator(
                             electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>
                         ) = apply { this.electronicCommerceIndicator = electronicCommerceIndicator }
+
+                        /**
+                         * Fleet details reported by the merchant with the authorization request.
+                         * The quantity and type of fuel are not known until fueling completes and
+                         * are reported on the Card Fuel Confirmation and Card Settlement.
+                         */
+                        fun fleet(fleet: Fleet?) = fleet(JsonField.ofNullable(fleet))
+
+                        /**
+                         * Sets [Builder.fleet] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.fleet] with a well-typed [Fleet] value
+                         * instead. This method is primarily for setting the field to an
+                         * undocumented or not yet supported value.
+                         */
+                        fun fleet(fleet: JsonField<Fleet>) = apply { this.fleet = fleet }
 
                         /**
                          * The method used to enter the cardholder's primary account number and card
@@ -25507,6 +25851,7 @@ private constructor(
                          * The following fields are required:
                          * ```kotlin
                          * .electronicCommerceIndicator()
+                         * .fleet()
                          * .pointOfServiceEntryMode()
                          * .standInProcessingReason()
                          * .terminalEntryCapability()
@@ -25520,6 +25865,7 @@ private constructor(
                                     "electronicCommerceIndicator",
                                     electronicCommerceIndicator,
                                 ),
+                                checkRequired("fleet", fleet),
                                 checkRequired("pointOfServiceEntryMode", pointOfServiceEntryMode),
                                 checkRequired("standInProcessingReason", standInProcessingReason),
                                 checkRequired("terminalEntryCapability", terminalEntryCapability),
@@ -25545,6 +25891,7 @@ private constructor(
                         }
 
                         electronicCommerceIndicator()?.validate()
+                        fleet()?.validate()
                         pointOfServiceEntryMode()?.validate()
                         standInProcessingReason()?.validate()
                         terminalEntryCapability()?.validate()
@@ -25567,6 +25914,7 @@ private constructor(
                      */
                     internal fun validity(): Int =
                         (electronicCommerceIndicator.asKnown()?.validity() ?: 0) +
+                            (fleet.asKnown()?.validity() ?: 0) +
                             (pointOfServiceEntryMode.asKnown()?.validity() ?: 0) +
                             (standInProcessingReason.asKnown()?.validity() ?: 0) +
                             (terminalEntryCapability.asKnown()?.validity() ?: 0)
@@ -25897,6 +26245,260 @@ private constructor(
                         override fun hashCode() = value.hashCode()
 
                         override fun toString() = value.toString()
+                    }
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     */
+                    class Fleet
+                    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                    private constructor(
+                        private val driverOrVehicleIdentifier: JsonField<String>,
+                        private val odometerReading: JsonField<Long>,
+                        private val additionalProperties: MutableMap<String, JsonValue>,
+                    ) {
+
+                        @JsonCreator
+                        private constructor(
+                            @JsonProperty("driver_or_vehicle_identifier")
+                            @ExcludeMissing
+                            driverOrVehicleIdentifier: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("odometer_reading")
+                            @ExcludeMissing
+                            odometerReading: JsonField<Long> = JsonMissing.of(),
+                        ) : this(driverOrVehicleIdentifier, odometerReading, mutableMapOf())
+
+                        /**
+                         * The driver or vehicle identifier entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun driverOrVehicleIdentifier(): String? =
+                            driverOrVehicleIdentifier.getNullable("driver_or_vehicle_identifier")
+
+                        /**
+                         * The odometer reading entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun odometerReading(): Long? =
+                            odometerReading.getNullable("odometer_reading")
+
+                        /**
+                         * Returns the raw JSON value of [driverOrVehicleIdentifier].
+                         *
+                         * Unlike [driverOrVehicleIdentifier], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("driver_or_vehicle_identifier")
+                        @ExcludeMissing
+                        fun _driverOrVehicleIdentifier(): JsonField<String> =
+                            driverOrVehicleIdentifier
+
+                        /**
+                         * Returns the raw JSON value of [odometerReading].
+                         *
+                         * Unlike [odometerReading], this method doesn't throw if the JSON field has
+                         * an unexpected type.
+                         */
+                        @JsonProperty("odometer_reading")
+                        @ExcludeMissing
+                        fun _odometerReading(): JsonField<Long> = odometerReading
+
+                        @JsonAnySetter
+                        private fun putAdditionalProperty(key: String, value: JsonValue) {
+                            additionalProperties.put(key, value)
+                        }
+
+                        @JsonAnyGetter
+                        @ExcludeMissing
+                        fun _additionalProperties(): Map<String, JsonValue> =
+                            Collections.unmodifiableMap(additionalProperties)
+
+                        fun toBuilder() = Builder().from(this)
+
+                        companion object {
+
+                            /**
+                             * Returns a mutable builder for constructing an instance of [Fleet].
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .odometerReading()
+                             * ```
+                             */
+                            fun builder() = Builder()
+                        }
+
+                        /** A builder for [Fleet]. */
+                        class Builder internal constructor() {
+
+                            private var driverOrVehicleIdentifier: JsonField<String>? = null
+                            private var odometerReading: JsonField<Long>? = null
+                            private var additionalProperties: MutableMap<String, JsonValue> =
+                                mutableMapOf()
+
+                            internal fun from(fleet: Fleet) = apply {
+                                driverOrVehicleIdentifier = fleet.driverOrVehicleIdentifier
+                                odometerReading = fleet.odometerReading
+                                additionalProperties = fleet.additionalProperties.toMutableMap()
+                            }
+
+                            /** The driver or vehicle identifier entered at the terminal. */
+                            fun driverOrVehicleIdentifier(driverOrVehicleIdentifier: String?) =
+                                driverOrVehicleIdentifier(
+                                    JsonField.ofNullable(driverOrVehicleIdentifier)
+                                )
+
+                            /**
+                             * Sets [Builder.driverOrVehicleIdentifier] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.driverOrVehicleIdentifier] with a
+                             * well-typed [String] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun driverOrVehicleIdentifier(
+                                driverOrVehicleIdentifier: JsonField<String>
+                            ) = apply { this.driverOrVehicleIdentifier = driverOrVehicleIdentifier }
+
+                            /** The odometer reading entered at the terminal. */
+                            fun odometerReading(odometerReading: Long?) =
+                                odometerReading(JsonField.ofNullable(odometerReading))
+
+                            /**
+                             * Alias for [Builder.odometerReading].
+                             *
+                             * This unboxed primitive overload exists for backwards compatibility.
+                             */
+                            fun odometerReading(odometerReading: Long) =
+                                odometerReading(odometerReading as Long?)
+
+                            /**
+                             * Sets [Builder.odometerReading] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.odometerReading] with a well-typed
+                             * [Long] value instead. This method is primarily for setting the field
+                             * to an undocumented or not yet supported value.
+                             */
+                            fun odometerReading(odometerReading: JsonField<Long>) = apply {
+                                this.odometerReading = odometerReading
+                            }
+
+                            fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                                apply {
+                                    this.additionalProperties.clear()
+                                    putAllAdditionalProperties(additionalProperties)
+                                }
+
+                            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                                additionalProperties.put(key, value)
+                            }
+
+                            fun putAllAdditionalProperties(
+                                additionalProperties: Map<String, JsonValue>
+                            ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                            fun removeAdditionalProperty(key: String) = apply {
+                                additionalProperties.remove(key)
+                            }
+
+                            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                                keys.forEach(::removeAdditionalProperty)
+                            }
+
+                            /**
+                             * Returns an immutable instance of [Fleet].
+                             *
+                             * Further updates to this [Builder] will not mutate the returned
+                             * instance.
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .odometerReading()
+                             * ```
+                             *
+                             * @throws IllegalStateException if any required field is unset.
+                             */
+                            fun build(): Fleet =
+                                Fleet(
+                                    checkRequired(
+                                        "driverOrVehicleIdentifier",
+                                        driverOrVehicleIdentifier,
+                                    ),
+                                    checkRequired("odometerReading", odometerReading),
+                                    additionalProperties.toMutableMap(),
+                                )
+                        }
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws IncreaseInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): Fleet = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            driverOrVehicleIdentifier()
+                            odometerReading()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: IncreaseInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        internal fun validity(): Int =
+                            (if (driverOrVehicleIdentifier.asKnown() == null) 0 else 1) +
+                                (if (odometerReading.asKnown() == null) 0 else 1)
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is Fleet &&
+                                driverOrVehicleIdentifier == other.driverOrVehicleIdentifier &&
+                                odometerReading == other.odometerReading &&
+                                additionalProperties == other.additionalProperties
+                        }
+
+                        private val hashCode: Int by lazy {
+                            Objects.hash(
+                                driverOrVehicleIdentifier,
+                                odometerReading,
+                                additionalProperties,
+                            )
+                        }
+
+                        override fun hashCode(): Int = hashCode
+
+                        override fun toString() =
+                            "Fleet{driverOrVehicleIdentifier=$driverOrVehicleIdentifier, odometerReading=$odometerReading, additionalProperties=$additionalProperties}"
                     }
 
                     /**
@@ -26667,6 +27269,7 @@ private constructor(
 
                         return other is Visa &&
                             electronicCommerceIndicator == other.electronicCommerceIndicator &&
+                            fleet == other.fleet &&
                             pointOfServiceEntryMode == other.pointOfServiceEntryMode &&
                             standInProcessingReason == other.standInProcessingReason &&
                             terminalEntryCapability == other.terminalEntryCapability &&
@@ -26676,6 +27279,7 @@ private constructor(
                     private val hashCode: Int by lazy {
                         Objects.hash(
                             electronicCommerceIndicator,
+                            fleet,
                             pointOfServiceEntryMode,
                             standInProcessingReason,
                             terminalEntryCapability,
@@ -26686,7 +27290,7 @@ private constructor(
                     override fun hashCode(): Int = hashCode
 
                     override fun toString() =
-                        "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
+                        "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, fleet=$fleet, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
                 }
 
                 override fun equals(other: Any?): Boolean {
@@ -35748,6 +36352,7 @@ private constructor(
                 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
                 private constructor(
                     private val electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>,
+                    private val fleet: JsonField<Fleet>,
                     private val pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>,
                     private val standInProcessingReason: JsonField<StandInProcessingReason>,
                     private val terminalEntryCapability: JsonField<TerminalEntryCapability>,
@@ -35760,6 +36365,9 @@ private constructor(
                         @ExcludeMissing
                         electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator> =
                             JsonMissing.of(),
+                        @JsonProperty("fleet")
+                        @ExcludeMissing
+                        fleet: JsonField<Fleet> = JsonMissing.of(),
                         @JsonProperty("point_of_service_entry_mode")
                         @ExcludeMissing
                         pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode> =
@@ -35774,6 +36382,7 @@ private constructor(
                             JsonMissing.of(),
                     ) : this(
                         electronicCommerceIndicator,
+                        fleet,
                         pointOfServiceEntryMode,
                         standInProcessingReason,
                         terminalEntryCapability,
@@ -35790,6 +36399,16 @@ private constructor(
                      */
                     fun electronicCommerceIndicator(): ElectronicCommerceIndicator? =
                         electronicCommerceIndicator.getNullable("electronic_commerce_indicator")
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun fleet(): Fleet? = fleet.getNullable("fleet")
 
                     /**
                      * The method used to enter the cardholder's primary account number and card
@@ -35834,6 +36453,14 @@ private constructor(
                     @ExcludeMissing
                     fun _electronicCommerceIndicator(): JsonField<ElectronicCommerceIndicator> =
                         electronicCommerceIndicator
+
+                    /**
+                     * Returns the raw JSON value of [fleet].
+                     *
+                     * Unlike [fleet], this method doesn't throw if the JSON field has an unexpected
+                     * type.
+                     */
+                    @JsonProperty("fleet") @ExcludeMissing fun _fleet(): JsonField<Fleet> = fleet
 
                     /**
                      * Returns the raw JSON value of [pointOfServiceEntryMode].
@@ -35888,6 +36515,7 @@ private constructor(
                          * The following fields are required:
                          * ```kotlin
                          * .electronicCommerceIndicator()
+                         * .fleet()
                          * .pointOfServiceEntryMode()
                          * .standInProcessingReason()
                          * .terminalEntryCapability()
@@ -35902,6 +36530,7 @@ private constructor(
                         private var electronicCommerceIndicator:
                             JsonField<ElectronicCommerceIndicator>? =
                             null
+                        private var fleet: JsonField<Fleet>? = null
                         private var pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>? =
                             null
                         private var standInProcessingReason: JsonField<StandInProcessingReason>? =
@@ -35913,6 +36542,7 @@ private constructor(
 
                         internal fun from(visa: Visa) = apply {
                             electronicCommerceIndicator = visa.electronicCommerceIndicator
+                            fleet = visa.fleet
                             pointOfServiceEntryMode = visa.pointOfServiceEntryMode
                             standInProcessingReason = visa.standInProcessingReason
                             terminalEntryCapability = visa.terminalEntryCapability
@@ -35943,6 +36573,22 @@ private constructor(
                         fun electronicCommerceIndicator(
                             electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>
                         ) = apply { this.electronicCommerceIndicator = electronicCommerceIndicator }
+
+                        /**
+                         * Fleet details reported by the merchant with the authorization request.
+                         * The quantity and type of fuel are not known until fueling completes and
+                         * are reported on the Card Fuel Confirmation and Card Settlement.
+                         */
+                        fun fleet(fleet: Fleet?) = fleet(JsonField.ofNullable(fleet))
+
+                        /**
+                         * Sets [Builder.fleet] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.fleet] with a well-typed [Fleet] value
+                         * instead. This method is primarily for setting the field to an
+                         * undocumented or not yet supported value.
+                         */
+                        fun fleet(fleet: JsonField<Fleet>) = apply { this.fleet = fleet }
 
                         /**
                          * The method used to enter the cardholder's primary account number and card
@@ -36037,6 +36683,7 @@ private constructor(
                          * The following fields are required:
                          * ```kotlin
                          * .electronicCommerceIndicator()
+                         * .fleet()
                          * .pointOfServiceEntryMode()
                          * .standInProcessingReason()
                          * .terminalEntryCapability()
@@ -36050,6 +36697,7 @@ private constructor(
                                     "electronicCommerceIndicator",
                                     electronicCommerceIndicator,
                                 ),
+                                checkRequired("fleet", fleet),
                                 checkRequired("pointOfServiceEntryMode", pointOfServiceEntryMode),
                                 checkRequired("standInProcessingReason", standInProcessingReason),
                                 checkRequired("terminalEntryCapability", terminalEntryCapability),
@@ -36075,6 +36723,7 @@ private constructor(
                         }
 
                         electronicCommerceIndicator()?.validate()
+                        fleet()?.validate()
                         pointOfServiceEntryMode()?.validate()
                         standInProcessingReason()?.validate()
                         terminalEntryCapability()?.validate()
@@ -36097,6 +36746,7 @@ private constructor(
                      */
                     internal fun validity(): Int =
                         (electronicCommerceIndicator.asKnown()?.validity() ?: 0) +
+                            (fleet.asKnown()?.validity() ?: 0) +
                             (pointOfServiceEntryMode.asKnown()?.validity() ?: 0) +
                             (standInProcessingReason.asKnown()?.validity() ?: 0) +
                             (terminalEntryCapability.asKnown()?.validity() ?: 0)
@@ -36427,6 +37077,260 @@ private constructor(
                         override fun hashCode() = value.hashCode()
 
                         override fun toString() = value.toString()
+                    }
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     */
+                    class Fleet
+                    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                    private constructor(
+                        private val driverOrVehicleIdentifier: JsonField<String>,
+                        private val odometerReading: JsonField<Long>,
+                        private val additionalProperties: MutableMap<String, JsonValue>,
+                    ) {
+
+                        @JsonCreator
+                        private constructor(
+                            @JsonProperty("driver_or_vehicle_identifier")
+                            @ExcludeMissing
+                            driverOrVehicleIdentifier: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("odometer_reading")
+                            @ExcludeMissing
+                            odometerReading: JsonField<Long> = JsonMissing.of(),
+                        ) : this(driverOrVehicleIdentifier, odometerReading, mutableMapOf())
+
+                        /**
+                         * The driver or vehicle identifier entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun driverOrVehicleIdentifier(): String? =
+                            driverOrVehicleIdentifier.getNullable("driver_or_vehicle_identifier")
+
+                        /**
+                         * The odometer reading entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun odometerReading(): Long? =
+                            odometerReading.getNullable("odometer_reading")
+
+                        /**
+                         * Returns the raw JSON value of [driverOrVehicleIdentifier].
+                         *
+                         * Unlike [driverOrVehicleIdentifier], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("driver_or_vehicle_identifier")
+                        @ExcludeMissing
+                        fun _driverOrVehicleIdentifier(): JsonField<String> =
+                            driverOrVehicleIdentifier
+
+                        /**
+                         * Returns the raw JSON value of [odometerReading].
+                         *
+                         * Unlike [odometerReading], this method doesn't throw if the JSON field has
+                         * an unexpected type.
+                         */
+                        @JsonProperty("odometer_reading")
+                        @ExcludeMissing
+                        fun _odometerReading(): JsonField<Long> = odometerReading
+
+                        @JsonAnySetter
+                        private fun putAdditionalProperty(key: String, value: JsonValue) {
+                            additionalProperties.put(key, value)
+                        }
+
+                        @JsonAnyGetter
+                        @ExcludeMissing
+                        fun _additionalProperties(): Map<String, JsonValue> =
+                            Collections.unmodifiableMap(additionalProperties)
+
+                        fun toBuilder() = Builder().from(this)
+
+                        companion object {
+
+                            /**
+                             * Returns a mutable builder for constructing an instance of [Fleet].
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .odometerReading()
+                             * ```
+                             */
+                            fun builder() = Builder()
+                        }
+
+                        /** A builder for [Fleet]. */
+                        class Builder internal constructor() {
+
+                            private var driverOrVehicleIdentifier: JsonField<String>? = null
+                            private var odometerReading: JsonField<Long>? = null
+                            private var additionalProperties: MutableMap<String, JsonValue> =
+                                mutableMapOf()
+
+                            internal fun from(fleet: Fleet) = apply {
+                                driverOrVehicleIdentifier = fleet.driverOrVehicleIdentifier
+                                odometerReading = fleet.odometerReading
+                                additionalProperties = fleet.additionalProperties.toMutableMap()
+                            }
+
+                            /** The driver or vehicle identifier entered at the terminal. */
+                            fun driverOrVehicleIdentifier(driverOrVehicleIdentifier: String?) =
+                                driverOrVehicleIdentifier(
+                                    JsonField.ofNullable(driverOrVehicleIdentifier)
+                                )
+
+                            /**
+                             * Sets [Builder.driverOrVehicleIdentifier] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.driverOrVehicleIdentifier] with a
+                             * well-typed [String] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun driverOrVehicleIdentifier(
+                                driverOrVehicleIdentifier: JsonField<String>
+                            ) = apply { this.driverOrVehicleIdentifier = driverOrVehicleIdentifier }
+
+                            /** The odometer reading entered at the terminal. */
+                            fun odometerReading(odometerReading: Long?) =
+                                odometerReading(JsonField.ofNullable(odometerReading))
+
+                            /**
+                             * Alias for [Builder.odometerReading].
+                             *
+                             * This unboxed primitive overload exists for backwards compatibility.
+                             */
+                            fun odometerReading(odometerReading: Long) =
+                                odometerReading(odometerReading as Long?)
+
+                            /**
+                             * Sets [Builder.odometerReading] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.odometerReading] with a well-typed
+                             * [Long] value instead. This method is primarily for setting the field
+                             * to an undocumented or not yet supported value.
+                             */
+                            fun odometerReading(odometerReading: JsonField<Long>) = apply {
+                                this.odometerReading = odometerReading
+                            }
+
+                            fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                                apply {
+                                    this.additionalProperties.clear()
+                                    putAllAdditionalProperties(additionalProperties)
+                                }
+
+                            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                                additionalProperties.put(key, value)
+                            }
+
+                            fun putAllAdditionalProperties(
+                                additionalProperties: Map<String, JsonValue>
+                            ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                            fun removeAdditionalProperty(key: String) = apply {
+                                additionalProperties.remove(key)
+                            }
+
+                            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                                keys.forEach(::removeAdditionalProperty)
+                            }
+
+                            /**
+                             * Returns an immutable instance of [Fleet].
+                             *
+                             * Further updates to this [Builder] will not mutate the returned
+                             * instance.
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .odometerReading()
+                             * ```
+                             *
+                             * @throws IllegalStateException if any required field is unset.
+                             */
+                            fun build(): Fleet =
+                                Fleet(
+                                    checkRequired(
+                                        "driverOrVehicleIdentifier",
+                                        driverOrVehicleIdentifier,
+                                    ),
+                                    checkRequired("odometerReading", odometerReading),
+                                    additionalProperties.toMutableMap(),
+                                )
+                        }
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws IncreaseInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): Fleet = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            driverOrVehicleIdentifier()
+                            odometerReading()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: IncreaseInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        internal fun validity(): Int =
+                            (if (driverOrVehicleIdentifier.asKnown() == null) 0 else 1) +
+                                (if (odometerReading.asKnown() == null) 0 else 1)
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is Fleet &&
+                                driverOrVehicleIdentifier == other.driverOrVehicleIdentifier &&
+                                odometerReading == other.odometerReading &&
+                                additionalProperties == other.additionalProperties
+                        }
+
+                        private val hashCode: Int by lazy {
+                            Objects.hash(
+                                driverOrVehicleIdentifier,
+                                odometerReading,
+                                additionalProperties,
+                            )
+                        }
+
+                        override fun hashCode(): Int = hashCode
+
+                        override fun toString() =
+                            "Fleet{driverOrVehicleIdentifier=$driverOrVehicleIdentifier, odometerReading=$odometerReading, additionalProperties=$additionalProperties}"
                     }
 
                     /**
@@ -37197,6 +38101,7 @@ private constructor(
 
                         return other is Visa &&
                             electronicCommerceIndicator == other.electronicCommerceIndicator &&
+                            fleet == other.fleet &&
                             pointOfServiceEntryMode == other.pointOfServiceEntryMode &&
                             standInProcessingReason == other.standInProcessingReason &&
                             terminalEntryCapability == other.terminalEntryCapability &&
@@ -37206,6 +38111,7 @@ private constructor(
                     private val hashCode: Int by lazy {
                         Objects.hash(
                             electronicCommerceIndicator,
+                            fleet,
                             pointOfServiceEntryMode,
                             standInProcessingReason,
                             terminalEntryCapability,
@@ -37216,7 +38122,7 @@ private constructor(
                     override fun hashCode(): Int = hashCode
 
                     override fun toString() =
-                        "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
+                        "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, fleet=$fleet, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
                 }
 
                 override fun equals(other: Any?): Boolean {
@@ -46989,6 +47895,7 @@ private constructor(
                 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
                 private constructor(
                     private val electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>,
+                    private val fleet: JsonField<Fleet>,
                     private val pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>,
                     private val standInProcessingReason: JsonField<StandInProcessingReason>,
                     private val terminalEntryCapability: JsonField<TerminalEntryCapability>,
@@ -47001,6 +47908,9 @@ private constructor(
                         @ExcludeMissing
                         electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator> =
                             JsonMissing.of(),
+                        @JsonProperty("fleet")
+                        @ExcludeMissing
+                        fleet: JsonField<Fleet> = JsonMissing.of(),
                         @JsonProperty("point_of_service_entry_mode")
                         @ExcludeMissing
                         pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode> =
@@ -47015,6 +47925,7 @@ private constructor(
                             JsonMissing.of(),
                     ) : this(
                         electronicCommerceIndicator,
+                        fleet,
                         pointOfServiceEntryMode,
                         standInProcessingReason,
                         terminalEntryCapability,
@@ -47031,6 +47942,16 @@ private constructor(
                      */
                     fun electronicCommerceIndicator(): ElectronicCommerceIndicator? =
                         electronicCommerceIndicator.getNullable("electronic_commerce_indicator")
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun fleet(): Fleet? = fleet.getNullable("fleet")
 
                     /**
                      * The method used to enter the cardholder's primary account number and card
@@ -47075,6 +47996,14 @@ private constructor(
                     @ExcludeMissing
                     fun _electronicCommerceIndicator(): JsonField<ElectronicCommerceIndicator> =
                         electronicCommerceIndicator
+
+                    /**
+                     * Returns the raw JSON value of [fleet].
+                     *
+                     * Unlike [fleet], this method doesn't throw if the JSON field has an unexpected
+                     * type.
+                     */
+                    @JsonProperty("fleet") @ExcludeMissing fun _fleet(): JsonField<Fleet> = fleet
 
                     /**
                      * Returns the raw JSON value of [pointOfServiceEntryMode].
@@ -47129,6 +48058,7 @@ private constructor(
                          * The following fields are required:
                          * ```kotlin
                          * .electronicCommerceIndicator()
+                         * .fleet()
                          * .pointOfServiceEntryMode()
                          * .standInProcessingReason()
                          * .terminalEntryCapability()
@@ -47143,6 +48073,7 @@ private constructor(
                         private var electronicCommerceIndicator:
                             JsonField<ElectronicCommerceIndicator>? =
                             null
+                        private var fleet: JsonField<Fleet>? = null
                         private var pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>? =
                             null
                         private var standInProcessingReason: JsonField<StandInProcessingReason>? =
@@ -47154,6 +48085,7 @@ private constructor(
 
                         internal fun from(visa: Visa) = apply {
                             electronicCommerceIndicator = visa.electronicCommerceIndicator
+                            fleet = visa.fleet
                             pointOfServiceEntryMode = visa.pointOfServiceEntryMode
                             standInProcessingReason = visa.standInProcessingReason
                             terminalEntryCapability = visa.terminalEntryCapability
@@ -47184,6 +48116,22 @@ private constructor(
                         fun electronicCommerceIndicator(
                             electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>
                         ) = apply { this.electronicCommerceIndicator = electronicCommerceIndicator }
+
+                        /**
+                         * Fleet details reported by the merchant with the authorization request.
+                         * The quantity and type of fuel are not known until fueling completes and
+                         * are reported on the Card Fuel Confirmation and Card Settlement.
+                         */
+                        fun fleet(fleet: Fleet?) = fleet(JsonField.ofNullable(fleet))
+
+                        /**
+                         * Sets [Builder.fleet] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.fleet] with a well-typed [Fleet] value
+                         * instead. This method is primarily for setting the field to an
+                         * undocumented or not yet supported value.
+                         */
+                        fun fleet(fleet: JsonField<Fleet>) = apply { this.fleet = fleet }
 
                         /**
                          * The method used to enter the cardholder's primary account number and card
@@ -47278,6 +48226,7 @@ private constructor(
                          * The following fields are required:
                          * ```kotlin
                          * .electronicCommerceIndicator()
+                         * .fleet()
                          * .pointOfServiceEntryMode()
                          * .standInProcessingReason()
                          * .terminalEntryCapability()
@@ -47291,6 +48240,7 @@ private constructor(
                                     "electronicCommerceIndicator",
                                     electronicCommerceIndicator,
                                 ),
+                                checkRequired("fleet", fleet),
                                 checkRequired("pointOfServiceEntryMode", pointOfServiceEntryMode),
                                 checkRequired("standInProcessingReason", standInProcessingReason),
                                 checkRequired("terminalEntryCapability", terminalEntryCapability),
@@ -47316,6 +48266,7 @@ private constructor(
                         }
 
                         electronicCommerceIndicator()?.validate()
+                        fleet()?.validate()
                         pointOfServiceEntryMode()?.validate()
                         standInProcessingReason()?.validate()
                         terminalEntryCapability()?.validate()
@@ -47338,6 +48289,7 @@ private constructor(
                      */
                     internal fun validity(): Int =
                         (electronicCommerceIndicator.asKnown()?.validity() ?: 0) +
+                            (fleet.asKnown()?.validity() ?: 0) +
                             (pointOfServiceEntryMode.asKnown()?.validity() ?: 0) +
                             (standInProcessingReason.asKnown()?.validity() ?: 0) +
                             (terminalEntryCapability.asKnown()?.validity() ?: 0)
@@ -47668,6 +48620,260 @@ private constructor(
                         override fun hashCode() = value.hashCode()
 
                         override fun toString() = value.toString()
+                    }
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     */
+                    class Fleet
+                    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                    private constructor(
+                        private val driverOrVehicleIdentifier: JsonField<String>,
+                        private val odometerReading: JsonField<Long>,
+                        private val additionalProperties: MutableMap<String, JsonValue>,
+                    ) {
+
+                        @JsonCreator
+                        private constructor(
+                            @JsonProperty("driver_or_vehicle_identifier")
+                            @ExcludeMissing
+                            driverOrVehicleIdentifier: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("odometer_reading")
+                            @ExcludeMissing
+                            odometerReading: JsonField<Long> = JsonMissing.of(),
+                        ) : this(driverOrVehicleIdentifier, odometerReading, mutableMapOf())
+
+                        /**
+                         * The driver or vehicle identifier entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun driverOrVehicleIdentifier(): String? =
+                            driverOrVehicleIdentifier.getNullable("driver_or_vehicle_identifier")
+
+                        /**
+                         * The odometer reading entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun odometerReading(): Long? =
+                            odometerReading.getNullable("odometer_reading")
+
+                        /**
+                         * Returns the raw JSON value of [driverOrVehicleIdentifier].
+                         *
+                         * Unlike [driverOrVehicleIdentifier], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("driver_or_vehicle_identifier")
+                        @ExcludeMissing
+                        fun _driverOrVehicleIdentifier(): JsonField<String> =
+                            driverOrVehicleIdentifier
+
+                        /**
+                         * Returns the raw JSON value of [odometerReading].
+                         *
+                         * Unlike [odometerReading], this method doesn't throw if the JSON field has
+                         * an unexpected type.
+                         */
+                        @JsonProperty("odometer_reading")
+                        @ExcludeMissing
+                        fun _odometerReading(): JsonField<Long> = odometerReading
+
+                        @JsonAnySetter
+                        private fun putAdditionalProperty(key: String, value: JsonValue) {
+                            additionalProperties.put(key, value)
+                        }
+
+                        @JsonAnyGetter
+                        @ExcludeMissing
+                        fun _additionalProperties(): Map<String, JsonValue> =
+                            Collections.unmodifiableMap(additionalProperties)
+
+                        fun toBuilder() = Builder().from(this)
+
+                        companion object {
+
+                            /**
+                             * Returns a mutable builder for constructing an instance of [Fleet].
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .odometerReading()
+                             * ```
+                             */
+                            fun builder() = Builder()
+                        }
+
+                        /** A builder for [Fleet]. */
+                        class Builder internal constructor() {
+
+                            private var driverOrVehicleIdentifier: JsonField<String>? = null
+                            private var odometerReading: JsonField<Long>? = null
+                            private var additionalProperties: MutableMap<String, JsonValue> =
+                                mutableMapOf()
+
+                            internal fun from(fleet: Fleet) = apply {
+                                driverOrVehicleIdentifier = fleet.driverOrVehicleIdentifier
+                                odometerReading = fleet.odometerReading
+                                additionalProperties = fleet.additionalProperties.toMutableMap()
+                            }
+
+                            /** The driver or vehicle identifier entered at the terminal. */
+                            fun driverOrVehicleIdentifier(driverOrVehicleIdentifier: String?) =
+                                driverOrVehicleIdentifier(
+                                    JsonField.ofNullable(driverOrVehicleIdentifier)
+                                )
+
+                            /**
+                             * Sets [Builder.driverOrVehicleIdentifier] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.driverOrVehicleIdentifier] with a
+                             * well-typed [String] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun driverOrVehicleIdentifier(
+                                driverOrVehicleIdentifier: JsonField<String>
+                            ) = apply { this.driverOrVehicleIdentifier = driverOrVehicleIdentifier }
+
+                            /** The odometer reading entered at the terminal. */
+                            fun odometerReading(odometerReading: Long?) =
+                                odometerReading(JsonField.ofNullable(odometerReading))
+
+                            /**
+                             * Alias for [Builder.odometerReading].
+                             *
+                             * This unboxed primitive overload exists for backwards compatibility.
+                             */
+                            fun odometerReading(odometerReading: Long) =
+                                odometerReading(odometerReading as Long?)
+
+                            /**
+                             * Sets [Builder.odometerReading] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.odometerReading] with a well-typed
+                             * [Long] value instead. This method is primarily for setting the field
+                             * to an undocumented or not yet supported value.
+                             */
+                            fun odometerReading(odometerReading: JsonField<Long>) = apply {
+                                this.odometerReading = odometerReading
+                            }
+
+                            fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                                apply {
+                                    this.additionalProperties.clear()
+                                    putAllAdditionalProperties(additionalProperties)
+                                }
+
+                            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                                additionalProperties.put(key, value)
+                            }
+
+                            fun putAllAdditionalProperties(
+                                additionalProperties: Map<String, JsonValue>
+                            ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                            fun removeAdditionalProperty(key: String) = apply {
+                                additionalProperties.remove(key)
+                            }
+
+                            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                                keys.forEach(::removeAdditionalProperty)
+                            }
+
+                            /**
+                             * Returns an immutable instance of [Fleet].
+                             *
+                             * Further updates to this [Builder] will not mutate the returned
+                             * instance.
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .odometerReading()
+                             * ```
+                             *
+                             * @throws IllegalStateException if any required field is unset.
+                             */
+                            fun build(): Fleet =
+                                Fleet(
+                                    checkRequired(
+                                        "driverOrVehicleIdentifier",
+                                        driverOrVehicleIdentifier,
+                                    ),
+                                    checkRequired("odometerReading", odometerReading),
+                                    additionalProperties.toMutableMap(),
+                                )
+                        }
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws IncreaseInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): Fleet = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            driverOrVehicleIdentifier()
+                            odometerReading()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: IncreaseInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        internal fun validity(): Int =
+                            (if (driverOrVehicleIdentifier.asKnown() == null) 0 else 1) +
+                                (if (odometerReading.asKnown() == null) 0 else 1)
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is Fleet &&
+                                driverOrVehicleIdentifier == other.driverOrVehicleIdentifier &&
+                                odometerReading == other.odometerReading &&
+                                additionalProperties == other.additionalProperties
+                        }
+
+                        private val hashCode: Int by lazy {
+                            Objects.hash(
+                                driverOrVehicleIdentifier,
+                                odometerReading,
+                                additionalProperties,
+                            )
+                        }
+
+                        override fun hashCode(): Int = hashCode
+
+                        override fun toString() =
+                            "Fleet{driverOrVehicleIdentifier=$driverOrVehicleIdentifier, odometerReading=$odometerReading, additionalProperties=$additionalProperties}"
                     }
 
                     /**
@@ -48438,6 +49644,7 @@ private constructor(
 
                         return other is Visa &&
                             electronicCommerceIndicator == other.electronicCommerceIndicator &&
+                            fleet == other.fleet &&
                             pointOfServiceEntryMode == other.pointOfServiceEntryMode &&
                             standInProcessingReason == other.standInProcessingReason &&
                             terminalEntryCapability == other.terminalEntryCapability &&
@@ -48447,6 +49654,7 @@ private constructor(
                     private val hashCode: Int by lazy {
                         Objects.hash(
                             electronicCommerceIndicator,
+                            fleet,
                             pointOfServiceEntryMode,
                             standInProcessingReason,
                             terminalEntryCapability,
@@ -48457,7 +49665,7 @@ private constructor(
                     override fun hashCode(): Int = hashCode
 
                     override fun toString() =
-                        "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
+                        "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, fleet=$fleet, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
                 }
 
                 override fun equals(other: Any?): Boolean {
@@ -52344,6 +53552,7 @@ private constructor(
             private val cardAuthorizationId: JsonField<String>,
             private val currency: JsonField<Currency>,
             private val network: JsonField<Network>,
+            private val networkDetails: JsonField<NetworkDetails>,
             private val networkIdentifiers: JsonField<NetworkIdentifiers>,
             private val pendingTransactionId: JsonField<String>,
             private val schemeFees: JsonField<List<SchemeFee>>,
@@ -52364,6 +53573,9 @@ private constructor(
                 @JsonProperty("network")
                 @ExcludeMissing
                 network: JsonField<Network> = JsonMissing.of(),
+                @JsonProperty("network_details")
+                @ExcludeMissing
+                networkDetails: JsonField<NetworkDetails> = JsonMissing.of(),
                 @JsonProperty("network_identifiers")
                 @ExcludeMissing
                 networkIdentifiers: JsonField<NetworkIdentifiers> = JsonMissing.of(),
@@ -52382,6 +53594,7 @@ private constructor(
                 cardAuthorizationId,
                 currency,
                 network,
+                networkDetails,
                 networkIdentifiers,
                 pendingTransactionId,
                 schemeFees,
@@ -52427,6 +53640,15 @@ private constructor(
              *   value).
              */
             fun network(): Network = network.getRequired("network")
+
+            /**
+             * Fields specific to the `network`.
+             *
+             * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
+             *   unexpectedly missing or null (e.g. if the server responded with an unexpected
+             *   value).
+             */
+            fun networkDetails(): NetworkDetails = networkDetails.getRequired("network_details")
 
             /**
              * Network-specific identifiers for a specific request or transaction.
@@ -52513,6 +53735,16 @@ private constructor(
             @JsonProperty("network") @ExcludeMissing fun _network(): JsonField<Network> = network
 
             /**
+             * Returns the raw JSON value of [networkDetails].
+             *
+             * Unlike [networkDetails], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("network_details")
+            @ExcludeMissing
+            fun _networkDetails(): JsonField<NetworkDetails> = networkDetails
+
+            /**
              * Returns the raw JSON value of [networkIdentifiers].
              *
              * Unlike [networkIdentifiers], this method doesn't throw if the JSON field has an
@@ -52582,6 +53814,7 @@ private constructor(
                  * .cardAuthorizationId()
                  * .currency()
                  * .network()
+                 * .networkDetails()
                  * .networkIdentifiers()
                  * .pendingTransactionId()
                  * .schemeFees()
@@ -52599,6 +53832,7 @@ private constructor(
                 private var cardAuthorizationId: JsonField<String>? = null
                 private var currency: JsonField<Currency>? = null
                 private var network: JsonField<Network>? = null
+                private var networkDetails: JsonField<NetworkDetails>? = null
                 private var networkIdentifiers: JsonField<NetworkIdentifiers>? = null
                 private var pendingTransactionId: JsonField<String>? = null
                 private var schemeFees: JsonField<MutableList<SchemeFee>>? = null
@@ -52611,6 +53845,7 @@ private constructor(
                     cardAuthorizationId = cardFuelConfirmation.cardAuthorizationId
                     currency = cardFuelConfirmation.currency
                     network = cardFuelConfirmation.network
+                    networkDetails = cardFuelConfirmation.networkDetails
                     networkIdentifiers = cardFuelConfirmation.networkIdentifiers
                     pendingTransactionId = cardFuelConfirmation.pendingTransactionId
                     schemeFees = cardFuelConfirmation.schemeFees.map { it.toMutableList() }
@@ -52672,6 +53907,21 @@ private constructor(
                  * yet supported value.
                  */
                 fun network(network: JsonField<Network>) = apply { this.network = network }
+
+                /** Fields specific to the `network`. */
+                fun networkDetails(networkDetails: NetworkDetails) =
+                    networkDetails(JsonField.of(networkDetails))
+
+                /**
+                 * Sets [Builder.networkDetails] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.networkDetails] with a well-typed
+                 * [NetworkDetails] value instead. This method is primarily for setting the field to
+                 * an undocumented or not yet supported value.
+                 */
+                fun networkDetails(networkDetails: JsonField<NetworkDetails>) = apply {
+                    this.networkDetails = networkDetails
+                }
 
                 /** Network-specific identifiers for a specific request or transaction. */
                 fun networkIdentifiers(networkIdentifiers: NetworkIdentifiers) =
@@ -52799,6 +54049,7 @@ private constructor(
                  * .cardAuthorizationId()
                  * .currency()
                  * .network()
+                 * .networkDetails()
                  * .networkIdentifiers()
                  * .pendingTransactionId()
                  * .schemeFees()
@@ -52814,6 +54065,7 @@ private constructor(
                         checkRequired("cardAuthorizationId", cardAuthorizationId),
                         checkRequired("currency", currency),
                         checkRequired("network", network),
+                        checkRequired("networkDetails", networkDetails),
                         checkRequired("networkIdentifiers", networkIdentifiers),
                         checkRequired("pendingTransactionId", pendingTransactionId),
                         checkRequired("schemeFees", schemeFees).map { it.toImmutable() },
@@ -52844,6 +54096,7 @@ private constructor(
                 cardAuthorizationId()
                 currency().validate()
                 network().validate()
+                networkDetails().validate()
                 networkIdentifiers().validate()
                 pendingTransactionId()
                 schemeFees().forEach { it.validate() }
@@ -52871,6 +54124,7 @@ private constructor(
                     (if (cardAuthorizationId.asKnown() == null) 0 else 1) +
                     (currency.asKnown()?.validity() ?: 0) +
                     (network.asKnown()?.validity() ?: 0) +
+                    (networkDetails.asKnown()?.validity() ?: 0) +
                     (networkIdentifiers.asKnown()?.validity() ?: 0) +
                     (if (pendingTransactionId.asKnown() == null) 0 else 1) +
                     (schemeFees.asKnown()?.sumOf { it.validity().toInt() } ?: 0) +
@@ -53163,6 +54417,3666 @@ private constructor(
                 override fun hashCode() = value.hashCode()
 
                 override fun toString() = value.toString()
+            }
+
+            /** Fields specific to the `network`. */
+            class NetworkDetails
+            @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+            private constructor(
+                private val category: JsonField<Category>,
+                private val pulse: JsonField<Pulse>,
+                private val visa: JsonField<Visa>,
+                private val additionalProperties: MutableMap<String, JsonValue>,
+            ) {
+
+                @JsonCreator
+                private constructor(
+                    @JsonProperty("category")
+                    @ExcludeMissing
+                    category: JsonField<Category> = JsonMissing.of(),
+                    @JsonProperty("pulse")
+                    @ExcludeMissing
+                    pulse: JsonField<Pulse> = JsonMissing.of(),
+                    @JsonProperty("visa") @ExcludeMissing visa: JsonField<Visa> = JsonMissing.of(),
+                ) : this(category, pulse, visa, mutableMapOf())
+
+                /**
+                 * The payment network used to process this card fuel confirmation.
+                 *
+                 * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or
+                 *   is unexpectedly missing or null (e.g. if the server responded with an
+                 *   unexpected value).
+                 */
+                fun category(): Category = category.getRequired("category")
+
+                /**
+                 * Fields specific to the `pulse` network.
+                 *
+                 * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                 *   (e.g. if the server responded with an unexpected value).
+                 */
+                fun pulse(): Pulse? = pulse.getNullable("pulse")
+
+                /**
+                 * Fields specific to the `visa` network.
+                 *
+                 * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                 *   (e.g. if the server responded with an unexpected value).
+                 */
+                fun visa(): Visa? = visa.getNullable("visa")
+
+                /**
+                 * Returns the raw JSON value of [category].
+                 *
+                 * Unlike [category], this method doesn't throw if the JSON field has an unexpected
+                 * type.
+                 */
+                @JsonProperty("category")
+                @ExcludeMissing
+                fun _category(): JsonField<Category> = category
+
+                /**
+                 * Returns the raw JSON value of [pulse].
+                 *
+                 * Unlike [pulse], this method doesn't throw if the JSON field has an unexpected
+                 * type.
+                 */
+                @JsonProperty("pulse") @ExcludeMissing fun _pulse(): JsonField<Pulse> = pulse
+
+                /**
+                 * Returns the raw JSON value of [visa].
+                 *
+                 * Unlike [visa], this method doesn't throw if the JSON field has an unexpected
+                 * type.
+                 */
+                @JsonProperty("visa") @ExcludeMissing fun _visa(): JsonField<Visa> = visa
+
+                @JsonAnySetter
+                private fun putAdditionalProperty(key: String, value: JsonValue) {
+                    additionalProperties.put(key, value)
+                }
+
+                @JsonAnyGetter
+                @ExcludeMissing
+                fun _additionalProperties(): Map<String, JsonValue> =
+                    Collections.unmodifiableMap(additionalProperties)
+
+                fun toBuilder() = Builder().from(this)
+
+                companion object {
+
+                    /**
+                     * Returns a mutable builder for constructing an instance of [NetworkDetails].
+                     *
+                     * The following fields are required:
+                     * ```kotlin
+                     * .category()
+                     * .pulse()
+                     * .visa()
+                     * ```
+                     */
+                    fun builder() = Builder()
+                }
+
+                /** A builder for [NetworkDetails]. */
+                class Builder internal constructor() {
+
+                    private var category: JsonField<Category>? = null
+                    private var pulse: JsonField<Pulse>? = null
+                    private var visa: JsonField<Visa>? = null
+                    private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                    internal fun from(networkDetails: NetworkDetails) = apply {
+                        category = networkDetails.category
+                        pulse = networkDetails.pulse
+                        visa = networkDetails.visa
+                        additionalProperties = networkDetails.additionalProperties.toMutableMap()
+                    }
+
+                    /** The payment network used to process this card fuel confirmation. */
+                    fun category(category: Category) = category(JsonField.of(category))
+
+                    /**
+                     * Sets [Builder.category] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.category] with a well-typed [Category] value
+                     * instead. This method is primarily for setting the field to an undocumented or
+                     * not yet supported value.
+                     */
+                    fun category(category: JsonField<Category>) = apply { this.category = category }
+
+                    /** Fields specific to the `pulse` network. */
+                    fun pulse(pulse: Pulse?) = pulse(JsonField.ofNullable(pulse))
+
+                    /**
+                     * Sets [Builder.pulse] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.pulse] with a well-typed [Pulse] value
+                     * instead. This method is primarily for setting the field to an undocumented or
+                     * not yet supported value.
+                     */
+                    fun pulse(pulse: JsonField<Pulse>) = apply { this.pulse = pulse }
+
+                    /** Fields specific to the `visa` network. */
+                    fun visa(visa: Visa?) = visa(JsonField.ofNullable(visa))
+
+                    /**
+                     * Sets [Builder.visa] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.visa] with a well-typed [Visa] value
+                     * instead. This method is primarily for setting the field to an undocumented or
+                     * not yet supported value.
+                     */
+                    fun visa(visa: JsonField<Visa>) = apply { this.visa = visa }
+
+                    fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                        this.additionalProperties.clear()
+                        putAllAdditionalProperties(additionalProperties)
+                    }
+
+                    fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                        additionalProperties.put(key, value)
+                    }
+
+                    fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                        apply {
+                            this.additionalProperties.putAll(additionalProperties)
+                        }
+
+                    fun removeAdditionalProperty(key: String) = apply {
+                        additionalProperties.remove(key)
+                    }
+
+                    fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                        keys.forEach(::removeAdditionalProperty)
+                    }
+
+                    /**
+                     * Returns an immutable instance of [NetworkDetails].
+                     *
+                     * Further updates to this [Builder] will not mutate the returned instance.
+                     *
+                     * The following fields are required:
+                     * ```kotlin
+                     * .category()
+                     * .pulse()
+                     * .visa()
+                     * ```
+                     *
+                     * @throws IllegalStateException if any required field is unset.
+                     */
+                    fun build(): NetworkDetails =
+                        NetworkDetails(
+                            checkRequired("category", category),
+                            checkRequired("pulse", pulse),
+                            checkRequired("visa", visa),
+                            additionalProperties.toMutableMap(),
+                        )
+                }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                 *   match its expected type.
+                 */
+                fun validate(): NetworkDetails = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    category().validate()
+                    pulse()?.validate()
+                    visa()?.validate()
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: IncreaseInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                internal fun validity(): Int =
+                    (category.asKnown()?.validity() ?: 0) +
+                        (pulse.asKnown()?.validity() ?: 0) +
+                        (visa.asKnown()?.validity() ?: 0)
+
+                /** The payment network used to process this card fuel confirmation. */
+                class Category
+                @JsonCreator
+                private constructor(private val value: JsonField<String>) : Enum {
+
+                    /**
+                     * Returns this class instance's raw value.
+                     *
+                     * This is usually only useful if this instance was deserialized from data that
+                     * doesn't match any known member, and you want to know that value. For example,
+                     * if the SDK is on an older version than the API, then the API may respond with
+                     * new members that the SDK is unaware of.
+                     */
+                    @com.fasterxml.jackson.annotation.JsonValue
+                    fun _value(): JsonField<String> = value
+
+                    companion object {
+
+                        /** Visa */
+                        val VISA = of("visa")
+
+                        /** Pulse */
+                        val PULSE = of("pulse")
+
+                        fun of(value: String) = Category(JsonField.of(value))
+                    }
+
+                    /** An enum containing [Category]'s known values. */
+                    enum class Known {
+                        /** Visa */
+                        VISA,
+                        /** Pulse */
+                        PULSE,
+                    }
+
+                    /**
+                     * An enum containing [Category]'s known values, as well as an [_UNKNOWN]
+                     * member.
+                     *
+                     * An instance of [Category] can contain an unknown value in a couple of cases:
+                     * - It was deserialized from data that doesn't match any known member. For
+                     *   example, if the SDK is on an older version than the API, then the API may
+                     *   respond with new members that the SDK is unaware of.
+                     * - It was constructed with an arbitrary value using the [of] method.
+                     */
+                    enum class Value {
+                        /** Visa */
+                        VISA,
+                        /** Pulse */
+                        PULSE,
+                        /**
+                         * An enum member indicating that [Category] was instantiated with an
+                         * unknown value.
+                         */
+                        _UNKNOWN,
+                    }
+
+                    /**
+                     * Returns an enum member corresponding to this class instance's value, or
+                     * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                     *
+                     * Use the [known] method instead if you're certain the value is always known or
+                     * if you want to throw for the unknown case.
+                     */
+                    fun value(): Value =
+                        when (this) {
+                            VISA -> Value.VISA
+                            PULSE -> Value.PULSE
+                            else -> Value._UNKNOWN
+                        }
+
+                    /**
+                     * Returns an enum member corresponding to this class instance's value.
+                     *
+                     * Use the [value] method instead if you're uncertain the value is always known
+                     * and don't want to throw for the unknown case.
+                     *
+                     * @throws IncreaseInvalidDataException if this class instance's value is a not
+                     *   a known member.
+                     */
+                    fun known(): Known =
+                        when (this) {
+                            VISA -> Known.VISA
+                            PULSE -> Known.PULSE
+                            else -> throw IncreaseInvalidDataException("Unknown Category: $value")
+                        }
+
+                    /**
+                     * Returns this class instance's primitive wire representation.
+                     *
+                     * This differs from the [toString] method because that method is primarily for
+                     * debugging and generally doesn't throw.
+                     *
+                     * @throws IncreaseInvalidDataException if this class instance's value does not
+                     *   have the expected primitive type.
+                     */
+                    fun asString(): String =
+                        _value().asString()
+                            ?: throw IncreaseInvalidDataException("Value is not a String")
+
+                    private var validated: Boolean = false
+
+                    /**
+                     * Validates that the types of all values in this object match their expected
+                     * types recursively.
+                     *
+                     * This method is _not_ forwards compatible with new types from the API for
+                     * existing fields.
+                     *
+                     * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                     *   match its expected type.
+                     */
+                    fun validate(): Category = apply {
+                        if (validated) {
+                            return@apply
+                        }
+
+                        known()
+                        validated = true
+                    }
+
+                    fun isValid(): Boolean =
+                        try {
+                            validate()
+                            true
+                        } catch (e: IncreaseInvalidDataException) {
+                            false
+                        }
+
+                    /**
+                     * Returns a score indicating how many valid values are contained in this object
+                     * recursively.
+                     *
+                     * Used for best match union deserialization.
+                     */
+                    internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                    override fun equals(other: Any?): Boolean {
+                        if (this === other) {
+                            return true
+                        }
+
+                        return other is Category && value == other.value
+                    }
+
+                    override fun hashCode() = value.hashCode()
+
+                    override fun toString() = value.toString()
+                }
+
+                /** Fields specific to the `pulse` network. */
+                class Pulse
+                @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                private constructor(
+                    private val additionalProperties: MutableMap<String, JsonValue>
+                ) {
+
+                    @JsonCreator private constructor() : this(mutableMapOf())
+
+                    @JsonAnySetter
+                    private fun putAdditionalProperty(key: String, value: JsonValue) {
+                        additionalProperties.put(key, value)
+                    }
+
+                    @JsonAnyGetter
+                    @ExcludeMissing
+                    fun _additionalProperties(): Map<String, JsonValue> =
+                        Collections.unmodifiableMap(additionalProperties)
+
+                    fun toBuilder() = Builder().from(this)
+
+                    companion object {
+
+                        /** Returns a mutable builder for constructing an instance of [Pulse]. */
+                        fun builder() = Builder()
+                    }
+
+                    /** A builder for [Pulse]. */
+                    class Builder internal constructor() {
+
+                        private var additionalProperties: MutableMap<String, JsonValue> =
+                            mutableMapOf()
+
+                        internal fun from(pulse: Pulse) = apply {
+                            additionalProperties = pulse.additionalProperties.toMutableMap()
+                        }
+
+                        fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                            apply {
+                                this.additionalProperties.clear()
+                                putAllAdditionalProperties(additionalProperties)
+                            }
+
+                        fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                            additionalProperties.put(key, value)
+                        }
+
+                        fun putAllAdditionalProperties(
+                            additionalProperties: Map<String, JsonValue>
+                        ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                        fun removeAdditionalProperty(key: String) = apply {
+                            additionalProperties.remove(key)
+                        }
+
+                        fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                            keys.forEach(::removeAdditionalProperty)
+                        }
+
+                        /**
+                         * Returns an immutable instance of [Pulse].
+                         *
+                         * Further updates to this [Builder] will not mutate the returned instance.
+                         */
+                        fun build(): Pulse = Pulse(additionalProperties.toMutableMap())
+                    }
+
+                    private var validated: Boolean = false
+
+                    /**
+                     * Validates that the types of all values in this object match their expected
+                     * types recursively.
+                     *
+                     * This method is _not_ forwards compatible with new types from the API for
+                     * existing fields.
+                     *
+                     * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                     *   match its expected type.
+                     */
+                    fun validate(): Pulse = apply {
+                        if (validated) {
+                            return@apply
+                        }
+
+                        validated = true
+                    }
+
+                    fun isValid(): Boolean =
+                        try {
+                            validate()
+                            true
+                        } catch (e: IncreaseInvalidDataException) {
+                            false
+                        }
+
+                    /**
+                     * Returns a score indicating how many valid values are contained in this object
+                     * recursively.
+                     *
+                     * Used for best match union deserialization.
+                     */
+                    internal fun validity(): Int = 0
+
+                    override fun equals(other: Any?): Boolean {
+                        if (this === other) {
+                            return true
+                        }
+
+                        return other is Pulse && additionalProperties == other.additionalProperties
+                    }
+
+                    private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+                    override fun hashCode(): Int = hashCode
+
+                    override fun toString() = "Pulse{additionalProperties=$additionalProperties}"
+                }
+
+                /** Fields specific to the `visa` network. */
+                class Visa
+                @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                private constructor(
+                    private val fleet: JsonField<Fleet>,
+                    private val additionalProperties: MutableMap<String, JsonValue>,
+                ) {
+
+                    @JsonCreator
+                    private constructor(
+                        @JsonProperty("fleet")
+                        @ExcludeMissing
+                        fleet: JsonField<Fleet> = JsonMissing.of()
+                    ) : this(fleet, mutableMapOf())
+
+                    /**
+                     * Fleet and fuel details reported by the merchant once fueling completed, such
+                     * as the quantity and type of fuel dispensed.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun fleet(): Fleet? = fleet.getNullable("fleet")
+
+                    /**
+                     * Returns the raw JSON value of [fleet].
+                     *
+                     * Unlike [fleet], this method doesn't throw if the JSON field has an unexpected
+                     * type.
+                     */
+                    @JsonProperty("fleet") @ExcludeMissing fun _fleet(): JsonField<Fleet> = fleet
+
+                    @JsonAnySetter
+                    private fun putAdditionalProperty(key: String, value: JsonValue) {
+                        additionalProperties.put(key, value)
+                    }
+
+                    @JsonAnyGetter
+                    @ExcludeMissing
+                    fun _additionalProperties(): Map<String, JsonValue> =
+                        Collections.unmodifiableMap(additionalProperties)
+
+                    fun toBuilder() = Builder().from(this)
+
+                    companion object {
+
+                        /**
+                         * Returns a mutable builder for constructing an instance of [Visa].
+                         *
+                         * The following fields are required:
+                         * ```kotlin
+                         * .fleet()
+                         * ```
+                         */
+                        fun builder() = Builder()
+                    }
+
+                    /** A builder for [Visa]. */
+                    class Builder internal constructor() {
+
+                        private var fleet: JsonField<Fleet>? = null
+                        private var additionalProperties: MutableMap<String, JsonValue> =
+                            mutableMapOf()
+
+                        internal fun from(visa: Visa) = apply {
+                            fleet = visa.fleet
+                            additionalProperties = visa.additionalProperties.toMutableMap()
+                        }
+
+                        /**
+                         * Fleet and fuel details reported by the merchant once fueling completed,
+                         * such as the quantity and type of fuel dispensed.
+                         */
+                        fun fleet(fleet: Fleet?) = fleet(JsonField.ofNullable(fleet))
+
+                        /**
+                         * Sets [Builder.fleet] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.fleet] with a well-typed [Fleet] value
+                         * instead. This method is primarily for setting the field to an
+                         * undocumented or not yet supported value.
+                         */
+                        fun fleet(fleet: JsonField<Fleet>) = apply { this.fleet = fleet }
+
+                        fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                            apply {
+                                this.additionalProperties.clear()
+                                putAllAdditionalProperties(additionalProperties)
+                            }
+
+                        fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                            additionalProperties.put(key, value)
+                        }
+
+                        fun putAllAdditionalProperties(
+                            additionalProperties: Map<String, JsonValue>
+                        ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                        fun removeAdditionalProperty(key: String) = apply {
+                            additionalProperties.remove(key)
+                        }
+
+                        fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                            keys.forEach(::removeAdditionalProperty)
+                        }
+
+                        /**
+                         * Returns an immutable instance of [Visa].
+                         *
+                         * Further updates to this [Builder] will not mutate the returned instance.
+                         *
+                         * The following fields are required:
+                         * ```kotlin
+                         * .fleet()
+                         * ```
+                         *
+                         * @throws IllegalStateException if any required field is unset.
+                         */
+                        fun build(): Visa =
+                            Visa(checkRequired("fleet", fleet), additionalProperties.toMutableMap())
+                    }
+
+                    private var validated: Boolean = false
+
+                    /**
+                     * Validates that the types of all values in this object match their expected
+                     * types recursively.
+                     *
+                     * This method is _not_ forwards compatible with new types from the API for
+                     * existing fields.
+                     *
+                     * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                     *   match its expected type.
+                     */
+                    fun validate(): Visa = apply {
+                        if (validated) {
+                            return@apply
+                        }
+
+                        fleet()?.validate()
+                        validated = true
+                    }
+
+                    fun isValid(): Boolean =
+                        try {
+                            validate()
+                            true
+                        } catch (e: IncreaseInvalidDataException) {
+                            false
+                        }
+
+                    /**
+                     * Returns a score indicating how many valid values are contained in this object
+                     * recursively.
+                     *
+                     * Used for best match union deserialization.
+                     */
+                    internal fun validity(): Int = (fleet.asKnown()?.validity() ?: 0)
+
+                    /**
+                     * Fleet and fuel details reported by the merchant once fueling completed, such
+                     * as the quantity and type of fuel dispensed.
+                     */
+                    class Fleet
+                    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                    private constructor(
+                        private val driverOrVehicleIdentifier: JsonField<String>,
+                        private val fuelQuantity: JsonField<String>,
+                        private val fuelType: JsonField<FuelType>,
+                        private val fuelUnitCostAmount: JsonField<Long>,
+                        private val fuelUnitCostCurrency: JsonField<String>,
+                        private val fuelUnitOfMeasure: JsonField<FuelUnitOfMeasure>,
+                        private val grossFuelPriceAmount: JsonField<Long>,
+                        private val grossFuelPriceCurrency: JsonField<String>,
+                        private val grossNonFuelPriceAmount: JsonField<Long>,
+                        private val grossNonFuelPriceCurrency: JsonField<String>,
+                        private val netNonFuelPriceAmount: JsonField<Long>,
+                        private val netNonFuelPriceCurrency: JsonField<String>,
+                        private val odometerReading: JsonField<Long>,
+                        private val purchaseType: JsonField<PurchaseType>,
+                        private val serviceType: JsonField<ServiceType>,
+                        private val additionalProperties: MutableMap<String, JsonValue>,
+                    ) {
+
+                        @JsonCreator
+                        private constructor(
+                            @JsonProperty("driver_or_vehicle_identifier")
+                            @ExcludeMissing
+                            driverOrVehicleIdentifier: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("fuel_quantity")
+                            @ExcludeMissing
+                            fuelQuantity: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("fuel_type")
+                            @ExcludeMissing
+                            fuelType: JsonField<FuelType> = JsonMissing.of(),
+                            @JsonProperty("fuel_unit_cost_amount")
+                            @ExcludeMissing
+                            fuelUnitCostAmount: JsonField<Long> = JsonMissing.of(),
+                            @JsonProperty("fuel_unit_cost_currency")
+                            @ExcludeMissing
+                            fuelUnitCostCurrency: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("fuel_unit_of_measure")
+                            @ExcludeMissing
+                            fuelUnitOfMeasure: JsonField<FuelUnitOfMeasure> = JsonMissing.of(),
+                            @JsonProperty("gross_fuel_price_amount")
+                            @ExcludeMissing
+                            grossFuelPriceAmount: JsonField<Long> = JsonMissing.of(),
+                            @JsonProperty("gross_fuel_price_currency")
+                            @ExcludeMissing
+                            grossFuelPriceCurrency: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("gross_non_fuel_price_amount")
+                            @ExcludeMissing
+                            grossNonFuelPriceAmount: JsonField<Long> = JsonMissing.of(),
+                            @JsonProperty("gross_non_fuel_price_currency")
+                            @ExcludeMissing
+                            grossNonFuelPriceCurrency: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("net_non_fuel_price_amount")
+                            @ExcludeMissing
+                            netNonFuelPriceAmount: JsonField<Long> = JsonMissing.of(),
+                            @JsonProperty("net_non_fuel_price_currency")
+                            @ExcludeMissing
+                            netNonFuelPriceCurrency: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("odometer_reading")
+                            @ExcludeMissing
+                            odometerReading: JsonField<Long> = JsonMissing.of(),
+                            @JsonProperty("purchase_type")
+                            @ExcludeMissing
+                            purchaseType: JsonField<PurchaseType> = JsonMissing.of(),
+                            @JsonProperty("service_type")
+                            @ExcludeMissing
+                            serviceType: JsonField<ServiceType> = JsonMissing.of(),
+                        ) : this(
+                            driverOrVehicleIdentifier,
+                            fuelQuantity,
+                            fuelType,
+                            fuelUnitCostAmount,
+                            fuelUnitCostCurrency,
+                            fuelUnitOfMeasure,
+                            grossFuelPriceAmount,
+                            grossFuelPriceCurrency,
+                            grossNonFuelPriceAmount,
+                            grossNonFuelPriceCurrency,
+                            netNonFuelPriceAmount,
+                            netNonFuelPriceCurrency,
+                            odometerReading,
+                            purchaseType,
+                            serviceType,
+                            mutableMapOf(),
+                        )
+
+                        /**
+                         * The driver or vehicle identifier entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun driverOrVehicleIdentifier(): String? =
+                            driverOrVehicleIdentifier.getNullable("driver_or_vehicle_identifier")
+
+                        /**
+                         * The quantity of fuel purchased, given as a string containing a decimal
+                         * number in the indicated unit of measure.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun fuelQuantity(): String? = fuelQuantity.getNullable("fuel_quantity")
+
+                        /**
+                         * The type of fuel purchased.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun fuelType(): FuelType? = fuelType.getNullable("fuel_type")
+
+                        /**
+                         * The cost per unit of fuel in minor units.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun fuelUnitCostAmount(): Long? =
+                            fuelUnitCostAmount.getNullable("fuel_unit_cost_amount")
+
+                        /**
+                         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel
+                         * unit cost.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun fuelUnitCostCurrency(): String? =
+                            fuelUnitCostCurrency.getNullable("fuel_unit_cost_currency")
+
+                        /**
+                         * The unit of measure for the fuel quantity.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun fuelUnitOfMeasure(): FuelUnitOfMeasure? =
+                            fuelUnitOfMeasure.getNullable("fuel_unit_of_measure")
+
+                        /**
+                         * The gross fuel price in minor units.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun grossFuelPriceAmount(): Long? =
+                            grossFuelPriceAmount.getNullable("gross_fuel_price_amount")
+
+                        /**
+                         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross
+                         * fuel price.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun grossFuelPriceCurrency(): String? =
+                            grossFuelPriceCurrency.getNullable("gross_fuel_price_currency")
+
+                        /**
+                         * The gross non-fuel price in minor units.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun grossNonFuelPriceAmount(): Long? =
+                            grossNonFuelPriceAmount.getNullable("gross_non_fuel_price_amount")
+
+                        /**
+                         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross
+                         * non-fuel price.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun grossNonFuelPriceCurrency(): String? =
+                            grossNonFuelPriceCurrency.getNullable("gross_non_fuel_price_currency")
+
+                        /**
+                         * The net non-fuel price in minor units.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun netNonFuelPriceAmount(): Long? =
+                            netNonFuelPriceAmount.getNullable("net_non_fuel_price_amount")
+
+                        /**
+                         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net
+                         * non-fuel price.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun netNonFuelPriceCurrency(): String? =
+                            netNonFuelPriceCurrency.getNullable("net_non_fuel_price_currency")
+
+                        /**
+                         * The odometer reading reported by the merchant.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun odometerReading(): Long? =
+                            odometerReading.getNullable("odometer_reading")
+
+                        /**
+                         * The type of fleet purchase.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun purchaseType(): PurchaseType? =
+                            purchaseType.getNullable("purchase_type")
+
+                        /**
+                         * The type of service provided.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun serviceType(): ServiceType? = serviceType.getNullable("service_type")
+
+                        /**
+                         * Returns the raw JSON value of [driverOrVehicleIdentifier].
+                         *
+                         * Unlike [driverOrVehicleIdentifier], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("driver_or_vehicle_identifier")
+                        @ExcludeMissing
+                        fun _driverOrVehicleIdentifier(): JsonField<String> =
+                            driverOrVehicleIdentifier
+
+                        /**
+                         * Returns the raw JSON value of [fuelQuantity].
+                         *
+                         * Unlike [fuelQuantity], this method doesn't throw if the JSON field has an
+                         * unexpected type.
+                         */
+                        @JsonProperty("fuel_quantity")
+                        @ExcludeMissing
+                        fun _fuelQuantity(): JsonField<String> = fuelQuantity
+
+                        /**
+                         * Returns the raw JSON value of [fuelType].
+                         *
+                         * Unlike [fuelType], this method doesn't throw if the JSON field has an
+                         * unexpected type.
+                         */
+                        @JsonProperty("fuel_type")
+                        @ExcludeMissing
+                        fun _fuelType(): JsonField<FuelType> = fuelType
+
+                        /**
+                         * Returns the raw JSON value of [fuelUnitCostAmount].
+                         *
+                         * Unlike [fuelUnitCostAmount], this method doesn't throw if the JSON field
+                         * has an unexpected type.
+                         */
+                        @JsonProperty("fuel_unit_cost_amount")
+                        @ExcludeMissing
+                        fun _fuelUnitCostAmount(): JsonField<Long> = fuelUnitCostAmount
+
+                        /**
+                         * Returns the raw JSON value of [fuelUnitCostCurrency].
+                         *
+                         * Unlike [fuelUnitCostCurrency], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("fuel_unit_cost_currency")
+                        @ExcludeMissing
+                        fun _fuelUnitCostCurrency(): JsonField<String> = fuelUnitCostCurrency
+
+                        /**
+                         * Returns the raw JSON value of [fuelUnitOfMeasure].
+                         *
+                         * Unlike [fuelUnitOfMeasure], this method doesn't throw if the JSON field
+                         * has an unexpected type.
+                         */
+                        @JsonProperty("fuel_unit_of_measure")
+                        @ExcludeMissing
+                        fun _fuelUnitOfMeasure(): JsonField<FuelUnitOfMeasure> = fuelUnitOfMeasure
+
+                        /**
+                         * Returns the raw JSON value of [grossFuelPriceAmount].
+                         *
+                         * Unlike [grossFuelPriceAmount], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("gross_fuel_price_amount")
+                        @ExcludeMissing
+                        fun _grossFuelPriceAmount(): JsonField<Long> = grossFuelPriceAmount
+
+                        /**
+                         * Returns the raw JSON value of [grossFuelPriceCurrency].
+                         *
+                         * Unlike [grossFuelPriceCurrency], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("gross_fuel_price_currency")
+                        @ExcludeMissing
+                        fun _grossFuelPriceCurrency(): JsonField<String> = grossFuelPriceCurrency
+
+                        /**
+                         * Returns the raw JSON value of [grossNonFuelPriceAmount].
+                         *
+                         * Unlike [grossNonFuelPriceAmount], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("gross_non_fuel_price_amount")
+                        @ExcludeMissing
+                        fun _grossNonFuelPriceAmount(): JsonField<Long> = grossNonFuelPriceAmount
+
+                        /**
+                         * Returns the raw JSON value of [grossNonFuelPriceCurrency].
+                         *
+                         * Unlike [grossNonFuelPriceCurrency], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("gross_non_fuel_price_currency")
+                        @ExcludeMissing
+                        fun _grossNonFuelPriceCurrency(): JsonField<String> =
+                            grossNonFuelPriceCurrency
+
+                        /**
+                         * Returns the raw JSON value of [netNonFuelPriceAmount].
+                         *
+                         * Unlike [netNonFuelPriceAmount], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("net_non_fuel_price_amount")
+                        @ExcludeMissing
+                        fun _netNonFuelPriceAmount(): JsonField<Long> = netNonFuelPriceAmount
+
+                        /**
+                         * Returns the raw JSON value of [netNonFuelPriceCurrency].
+                         *
+                         * Unlike [netNonFuelPriceCurrency], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("net_non_fuel_price_currency")
+                        @ExcludeMissing
+                        fun _netNonFuelPriceCurrency(): JsonField<String> = netNonFuelPriceCurrency
+
+                        /**
+                         * Returns the raw JSON value of [odometerReading].
+                         *
+                         * Unlike [odometerReading], this method doesn't throw if the JSON field has
+                         * an unexpected type.
+                         */
+                        @JsonProperty("odometer_reading")
+                        @ExcludeMissing
+                        fun _odometerReading(): JsonField<Long> = odometerReading
+
+                        /**
+                         * Returns the raw JSON value of [purchaseType].
+                         *
+                         * Unlike [purchaseType], this method doesn't throw if the JSON field has an
+                         * unexpected type.
+                         */
+                        @JsonProperty("purchase_type")
+                        @ExcludeMissing
+                        fun _purchaseType(): JsonField<PurchaseType> = purchaseType
+
+                        /**
+                         * Returns the raw JSON value of [serviceType].
+                         *
+                         * Unlike [serviceType], this method doesn't throw if the JSON field has an
+                         * unexpected type.
+                         */
+                        @JsonProperty("service_type")
+                        @ExcludeMissing
+                        fun _serviceType(): JsonField<ServiceType> = serviceType
+
+                        @JsonAnySetter
+                        private fun putAdditionalProperty(key: String, value: JsonValue) {
+                            additionalProperties.put(key, value)
+                        }
+
+                        @JsonAnyGetter
+                        @ExcludeMissing
+                        fun _additionalProperties(): Map<String, JsonValue> =
+                            Collections.unmodifiableMap(additionalProperties)
+
+                        fun toBuilder() = Builder().from(this)
+
+                        companion object {
+
+                            /**
+                             * Returns a mutable builder for constructing an instance of [Fleet].
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .fuelQuantity()
+                             * .fuelType()
+                             * .fuelUnitCostAmount()
+                             * .fuelUnitCostCurrency()
+                             * .fuelUnitOfMeasure()
+                             * .grossFuelPriceAmount()
+                             * .grossFuelPriceCurrency()
+                             * .grossNonFuelPriceAmount()
+                             * .grossNonFuelPriceCurrency()
+                             * .netNonFuelPriceAmount()
+                             * .netNonFuelPriceCurrency()
+                             * .odometerReading()
+                             * .purchaseType()
+                             * .serviceType()
+                             * ```
+                             */
+                            fun builder() = Builder()
+                        }
+
+                        /** A builder for [Fleet]. */
+                        class Builder internal constructor() {
+
+                            private var driverOrVehicleIdentifier: JsonField<String>? = null
+                            private var fuelQuantity: JsonField<String>? = null
+                            private var fuelType: JsonField<FuelType>? = null
+                            private var fuelUnitCostAmount: JsonField<Long>? = null
+                            private var fuelUnitCostCurrency: JsonField<String>? = null
+                            private var fuelUnitOfMeasure: JsonField<FuelUnitOfMeasure>? = null
+                            private var grossFuelPriceAmount: JsonField<Long>? = null
+                            private var grossFuelPriceCurrency: JsonField<String>? = null
+                            private var grossNonFuelPriceAmount: JsonField<Long>? = null
+                            private var grossNonFuelPriceCurrency: JsonField<String>? = null
+                            private var netNonFuelPriceAmount: JsonField<Long>? = null
+                            private var netNonFuelPriceCurrency: JsonField<String>? = null
+                            private var odometerReading: JsonField<Long>? = null
+                            private var purchaseType: JsonField<PurchaseType>? = null
+                            private var serviceType: JsonField<ServiceType>? = null
+                            private var additionalProperties: MutableMap<String, JsonValue> =
+                                mutableMapOf()
+
+                            internal fun from(fleet: Fleet) = apply {
+                                driverOrVehicleIdentifier = fleet.driverOrVehicleIdentifier
+                                fuelQuantity = fleet.fuelQuantity
+                                fuelType = fleet.fuelType
+                                fuelUnitCostAmount = fleet.fuelUnitCostAmount
+                                fuelUnitCostCurrency = fleet.fuelUnitCostCurrency
+                                fuelUnitOfMeasure = fleet.fuelUnitOfMeasure
+                                grossFuelPriceAmount = fleet.grossFuelPriceAmount
+                                grossFuelPriceCurrency = fleet.grossFuelPriceCurrency
+                                grossNonFuelPriceAmount = fleet.grossNonFuelPriceAmount
+                                grossNonFuelPriceCurrency = fleet.grossNonFuelPriceCurrency
+                                netNonFuelPriceAmount = fleet.netNonFuelPriceAmount
+                                netNonFuelPriceCurrency = fleet.netNonFuelPriceCurrency
+                                odometerReading = fleet.odometerReading
+                                purchaseType = fleet.purchaseType
+                                serviceType = fleet.serviceType
+                                additionalProperties = fleet.additionalProperties.toMutableMap()
+                            }
+
+                            /** The driver or vehicle identifier entered at the terminal. */
+                            fun driverOrVehicleIdentifier(driverOrVehicleIdentifier: String?) =
+                                driverOrVehicleIdentifier(
+                                    JsonField.ofNullable(driverOrVehicleIdentifier)
+                                )
+
+                            /**
+                             * Sets [Builder.driverOrVehicleIdentifier] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.driverOrVehicleIdentifier] with a
+                             * well-typed [String] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun driverOrVehicleIdentifier(
+                                driverOrVehicleIdentifier: JsonField<String>
+                            ) = apply { this.driverOrVehicleIdentifier = driverOrVehicleIdentifier }
+
+                            /**
+                             * The quantity of fuel purchased, given as a string containing a
+                             * decimal number in the indicated unit of measure.
+                             */
+                            fun fuelQuantity(fuelQuantity: String?) =
+                                fuelQuantity(JsonField.ofNullable(fuelQuantity))
+
+                            /**
+                             * Sets [Builder.fuelQuantity] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.fuelQuantity] with a well-typed
+                             * [String] value instead. This method is primarily for setting the
+                             * field to an undocumented or not yet supported value.
+                             */
+                            fun fuelQuantity(fuelQuantity: JsonField<String>) = apply {
+                                this.fuelQuantity = fuelQuantity
+                            }
+
+                            /** The type of fuel purchased. */
+                            fun fuelType(fuelType: FuelType?) =
+                                fuelType(JsonField.ofNullable(fuelType))
+
+                            /**
+                             * Sets [Builder.fuelType] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.fuelType] with a well-typed
+                             * [FuelType] value instead. This method is primarily for setting the
+                             * field to an undocumented or not yet supported value.
+                             */
+                            fun fuelType(fuelType: JsonField<FuelType>) = apply {
+                                this.fuelType = fuelType
+                            }
+
+                            /** The cost per unit of fuel in minor units. */
+                            fun fuelUnitCostAmount(fuelUnitCostAmount: Long?) =
+                                fuelUnitCostAmount(JsonField.ofNullable(fuelUnitCostAmount))
+
+                            /**
+                             * Alias for [Builder.fuelUnitCostAmount].
+                             *
+                             * This unboxed primitive overload exists for backwards compatibility.
+                             */
+                            fun fuelUnitCostAmount(fuelUnitCostAmount: Long) =
+                                fuelUnitCostAmount(fuelUnitCostAmount as Long?)
+
+                            /**
+                             * Sets [Builder.fuelUnitCostAmount] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.fuelUnitCostAmount] with a
+                             * well-typed [Long] value instead. This method is primarily for setting
+                             * the field to an undocumented or not yet supported value.
+                             */
+                            fun fuelUnitCostAmount(fuelUnitCostAmount: JsonField<Long>) = apply {
+                                this.fuelUnitCostAmount = fuelUnitCostAmount
+                            }
+
+                            /**
+                             * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
+                             * fuel unit cost.
+                             */
+                            fun fuelUnitCostCurrency(fuelUnitCostCurrency: String?) =
+                                fuelUnitCostCurrency(JsonField.ofNullable(fuelUnitCostCurrency))
+
+                            /**
+                             * Sets [Builder.fuelUnitCostCurrency] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.fuelUnitCostCurrency] with a
+                             * well-typed [String] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun fuelUnitCostCurrency(fuelUnitCostCurrency: JsonField<String>) =
+                                apply {
+                                    this.fuelUnitCostCurrency = fuelUnitCostCurrency
+                                }
+
+                            /** The unit of measure for the fuel quantity. */
+                            fun fuelUnitOfMeasure(fuelUnitOfMeasure: FuelUnitOfMeasure?) =
+                                fuelUnitOfMeasure(JsonField.ofNullable(fuelUnitOfMeasure))
+
+                            /**
+                             * Sets [Builder.fuelUnitOfMeasure] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.fuelUnitOfMeasure] with a well-typed
+                             * [FuelUnitOfMeasure] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun fuelUnitOfMeasure(fuelUnitOfMeasure: JsonField<FuelUnitOfMeasure>) =
+                                apply {
+                                    this.fuelUnitOfMeasure = fuelUnitOfMeasure
+                                }
+
+                            /** The gross fuel price in minor units. */
+                            fun grossFuelPriceAmount(grossFuelPriceAmount: Long?) =
+                                grossFuelPriceAmount(JsonField.ofNullable(grossFuelPriceAmount))
+
+                            /**
+                             * Alias for [Builder.grossFuelPriceAmount].
+                             *
+                             * This unboxed primitive overload exists for backwards compatibility.
+                             */
+                            fun grossFuelPriceAmount(grossFuelPriceAmount: Long) =
+                                grossFuelPriceAmount(grossFuelPriceAmount as Long?)
+
+                            /**
+                             * Sets [Builder.grossFuelPriceAmount] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.grossFuelPriceAmount] with a
+                             * well-typed [Long] value instead. This method is primarily for setting
+                             * the field to an undocumented or not yet supported value.
+                             */
+                            fun grossFuelPriceAmount(grossFuelPriceAmount: JsonField<Long>) =
+                                apply {
+                                    this.grossFuelPriceAmount = grossFuelPriceAmount
+                                }
+
+                            /**
+                             * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
+                             * gross fuel price.
+                             */
+                            fun grossFuelPriceCurrency(grossFuelPriceCurrency: String?) =
+                                grossFuelPriceCurrency(JsonField.ofNullable(grossFuelPriceCurrency))
+
+                            /**
+                             * Sets [Builder.grossFuelPriceCurrency] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.grossFuelPriceCurrency] with a
+                             * well-typed [String] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun grossFuelPriceCurrency(grossFuelPriceCurrency: JsonField<String>) =
+                                apply {
+                                    this.grossFuelPriceCurrency = grossFuelPriceCurrency
+                                }
+
+                            /** The gross non-fuel price in minor units. */
+                            fun grossNonFuelPriceAmount(grossNonFuelPriceAmount: Long?) =
+                                grossNonFuelPriceAmount(
+                                    JsonField.ofNullable(grossNonFuelPriceAmount)
+                                )
+
+                            /**
+                             * Alias for [Builder.grossNonFuelPriceAmount].
+                             *
+                             * This unboxed primitive overload exists for backwards compatibility.
+                             */
+                            fun grossNonFuelPriceAmount(grossNonFuelPriceAmount: Long) =
+                                grossNonFuelPriceAmount(grossNonFuelPriceAmount as Long?)
+
+                            /**
+                             * Sets [Builder.grossNonFuelPriceAmount] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.grossNonFuelPriceAmount] with a
+                             * well-typed [Long] value instead. This method is primarily for setting
+                             * the field to an undocumented or not yet supported value.
+                             */
+                            fun grossNonFuelPriceAmount(grossNonFuelPriceAmount: JsonField<Long>) =
+                                apply {
+                                    this.grossNonFuelPriceAmount = grossNonFuelPriceAmount
+                                }
+
+                            /**
+                             * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
+                             * gross non-fuel price.
+                             */
+                            fun grossNonFuelPriceCurrency(grossNonFuelPriceCurrency: String?) =
+                                grossNonFuelPriceCurrency(
+                                    JsonField.ofNullable(grossNonFuelPriceCurrency)
+                                )
+
+                            /**
+                             * Sets [Builder.grossNonFuelPriceCurrency] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.grossNonFuelPriceCurrency] with a
+                             * well-typed [String] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun grossNonFuelPriceCurrency(
+                                grossNonFuelPriceCurrency: JsonField<String>
+                            ) = apply { this.grossNonFuelPriceCurrency = grossNonFuelPriceCurrency }
+
+                            /** The net non-fuel price in minor units. */
+                            fun netNonFuelPriceAmount(netNonFuelPriceAmount: Long?) =
+                                netNonFuelPriceAmount(JsonField.ofNullable(netNonFuelPriceAmount))
+
+                            /**
+                             * Alias for [Builder.netNonFuelPriceAmount].
+                             *
+                             * This unboxed primitive overload exists for backwards compatibility.
+                             */
+                            fun netNonFuelPriceAmount(netNonFuelPriceAmount: Long) =
+                                netNonFuelPriceAmount(netNonFuelPriceAmount as Long?)
+
+                            /**
+                             * Sets [Builder.netNonFuelPriceAmount] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.netNonFuelPriceAmount] with a
+                             * well-typed [Long] value instead. This method is primarily for setting
+                             * the field to an undocumented or not yet supported value.
+                             */
+                            fun netNonFuelPriceAmount(netNonFuelPriceAmount: JsonField<Long>) =
+                                apply {
+                                    this.netNonFuelPriceAmount = netNonFuelPriceAmount
+                                }
+
+                            /**
+                             * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
+                             * net non-fuel price.
+                             */
+                            fun netNonFuelPriceCurrency(netNonFuelPriceCurrency: String?) =
+                                netNonFuelPriceCurrency(
+                                    JsonField.ofNullable(netNonFuelPriceCurrency)
+                                )
+
+                            /**
+                             * Sets [Builder.netNonFuelPriceCurrency] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.netNonFuelPriceCurrency] with a
+                             * well-typed [String] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun netNonFuelPriceCurrency(
+                                netNonFuelPriceCurrency: JsonField<String>
+                            ) = apply { this.netNonFuelPriceCurrency = netNonFuelPriceCurrency }
+
+                            /** The odometer reading reported by the merchant. */
+                            fun odometerReading(odometerReading: Long?) =
+                                odometerReading(JsonField.ofNullable(odometerReading))
+
+                            /**
+                             * Alias for [Builder.odometerReading].
+                             *
+                             * This unboxed primitive overload exists for backwards compatibility.
+                             */
+                            fun odometerReading(odometerReading: Long) =
+                                odometerReading(odometerReading as Long?)
+
+                            /**
+                             * Sets [Builder.odometerReading] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.odometerReading] with a well-typed
+                             * [Long] value instead. This method is primarily for setting the field
+                             * to an undocumented or not yet supported value.
+                             */
+                            fun odometerReading(odometerReading: JsonField<Long>) = apply {
+                                this.odometerReading = odometerReading
+                            }
+
+                            /** The type of fleet purchase. */
+                            fun purchaseType(purchaseType: PurchaseType?) =
+                                purchaseType(JsonField.ofNullable(purchaseType))
+
+                            /**
+                             * Sets [Builder.purchaseType] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.purchaseType] with a well-typed
+                             * [PurchaseType] value instead. This method is primarily for setting
+                             * the field to an undocumented or not yet supported value.
+                             */
+                            fun purchaseType(purchaseType: JsonField<PurchaseType>) = apply {
+                                this.purchaseType = purchaseType
+                            }
+
+                            /** The type of service provided. */
+                            fun serviceType(serviceType: ServiceType?) =
+                                serviceType(JsonField.ofNullable(serviceType))
+
+                            /**
+                             * Sets [Builder.serviceType] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.serviceType] with a well-typed
+                             * [ServiceType] value instead. This method is primarily for setting the
+                             * field to an undocumented or not yet supported value.
+                             */
+                            fun serviceType(serviceType: JsonField<ServiceType>) = apply {
+                                this.serviceType = serviceType
+                            }
+
+                            fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                                apply {
+                                    this.additionalProperties.clear()
+                                    putAllAdditionalProperties(additionalProperties)
+                                }
+
+                            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                                additionalProperties.put(key, value)
+                            }
+
+                            fun putAllAdditionalProperties(
+                                additionalProperties: Map<String, JsonValue>
+                            ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                            fun removeAdditionalProperty(key: String) = apply {
+                                additionalProperties.remove(key)
+                            }
+
+                            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                                keys.forEach(::removeAdditionalProperty)
+                            }
+
+                            /**
+                             * Returns an immutable instance of [Fleet].
+                             *
+                             * Further updates to this [Builder] will not mutate the returned
+                             * instance.
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .fuelQuantity()
+                             * .fuelType()
+                             * .fuelUnitCostAmount()
+                             * .fuelUnitCostCurrency()
+                             * .fuelUnitOfMeasure()
+                             * .grossFuelPriceAmount()
+                             * .grossFuelPriceCurrency()
+                             * .grossNonFuelPriceAmount()
+                             * .grossNonFuelPriceCurrency()
+                             * .netNonFuelPriceAmount()
+                             * .netNonFuelPriceCurrency()
+                             * .odometerReading()
+                             * .purchaseType()
+                             * .serviceType()
+                             * ```
+                             *
+                             * @throws IllegalStateException if any required field is unset.
+                             */
+                            fun build(): Fleet =
+                                Fleet(
+                                    checkRequired(
+                                        "driverOrVehicleIdentifier",
+                                        driverOrVehicleIdentifier,
+                                    ),
+                                    checkRequired("fuelQuantity", fuelQuantity),
+                                    checkRequired("fuelType", fuelType),
+                                    checkRequired("fuelUnitCostAmount", fuelUnitCostAmount),
+                                    checkRequired("fuelUnitCostCurrency", fuelUnitCostCurrency),
+                                    checkRequired("fuelUnitOfMeasure", fuelUnitOfMeasure),
+                                    checkRequired("grossFuelPriceAmount", grossFuelPriceAmount),
+                                    checkRequired("grossFuelPriceCurrency", grossFuelPriceCurrency),
+                                    checkRequired(
+                                        "grossNonFuelPriceAmount",
+                                        grossNonFuelPriceAmount,
+                                    ),
+                                    checkRequired(
+                                        "grossNonFuelPriceCurrency",
+                                        grossNonFuelPriceCurrency,
+                                    ),
+                                    checkRequired("netNonFuelPriceAmount", netNonFuelPriceAmount),
+                                    checkRequired(
+                                        "netNonFuelPriceCurrency",
+                                        netNonFuelPriceCurrency,
+                                    ),
+                                    checkRequired("odometerReading", odometerReading),
+                                    checkRequired("purchaseType", purchaseType),
+                                    checkRequired("serviceType", serviceType),
+                                    additionalProperties.toMutableMap(),
+                                )
+                        }
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws IncreaseInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): Fleet = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            driverOrVehicleIdentifier()
+                            fuelQuantity()
+                            fuelType()?.validate()
+                            fuelUnitCostAmount()
+                            fuelUnitCostCurrency()
+                            fuelUnitOfMeasure()?.validate()
+                            grossFuelPriceAmount()
+                            grossFuelPriceCurrency()
+                            grossNonFuelPriceAmount()
+                            grossNonFuelPriceCurrency()
+                            netNonFuelPriceAmount()
+                            netNonFuelPriceCurrency()
+                            odometerReading()
+                            purchaseType()?.validate()
+                            serviceType()?.validate()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: IncreaseInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        internal fun validity(): Int =
+                            (if (driverOrVehicleIdentifier.asKnown() == null) 0 else 1) +
+                                (if (fuelQuantity.asKnown() == null) 0 else 1) +
+                                (fuelType.asKnown()?.validity() ?: 0) +
+                                (if (fuelUnitCostAmount.asKnown() == null) 0 else 1) +
+                                (if (fuelUnitCostCurrency.asKnown() == null) 0 else 1) +
+                                (fuelUnitOfMeasure.asKnown()?.validity() ?: 0) +
+                                (if (grossFuelPriceAmount.asKnown() == null) 0 else 1) +
+                                (if (grossFuelPriceCurrency.asKnown() == null) 0 else 1) +
+                                (if (grossNonFuelPriceAmount.asKnown() == null) 0 else 1) +
+                                (if (grossNonFuelPriceCurrency.asKnown() == null) 0 else 1) +
+                                (if (netNonFuelPriceAmount.asKnown() == null) 0 else 1) +
+                                (if (netNonFuelPriceCurrency.asKnown() == null) 0 else 1) +
+                                (if (odometerReading.asKnown() == null) 0 else 1) +
+                                (purchaseType.asKnown()?.validity() ?: 0) +
+                                (serviceType.asKnown()?.validity() ?: 0)
+
+                        /** The type of fuel purchased. */
+                        class FuelType
+                        @JsonCreator
+                        private constructor(private val value: JsonField<String>) : Enum {
+
+                            /**
+                             * Returns this class instance's raw value.
+                             *
+                             * This is usually only useful if this instance was deserialized from
+                             * data that doesn't match any known member, and you want to know that
+                             * value. For example, if the SDK is on an older version than the API,
+                             * then the API may respond with new members that the SDK is unaware of.
+                             */
+                            @com.fasterxml.jackson.annotation.JsonValue
+                            fun _value(): JsonField<String> = value
+
+                            companion object {
+
+                                /** Regular */
+                                val REGULAR = of("regular")
+
+                                /** Mid or plus */
+                                val MID_OR_PLUS = of("mid_or_plus")
+
+                                /** Premium or super */
+                                val PREMIUM_OR_SUPER = of("premium_or_super")
+
+                                /** Mid or plus 2 */
+                                val MID_OR_PLUS_2 = of("mid_or_plus_2")
+
+                                /** Premium or super 2 */
+                                val PREMIUM_OR_SUPER_2 = of("premium_or_super_2")
+
+                                /** Regular ethanol 5% blend outside the United States */
+                                val REGULAR_ETHANOL_5_BLEND_NON_US =
+                                    of("regular_ethanol_5_blend_non_us")
+
+                                /** Mid or plus ethanol 5% blend outside the United States */
+                                val MID_OR_PLUS_ETHANOL_5_BLEND_NON_US =
+                                    of("mid_or_plus_ethanol_5_blend_non_us")
+
+                                /** Premium or super ethanol 5% blend outside the United States */
+                                val PREMIUM_OR_SUPER_ETHANOL_5_BLEND_NON_US =
+                                    of("premium_or_super_ethanol_5_blend_non_us")
+
+                                /** Ethanol 7.7% blend */
+                                val ETHANOL_7_7_BLEND = of("ethanol_7_7_blend")
+
+                                /** Mid or plus 2 ethanol 5% blend outside the United States */
+                                val MID_OR_PLUS_2_ETHANOL_5_BLEND_NON_US =
+                                    of("mid_or_plus_2_ethanol_5_blend_non_us")
+
+                                /** Green gasoline regular */
+                                val GREEN_GASOLINE_REGULAR = of("green_gasoline_regular")
+
+                                /** Green gasoline mid or plus */
+                                val GREEN_GASOLINE_MID_OR_PLUS = of("green_gasoline_mid_or_plus")
+
+                                /** Green gasoline premium or super */
+                                val GREEN_GASOLINE_PREMIUM_OR_SUPER =
+                                    of("green_gasoline_premium_or_super")
+
+                                /** Regular diesel 2 */
+                                val REGULAR_DIESEL_2 = of("regular_diesel_2")
+
+                                /** Premium diesel 2 */
+                                val PREMIUM_DIESEL_2 = of("premium_diesel_2")
+
+                                /** Regular diesel 1 */
+                                val REGULAR_DIESEL_1 = of("regular_diesel_1")
+
+                                /** Compressed natural gas */
+                                val COMPRESSED_NATURAL_GAS = of("compressed_natural_gas")
+
+                                /** Liquid propane gas */
+                                val LIQUID_PROPANE_GAS = of("liquid_propane_gas")
+
+                                /** Liquid natural gas */
+                                val LIQUID_NATURAL_GAS = of("liquid_natural_gas")
+
+                                /** E85 */
+                                val E85 = of("e85")
+
+                                /** Regular reformulated */
+                                val REGULAR_REFORMULATED = of("regular_reformulated")
+
+                                /** Mid or plus reformulated */
+                                val MID_OR_PLUS_REFORMULATED = of("mid_or_plus_reformulated")
+
+                                /** Premium or super reformulated */
+                                val PREMIUM_OR_SUPER_REFORMULATED =
+                                    of("premium_or_super_reformulated")
+
+                                /** Mid or plus 2 reformulated */
+                                val MID_OR_PLUS_2_REFORMULATED = of("mid_or_plus_2_reformulated")
+
+                                /** Premium or super 2 reformulated */
+                                val PREMIUM_OR_SUPER_2_REFORMULATED =
+                                    of("premium_or_super_2_reformulated")
+
+                                /** Diesel off-road 1/2 non-taxable */
+                                val DIESEL_OFF_ROAD_1_2_NON_TAXABLE =
+                                    of("diesel_off_road_1_2_non_taxable")
+
+                                /** Diesel off-road non-taxable */
+                                val DIESEL_OFF_ROAD_NON_TAXABLE = of("diesel_off_road_non_taxable")
+
+                                /** Biodiesel blend off-road non-taxable */
+                                val BIODIESEL_BLEND_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_off_road_non_taxable")
+
+                                /** Racing fuel */
+                                val RACING_FUEL = of("racing_fuel")
+
+                                /** Mid or plus 2 ethanol 10% blend */
+                                val MID_OR_PLUS_2_ETHANOL_10_BLEND =
+                                    of("mid_or_plus_2_ethanol_10_blend")
+
+                                /** Premium or super 2 ethanol 10% blend */
+                                val PREMIUM_OR_SUPER_2_ETHANOL_10_BLEND =
+                                    of("premium_or_super_2_ethanol_10_blend")
+
+                                /** Mid or plus ethanol 2–15% blend */
+                                val MID_OR_PLUS_ETHANOL_2_15_BLEND =
+                                    of("mid_or_plus_ethanol_2_15_blend")
+
+                                /** Premium or super ethanol 2–15% blend */
+                                val PREMIUM_OR_SUPER_ETHANOL_2_15_BLEND =
+                                    of("premium_or_super_ethanol_2_15_blend")
+
+                                /** Premium or super 2 ethanol 5% blend outside the United States */
+                                val PREMIUM_OR_SUPER_2_ETHANOL_5_BLEND_NON_US =
+                                    of("premium_or_super_2_ethanol_5_blend_non_us")
+
+                                /** Regular ethanol 10% blend */
+                                val REGULAR_ETHANOL_10_BLEND = of("regular_ethanol_10_blend")
+
+                                /** Mid or plus ethanol 10% blend */
+                                val MID_OR_PLUS_ETHANOL_10_BLEND =
+                                    of("mid_or_plus_ethanol_10_blend")
+
+                                /** Premium or super ethanol 10% blend */
+                                val PREMIUM_OR_SUPER_ETHANOL_10_BLEND =
+                                    of("premium_or_super_ethanol_10_blend")
+
+                                /** B2 diesel blend 2% biodiesel */
+                                val B2_DIESEL_BLEND_2_BIODIESEL = of("b2_diesel_blend_2_biodiesel")
+
+                                /** B5 diesel blend 5% biodiesel */
+                                val B5_DIESEL_BLEND_5_BIODIESEL = of("b5_diesel_blend_5_biodiesel")
+
+                                /** B10 diesel blend 10% biodiesel */
+                                val B10_DIESEL_BLEND_10_BIODIESEL =
+                                    of("b10_diesel_blend_10_biodiesel")
+
+                                /** B11 diesel blend 11% biodiesel */
+                                val B11_DIESEL_BLEND_11_BIODIESEL =
+                                    of("b11_diesel_blend_11_biodiesel")
+
+                                /** B15 diesel blend 15% biodiesel */
+                                val B15_DIESEL_BLEND_15_BIODIESEL =
+                                    of("b15_diesel_blend_15_biodiesel")
+
+                                /** B20 diesel blend 20% biodiesel */
+                                val B20_DIESEL_BLEND_20_BIODIESEL =
+                                    of("b20_diesel_blend_20_biodiesel")
+
+                                /** B100 diesel blend 100% biodiesel */
+                                val B100_DIESEL_BLEND_100_BIODIESEL =
+                                    of("b100_diesel_blend_100_biodiesel")
+
+                                /** B1 diesel blend 1% biodiesel */
+                                val B1_DIESEL_BLEND_1_BIODIESEL = of("b1_diesel_blend_1_biodiesel")
+
+                                /** Additized diesel 2 */
+                                val ADDITIZED_DIESEL_2 = of("additized_diesel_2")
+
+                                /** Additized diesel 3 */
+                                val ADDITIZED_DIESEL_3 = of("additized_diesel_3")
+
+                                /** B7 diesel blend 7% biodiesel outside the United States */
+                                val B7_DIESEL_BLEND_7_BIODIESEL_NON_US =
+                                    of("b7_diesel_blend_7_biodiesel_non_us")
+
+                                /**
+                                 * B7 premium diesel blend 7% biodiesel outside the United States
+                                 */
+                                val B7_PREMIUM_DIESEL_BLEND_7_BIODIESEL_NON_US =
+                                    of("b7_premium_diesel_blend_7_biodiesel_non_us")
+
+                                /** Renewable diesel R95 or greater */
+                                val RENEWABLE_DIESEL_R95_OR_GREATER =
+                                    of("renewable_diesel_r95_or_greater")
+
+                                /** Renewable diesel biodiesel 6% to 20% */
+                                val RENEWABLE_DIESEL_BIODIESEL_6_TO_20 =
+                                    of("renewable_diesel_biodiesel_6_to_20")
+
+                                /** Diesel exhaust fluid pump */
+                                val DIESEL_EXHAUST_FLUID_PUMP = of("diesel_exhaust_fluid_pump")
+
+                                /** Premium diesel 1 */
+                                val PREMIUM_DIESEL_1 = of("premium_diesel_1")
+
+                                /** Regular ethanol 15% blend */
+                                val REGULAR_ETHANOL_15_BLEND = of("regular_ethanol_15_blend")
+
+                                /** Mid or plus ethanol 15% blend */
+                                val MID_OR_PLUS_ETHANOL_15_BLEND =
+                                    of("mid_or_plus_ethanol_15_blend")
+
+                                /** Premium or super ethanol 15% blend */
+                                val PREMIUM_OR_SUPER_ETHANOL_15_BLEND =
+                                    of("premium_or_super_ethanol_15_blend")
+
+                                /** Premium diesel blend less than 20% biodiesel */
+                                val PREMIUM_DIESEL_BLEND_LESS_THAN_20_BIODIESEL =
+                                    of("premium_diesel_blend_less_than_20_biodiesel")
+
+                                /** Premium diesel blend 20% or more biodiesel */
+                                val PREMIUM_DIESEL_BLEND_20_OR_MORE_BIODIESEL =
+                                    of("premium_diesel_blend_20_or_more_biodiesel")
+
+                                /** B75 diesel blend 75% biodiesel */
+                                val B75_DIESEL_BLEND_75_BIODIESEL =
+                                    of("b75_diesel_blend_75_biodiesel")
+
+                                /** B99 diesel blend 99% biodiesel */
+                                val B99_DIESEL_BLEND_99_BIODIESEL =
+                                    of("b99_diesel_blend_99_biodiesel")
+
+                                /** Reserved for preauthorization use only */
+                                val RESERVED_FOR_PREAUTHORIZATION_USE_ONLY =
+                                    of("reserved_for_preauthorization_use_only")
+
+                                /** Undefined fuel reserved for proprietary use */
+                                val UNDEFINED_FUEL_RESERVED_FOR_PROPRIETARY_USE =
+                                    of("undefined_fuel_reserved_for_proprietary_use")
+
+                                /** Miscellaneous fuel */
+                                val MISCELLANEOUS_FUEL = of("miscellaneous_fuel")
+
+                                /** Jet fuel */
+                                val JET_FUEL = of("jet_fuel")
+
+                                /** Aviation fuel regular */
+                                val AVIATION_FUEL_REGULAR = of("aviation_fuel_regular")
+
+                                /** Aviation fuel premium */
+                                val AVIATION_FUEL_PREMIUM = of("aviation_fuel_premium")
+
+                                /** Aviation fuel JP8 */
+                                val AVIATION_FUEL_JP8 = of("aviation_fuel_jp8")
+
+                                /** Aviation fuel 4 */
+                                val AVIATION_FUEL_4 = of("aviation_fuel_4")
+
+                                /** Aviation fuel 5 */
+                                val AVIATION_FUEL_5 = of("aviation_fuel_5")
+
+                                /** Biojet diesel */
+                                val BIOJET_DIESEL = of("biojet_diesel")
+
+                                /** Aviation biofuel gasoline */
+                                val AVIATION_BIOFUEL_GASOLINE = of("aviation_biofuel_gasoline")
+
+                                /** Undefined aviation fuel reserved for proprietary use */
+                                val UNDEFINED_AVIATION_FUEL_RESERVED_FOR_PROPRIETARY_USE =
+                                    of("undefined_aviation_fuel_reserved_for_proprietary_use")
+
+                                /** Miscellaneous aviation fuel */
+                                val MISCELLANEOUS_AVIATION_FUEL = of("miscellaneous_aviation_fuel")
+
+                                /** Marine fuel 1 */
+                                val MARINE_FUEL_1 = of("marine_fuel_1")
+
+                                /** Marine fuel 2 */
+                                val MARINE_FUEL_2 = of("marine_fuel_2")
+
+                                /** Marine fuel 3 */
+                                val MARINE_FUEL_3 = of("marine_fuel_3")
+
+                                /** Marine fuel 4 */
+                                val MARINE_FUEL_4 = of("marine_fuel_4")
+
+                                /** Marine fuel 5 */
+                                val MARINE_FUEL_5 = of("marine_fuel_5")
+
+                                /** Marine other */
+                                val MARINE_OTHER = of("marine_other")
+
+                                /** Marine diesel */
+                                val MARINE_DIESEL = of("marine_diesel")
+
+                                /** Miscellaneous marine fuel */
+                                val MISCELLANEOUS_MARINE_FUEL = of("miscellaneous_marine_fuel")
+
+                                /** Kerosene low sulfur */
+                                val KEROSENE_LOW_SULFUR = of("kerosene_low_sulfur")
+
+                                /** White gas */
+                                val WHITE_GAS = of("white_gas")
+
+                                /** Heating oil */
+                                val HEATING_OIL = of("heating_oil")
+
+                                /** Other fuel non-taxable */
+                                val OTHER_FUEL_NON_TAXABLE = of("other_fuel_non_taxable")
+
+                                /** Kerosene ultra low sulfur */
+                                val KEROSENE_ULTRA_LOW_SULFUR = of("kerosene_ultra_low_sulfur")
+
+                                /** Kerosene low sulfur non-taxable */
+                                val KEROSENE_LOW_SULFUR_NON_TAXABLE =
+                                    of("kerosene_low_sulfur_non_taxable")
+
+                                /** Kerosene ultra low sulfur non-taxable */
+                                val KEROSENE_ULTRA_LOW_SULFUR_NON_TAXABLE =
+                                    of("kerosene_ultra_low_sulfur_non_taxable")
+
+                                /** Electric vehicle charging level 1 110 volt */
+                                val ELECTRIC_VEHICLE_CHARGING_LEVEL_1_110_VOLT =
+                                    of("electric_vehicle_charging_level_1_110_volt")
+
+                                /** Electric vehicle charging level 2 240 volt */
+                                val ELECTRIC_VEHICLE_CHARGING_LEVEL_2_240_VOLT =
+                                    of("electric_vehicle_charging_level_2_240_volt")
+
+                                /** Electric vehicle charging level 3 480 volt */
+                                val ELECTRIC_VEHICLE_CHARGING_LEVEL_3_480_VOLT =
+                                    of("electric_vehicle_charging_level_3_480_volt")
+
+                                /** Biodiesel blend 2% off-road non-taxable */
+                                val BIODIESEL_BLEND_2_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_2_off_road_non_taxable")
+
+                                /** Biodiesel blend 5% off-road non-taxable */
+                                val BIODIESEL_BLEND_5_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_5_off_road_non_taxable")
+
+                                /** Biodiesel blend 10% off-road non-taxable */
+                                val BIODIESEL_BLEND_10_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_10_off_road_non_taxable")
+
+                                /** Biodiesel blend 11% off-road non-taxable */
+                                val BIODIESEL_BLEND_11_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_11_off_road_non_taxable")
+
+                                /** Biodiesel blend 15% off-road non-taxable */
+                                val BIODIESEL_BLEND_15_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_15_off_road_non_taxable")
+
+                                /** Biodiesel blend 20% off-road non-taxable */
+                                val BIODIESEL_BLEND_20_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_20_off_road_non_taxable")
+
+                                /** Diesel 1 off-road non-taxable */
+                                val DIESEL_1_OFF_ROAD_NON_TAXABLE =
+                                    of("diesel_1_off_road_non_taxable")
+
+                                /** Diesel 2 off-road non-taxable */
+                                val DIESEL_2_OFF_ROAD_NON_TAXABLE =
+                                    of("diesel_2_off_road_non_taxable")
+
+                                /** Diesel 1 premium off-road non-taxable */
+                                val DIESEL_1_PREMIUM_OFF_ROAD_NON_TAXABLE =
+                                    of("diesel_1_premium_off_road_non_taxable")
+
+                                /** Diesel 2 premium off-road non-taxable */
+                                val DIESEL_2_PREMIUM_OFF_ROAD_NON_TAXABLE =
+                                    of("diesel_2_premium_off_road_non_taxable")
+
+                                /** Additive dosage */
+                                val ADDITIVE_DOSAGE = of("additive_dosage")
+
+                                /** Ethanol blends E16 to E84 */
+                                val ETHANOL_BLENDS_E16_TO_E84 = of("ethanol_blends_e16_to_e84")
+
+                                /** Low octane unleaded */
+                                val LOW_OCTANE_UNLEADED = of("low_octane_unleaded")
+
+                                /** Blended diesel 1 and 2 */
+                                val BLENDED_DIESEL_1_AND_2 = of("blended_diesel_1_and_2")
+
+                                /** Off-road regular non-taxable */
+                                val OFF_ROAD_REGULAR_NON_TAXABLE =
+                                    of("off_road_regular_non_taxable")
+
+                                /** Off-road mid or plus non-taxable */
+                                val OFF_ROAD_MID_OR_PLUS_NON_TAXABLE =
+                                    of("off_road_mid_or_plus_non_taxable")
+
+                                /** Off-road premium or super non-taxable */
+                                val OFF_ROAD_PREMIUM_OR_SUPER_NON_TAXABLE =
+                                    of("off_road_premium_or_super_non_taxable")
+
+                                /** Off-road mid or plus 2 non-taxable */
+                                val OFF_ROAD_MID_OR_PLUS_2_NON_TAXABLE =
+                                    of("off_road_mid_or_plus_2_non_taxable")
+
+                                /** Off-road premium or super 2 non-taxable */
+                                val OFF_ROAD_PREMIUM_OR_SUPER_2_NON_TAXABLE =
+                                    of("off_road_premium_or_super_2_non_taxable")
+
+                                /** Recreational fuel 90 octane */
+                                val RECREATIONAL_FUEL_90_OCTANE = of("recreational_fuel_90_octane")
+
+                                /** Hydrogen H35 */
+                                val HYDROGEN_H35 = of("hydrogen_h35")
+
+                                /** Hydrogen H70 */
+                                val HYDROGEN_H70 = of("hydrogen_h70")
+
+                                /** Renewable diesel R95 or greater off-road non-taxable */
+                                val RENEWABLE_DIESEL_R95_OR_GREATER_OFF_ROAD_NON_TAXABLE =
+                                    of("renewable_diesel_r95_or_greater_off_road_non_taxable")
+
+                                /** Biodiesel blend 1% off-road non-taxable */
+                                val BIODIESEL_BLEND_1_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_1_off_road_non_taxable")
+
+                                /** Biodiesel blend 75% off-road non-taxable */
+                                val BIODIESEL_BLEND_75_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_75_off_road_non_taxable")
+
+                                /** Biodiesel blend 99% off-road non-taxable */
+                                val BIODIESEL_BLEND_99_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_99_off_road_non_taxable")
+
+                                /** Biodiesel blend 100% off-road non-taxable */
+                                val BIODIESEL_BLEND_100_OFF_ROAD_NON_TAXABLE =
+                                    of("biodiesel_blend_100_off_road_non_taxable")
+
+                                /** Renewable diesel biodiesel 6% to 20% off-road non-taxable */
+                                val RENEWABLE_DIESEL_BIODIESEL_6_TO_20_OFF_ROAD_NON_TAXABLE =
+                                    of("renewable_diesel_biodiesel_6_to_20_off_road_non_taxable")
+
+                                /** Renewable diesel R25 hydrotreated vegetable oil 25% blend */
+                                val RENEWABLE_DIESEL_R25_HYDROTREATED_VEGETABLE_OIL_25_BLEND =
+                                    of("renewable_diesel_r25_hydrotreated_vegetable_oil_25_blend")
+
+                                /** Electric vehicle charging level 4 800 volt */
+                                val ELECTRIC_VEHICLE_CHARGING_LEVEL_4_800_VOLT =
+                                    of("electric_vehicle_charging_level_4_800_volt")
+
+                                /** Electric vehicle charging level 5 megawatt */
+                                val ELECTRIC_VEHICLE_CHARGING_LEVEL_5_MEGAWATT =
+                                    of("electric_vehicle_charging_level_5_megawatt")
+
+                                /** Hydrotreated vegetable oil 100 */
+                                val HYDROTREATED_VEGETABLE_OIL_100 =
+                                    of("hydrotreated_vegetable_oil_100")
+
+                                /** Bio compressed natural gas */
+                                val BIO_COMPRESSED_NATURAL_GAS = of("bio_compressed_natural_gas")
+
+                                /** Miscellaneous other fuel */
+                                val MISCELLANEOUS_OTHER_FUEL = of("miscellaneous_other_fuel")
+
+                                fun of(value: String) = FuelType(JsonField.of(value))
+                            }
+
+                            /** An enum containing [FuelType]'s known values. */
+                            enum class Known {
+                                /** Regular */
+                                REGULAR,
+                                /** Mid or plus */
+                                MID_OR_PLUS,
+                                /** Premium or super */
+                                PREMIUM_OR_SUPER,
+                                /** Mid or plus 2 */
+                                MID_OR_PLUS_2,
+                                /** Premium or super 2 */
+                                PREMIUM_OR_SUPER_2,
+                                /** Regular ethanol 5% blend outside the United States */
+                                REGULAR_ETHANOL_5_BLEND_NON_US,
+                                /** Mid or plus ethanol 5% blend outside the United States */
+                                MID_OR_PLUS_ETHANOL_5_BLEND_NON_US,
+                                /** Premium or super ethanol 5% blend outside the United States */
+                                PREMIUM_OR_SUPER_ETHANOL_5_BLEND_NON_US,
+                                /** Ethanol 7.7% blend */
+                                ETHANOL_7_7_BLEND,
+                                /** Mid or plus 2 ethanol 5% blend outside the United States */
+                                MID_OR_PLUS_2_ETHANOL_5_BLEND_NON_US,
+                                /** Green gasoline regular */
+                                GREEN_GASOLINE_REGULAR,
+                                /** Green gasoline mid or plus */
+                                GREEN_GASOLINE_MID_OR_PLUS,
+                                /** Green gasoline premium or super */
+                                GREEN_GASOLINE_PREMIUM_OR_SUPER,
+                                /** Regular diesel 2 */
+                                REGULAR_DIESEL_2,
+                                /** Premium diesel 2 */
+                                PREMIUM_DIESEL_2,
+                                /** Regular diesel 1 */
+                                REGULAR_DIESEL_1,
+                                /** Compressed natural gas */
+                                COMPRESSED_NATURAL_GAS,
+                                /** Liquid propane gas */
+                                LIQUID_PROPANE_GAS,
+                                /** Liquid natural gas */
+                                LIQUID_NATURAL_GAS,
+                                /** E85 */
+                                E85,
+                                /** Regular reformulated */
+                                REGULAR_REFORMULATED,
+                                /** Mid or plus reformulated */
+                                MID_OR_PLUS_REFORMULATED,
+                                /** Premium or super reformulated */
+                                PREMIUM_OR_SUPER_REFORMULATED,
+                                /** Mid or plus 2 reformulated */
+                                MID_OR_PLUS_2_REFORMULATED,
+                                /** Premium or super 2 reformulated */
+                                PREMIUM_OR_SUPER_2_REFORMULATED,
+                                /** Diesel off-road 1/2 non-taxable */
+                                DIESEL_OFF_ROAD_1_2_NON_TAXABLE,
+                                /** Diesel off-road non-taxable */
+                                DIESEL_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend off-road non-taxable */
+                                BIODIESEL_BLEND_OFF_ROAD_NON_TAXABLE,
+                                /** Racing fuel */
+                                RACING_FUEL,
+                                /** Mid or plus 2 ethanol 10% blend */
+                                MID_OR_PLUS_2_ETHANOL_10_BLEND,
+                                /** Premium or super 2 ethanol 10% blend */
+                                PREMIUM_OR_SUPER_2_ETHANOL_10_BLEND,
+                                /** Mid or plus ethanol 2–15% blend */
+                                MID_OR_PLUS_ETHANOL_2_15_BLEND,
+                                /** Premium or super ethanol 2–15% blend */
+                                PREMIUM_OR_SUPER_ETHANOL_2_15_BLEND,
+                                /** Premium or super 2 ethanol 5% blend outside the United States */
+                                PREMIUM_OR_SUPER_2_ETHANOL_5_BLEND_NON_US,
+                                /** Regular ethanol 10% blend */
+                                REGULAR_ETHANOL_10_BLEND,
+                                /** Mid or plus ethanol 10% blend */
+                                MID_OR_PLUS_ETHANOL_10_BLEND,
+                                /** Premium or super ethanol 10% blend */
+                                PREMIUM_OR_SUPER_ETHANOL_10_BLEND,
+                                /** B2 diesel blend 2% biodiesel */
+                                B2_DIESEL_BLEND_2_BIODIESEL,
+                                /** B5 diesel blend 5% biodiesel */
+                                B5_DIESEL_BLEND_5_BIODIESEL,
+                                /** B10 diesel blend 10% biodiesel */
+                                B10_DIESEL_BLEND_10_BIODIESEL,
+                                /** B11 diesel blend 11% biodiesel */
+                                B11_DIESEL_BLEND_11_BIODIESEL,
+                                /** B15 diesel blend 15% biodiesel */
+                                B15_DIESEL_BLEND_15_BIODIESEL,
+                                /** B20 diesel blend 20% biodiesel */
+                                B20_DIESEL_BLEND_20_BIODIESEL,
+                                /** B100 diesel blend 100% biodiesel */
+                                B100_DIESEL_BLEND_100_BIODIESEL,
+                                /** B1 diesel blend 1% biodiesel */
+                                B1_DIESEL_BLEND_1_BIODIESEL,
+                                /** Additized diesel 2 */
+                                ADDITIZED_DIESEL_2,
+                                /** Additized diesel 3 */
+                                ADDITIZED_DIESEL_3,
+                                /** B7 diesel blend 7% biodiesel outside the United States */
+                                B7_DIESEL_BLEND_7_BIODIESEL_NON_US,
+                                /**
+                                 * B7 premium diesel blend 7% biodiesel outside the United States
+                                 */
+                                B7_PREMIUM_DIESEL_BLEND_7_BIODIESEL_NON_US,
+                                /** Renewable diesel R95 or greater */
+                                RENEWABLE_DIESEL_R95_OR_GREATER,
+                                /** Renewable diesel biodiesel 6% to 20% */
+                                RENEWABLE_DIESEL_BIODIESEL_6_TO_20,
+                                /** Diesel exhaust fluid pump */
+                                DIESEL_EXHAUST_FLUID_PUMP,
+                                /** Premium diesel 1 */
+                                PREMIUM_DIESEL_1,
+                                /** Regular ethanol 15% blend */
+                                REGULAR_ETHANOL_15_BLEND,
+                                /** Mid or plus ethanol 15% blend */
+                                MID_OR_PLUS_ETHANOL_15_BLEND,
+                                /** Premium or super ethanol 15% blend */
+                                PREMIUM_OR_SUPER_ETHANOL_15_BLEND,
+                                /** Premium diesel blend less than 20% biodiesel */
+                                PREMIUM_DIESEL_BLEND_LESS_THAN_20_BIODIESEL,
+                                /** Premium diesel blend 20% or more biodiesel */
+                                PREMIUM_DIESEL_BLEND_20_OR_MORE_BIODIESEL,
+                                /** B75 diesel blend 75% biodiesel */
+                                B75_DIESEL_BLEND_75_BIODIESEL,
+                                /** B99 diesel blend 99% biodiesel */
+                                B99_DIESEL_BLEND_99_BIODIESEL,
+                                /** Reserved for preauthorization use only */
+                                RESERVED_FOR_PREAUTHORIZATION_USE_ONLY,
+                                /** Undefined fuel reserved for proprietary use */
+                                UNDEFINED_FUEL_RESERVED_FOR_PROPRIETARY_USE,
+                                /** Miscellaneous fuel */
+                                MISCELLANEOUS_FUEL,
+                                /** Jet fuel */
+                                JET_FUEL,
+                                /** Aviation fuel regular */
+                                AVIATION_FUEL_REGULAR,
+                                /** Aviation fuel premium */
+                                AVIATION_FUEL_PREMIUM,
+                                /** Aviation fuel JP8 */
+                                AVIATION_FUEL_JP8,
+                                /** Aviation fuel 4 */
+                                AVIATION_FUEL_4,
+                                /** Aviation fuel 5 */
+                                AVIATION_FUEL_5,
+                                /** Biojet diesel */
+                                BIOJET_DIESEL,
+                                /** Aviation biofuel gasoline */
+                                AVIATION_BIOFUEL_GASOLINE,
+                                /** Undefined aviation fuel reserved for proprietary use */
+                                UNDEFINED_AVIATION_FUEL_RESERVED_FOR_PROPRIETARY_USE,
+                                /** Miscellaneous aviation fuel */
+                                MISCELLANEOUS_AVIATION_FUEL,
+                                /** Marine fuel 1 */
+                                MARINE_FUEL_1,
+                                /** Marine fuel 2 */
+                                MARINE_FUEL_2,
+                                /** Marine fuel 3 */
+                                MARINE_FUEL_3,
+                                /** Marine fuel 4 */
+                                MARINE_FUEL_4,
+                                /** Marine fuel 5 */
+                                MARINE_FUEL_5,
+                                /** Marine other */
+                                MARINE_OTHER,
+                                /** Marine diesel */
+                                MARINE_DIESEL,
+                                /** Miscellaneous marine fuel */
+                                MISCELLANEOUS_MARINE_FUEL,
+                                /** Kerosene low sulfur */
+                                KEROSENE_LOW_SULFUR,
+                                /** White gas */
+                                WHITE_GAS,
+                                /** Heating oil */
+                                HEATING_OIL,
+                                /** Other fuel non-taxable */
+                                OTHER_FUEL_NON_TAXABLE,
+                                /** Kerosene ultra low sulfur */
+                                KEROSENE_ULTRA_LOW_SULFUR,
+                                /** Kerosene low sulfur non-taxable */
+                                KEROSENE_LOW_SULFUR_NON_TAXABLE,
+                                /** Kerosene ultra low sulfur non-taxable */
+                                KEROSENE_ULTRA_LOW_SULFUR_NON_TAXABLE,
+                                /** Electric vehicle charging level 1 110 volt */
+                                ELECTRIC_VEHICLE_CHARGING_LEVEL_1_110_VOLT,
+                                /** Electric vehicle charging level 2 240 volt */
+                                ELECTRIC_VEHICLE_CHARGING_LEVEL_2_240_VOLT,
+                                /** Electric vehicle charging level 3 480 volt */
+                                ELECTRIC_VEHICLE_CHARGING_LEVEL_3_480_VOLT,
+                                /** Biodiesel blend 2% off-road non-taxable */
+                                BIODIESEL_BLEND_2_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 5% off-road non-taxable */
+                                BIODIESEL_BLEND_5_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 10% off-road non-taxable */
+                                BIODIESEL_BLEND_10_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 11% off-road non-taxable */
+                                BIODIESEL_BLEND_11_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 15% off-road non-taxable */
+                                BIODIESEL_BLEND_15_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 20% off-road non-taxable */
+                                BIODIESEL_BLEND_20_OFF_ROAD_NON_TAXABLE,
+                                /** Diesel 1 off-road non-taxable */
+                                DIESEL_1_OFF_ROAD_NON_TAXABLE,
+                                /** Diesel 2 off-road non-taxable */
+                                DIESEL_2_OFF_ROAD_NON_TAXABLE,
+                                /** Diesel 1 premium off-road non-taxable */
+                                DIESEL_1_PREMIUM_OFF_ROAD_NON_TAXABLE,
+                                /** Diesel 2 premium off-road non-taxable */
+                                DIESEL_2_PREMIUM_OFF_ROAD_NON_TAXABLE,
+                                /** Additive dosage */
+                                ADDITIVE_DOSAGE,
+                                /** Ethanol blends E16 to E84 */
+                                ETHANOL_BLENDS_E16_TO_E84,
+                                /** Low octane unleaded */
+                                LOW_OCTANE_UNLEADED,
+                                /** Blended diesel 1 and 2 */
+                                BLENDED_DIESEL_1_AND_2,
+                                /** Off-road regular non-taxable */
+                                OFF_ROAD_REGULAR_NON_TAXABLE,
+                                /** Off-road mid or plus non-taxable */
+                                OFF_ROAD_MID_OR_PLUS_NON_TAXABLE,
+                                /** Off-road premium or super non-taxable */
+                                OFF_ROAD_PREMIUM_OR_SUPER_NON_TAXABLE,
+                                /** Off-road mid or plus 2 non-taxable */
+                                OFF_ROAD_MID_OR_PLUS_2_NON_TAXABLE,
+                                /** Off-road premium or super 2 non-taxable */
+                                OFF_ROAD_PREMIUM_OR_SUPER_2_NON_TAXABLE,
+                                /** Recreational fuel 90 octane */
+                                RECREATIONAL_FUEL_90_OCTANE,
+                                /** Hydrogen H35 */
+                                HYDROGEN_H35,
+                                /** Hydrogen H70 */
+                                HYDROGEN_H70,
+                                /** Renewable diesel R95 or greater off-road non-taxable */
+                                RENEWABLE_DIESEL_R95_OR_GREATER_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 1% off-road non-taxable */
+                                BIODIESEL_BLEND_1_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 75% off-road non-taxable */
+                                BIODIESEL_BLEND_75_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 99% off-road non-taxable */
+                                BIODIESEL_BLEND_99_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 100% off-road non-taxable */
+                                BIODIESEL_BLEND_100_OFF_ROAD_NON_TAXABLE,
+                                /** Renewable diesel biodiesel 6% to 20% off-road non-taxable */
+                                RENEWABLE_DIESEL_BIODIESEL_6_TO_20_OFF_ROAD_NON_TAXABLE,
+                                /** Renewable diesel R25 hydrotreated vegetable oil 25% blend */
+                                RENEWABLE_DIESEL_R25_HYDROTREATED_VEGETABLE_OIL_25_BLEND,
+                                /** Electric vehicle charging level 4 800 volt */
+                                ELECTRIC_VEHICLE_CHARGING_LEVEL_4_800_VOLT,
+                                /** Electric vehicle charging level 5 megawatt */
+                                ELECTRIC_VEHICLE_CHARGING_LEVEL_5_MEGAWATT,
+                                /** Hydrotreated vegetable oil 100 */
+                                HYDROTREATED_VEGETABLE_OIL_100,
+                                /** Bio compressed natural gas */
+                                BIO_COMPRESSED_NATURAL_GAS,
+                                /** Miscellaneous other fuel */
+                                MISCELLANEOUS_OTHER_FUEL,
+                            }
+
+                            /**
+                             * An enum containing [FuelType]'s known values, as well as an
+                             * [_UNKNOWN] member.
+                             *
+                             * An instance of [FuelType] can contain an unknown value in a couple of
+                             * cases:
+                             * - It was deserialized from data that doesn't match any known member.
+                             *   For example, if the SDK is on an older version than the API, then
+                             *   the API may respond with new members that the SDK is unaware of.
+                             * - It was constructed with an arbitrary value using the [of] method.
+                             */
+                            enum class Value {
+                                /** Regular */
+                                REGULAR,
+                                /** Mid or plus */
+                                MID_OR_PLUS,
+                                /** Premium or super */
+                                PREMIUM_OR_SUPER,
+                                /** Mid or plus 2 */
+                                MID_OR_PLUS_2,
+                                /** Premium or super 2 */
+                                PREMIUM_OR_SUPER_2,
+                                /** Regular ethanol 5% blend outside the United States */
+                                REGULAR_ETHANOL_5_BLEND_NON_US,
+                                /** Mid or plus ethanol 5% blend outside the United States */
+                                MID_OR_PLUS_ETHANOL_5_BLEND_NON_US,
+                                /** Premium or super ethanol 5% blend outside the United States */
+                                PREMIUM_OR_SUPER_ETHANOL_5_BLEND_NON_US,
+                                /** Ethanol 7.7% blend */
+                                ETHANOL_7_7_BLEND,
+                                /** Mid or plus 2 ethanol 5% blend outside the United States */
+                                MID_OR_PLUS_2_ETHANOL_5_BLEND_NON_US,
+                                /** Green gasoline regular */
+                                GREEN_GASOLINE_REGULAR,
+                                /** Green gasoline mid or plus */
+                                GREEN_GASOLINE_MID_OR_PLUS,
+                                /** Green gasoline premium or super */
+                                GREEN_GASOLINE_PREMIUM_OR_SUPER,
+                                /** Regular diesel 2 */
+                                REGULAR_DIESEL_2,
+                                /** Premium diesel 2 */
+                                PREMIUM_DIESEL_2,
+                                /** Regular diesel 1 */
+                                REGULAR_DIESEL_1,
+                                /** Compressed natural gas */
+                                COMPRESSED_NATURAL_GAS,
+                                /** Liquid propane gas */
+                                LIQUID_PROPANE_GAS,
+                                /** Liquid natural gas */
+                                LIQUID_NATURAL_GAS,
+                                /** E85 */
+                                E85,
+                                /** Regular reformulated */
+                                REGULAR_REFORMULATED,
+                                /** Mid or plus reformulated */
+                                MID_OR_PLUS_REFORMULATED,
+                                /** Premium or super reformulated */
+                                PREMIUM_OR_SUPER_REFORMULATED,
+                                /** Mid or plus 2 reformulated */
+                                MID_OR_PLUS_2_REFORMULATED,
+                                /** Premium or super 2 reformulated */
+                                PREMIUM_OR_SUPER_2_REFORMULATED,
+                                /** Diesel off-road 1/2 non-taxable */
+                                DIESEL_OFF_ROAD_1_2_NON_TAXABLE,
+                                /** Diesel off-road non-taxable */
+                                DIESEL_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend off-road non-taxable */
+                                BIODIESEL_BLEND_OFF_ROAD_NON_TAXABLE,
+                                /** Racing fuel */
+                                RACING_FUEL,
+                                /** Mid or plus 2 ethanol 10% blend */
+                                MID_OR_PLUS_2_ETHANOL_10_BLEND,
+                                /** Premium or super 2 ethanol 10% blend */
+                                PREMIUM_OR_SUPER_2_ETHANOL_10_BLEND,
+                                /** Mid or plus ethanol 2–15% blend */
+                                MID_OR_PLUS_ETHANOL_2_15_BLEND,
+                                /** Premium or super ethanol 2–15% blend */
+                                PREMIUM_OR_SUPER_ETHANOL_2_15_BLEND,
+                                /** Premium or super 2 ethanol 5% blend outside the United States */
+                                PREMIUM_OR_SUPER_2_ETHANOL_5_BLEND_NON_US,
+                                /** Regular ethanol 10% blend */
+                                REGULAR_ETHANOL_10_BLEND,
+                                /** Mid or plus ethanol 10% blend */
+                                MID_OR_PLUS_ETHANOL_10_BLEND,
+                                /** Premium or super ethanol 10% blend */
+                                PREMIUM_OR_SUPER_ETHANOL_10_BLEND,
+                                /** B2 diesel blend 2% biodiesel */
+                                B2_DIESEL_BLEND_2_BIODIESEL,
+                                /** B5 diesel blend 5% biodiesel */
+                                B5_DIESEL_BLEND_5_BIODIESEL,
+                                /** B10 diesel blend 10% biodiesel */
+                                B10_DIESEL_BLEND_10_BIODIESEL,
+                                /** B11 diesel blend 11% biodiesel */
+                                B11_DIESEL_BLEND_11_BIODIESEL,
+                                /** B15 diesel blend 15% biodiesel */
+                                B15_DIESEL_BLEND_15_BIODIESEL,
+                                /** B20 diesel blend 20% biodiesel */
+                                B20_DIESEL_BLEND_20_BIODIESEL,
+                                /** B100 diesel blend 100% biodiesel */
+                                B100_DIESEL_BLEND_100_BIODIESEL,
+                                /** B1 diesel blend 1% biodiesel */
+                                B1_DIESEL_BLEND_1_BIODIESEL,
+                                /** Additized diesel 2 */
+                                ADDITIZED_DIESEL_2,
+                                /** Additized diesel 3 */
+                                ADDITIZED_DIESEL_3,
+                                /** B7 diesel blend 7% biodiesel outside the United States */
+                                B7_DIESEL_BLEND_7_BIODIESEL_NON_US,
+                                /**
+                                 * B7 premium diesel blend 7% biodiesel outside the United States
+                                 */
+                                B7_PREMIUM_DIESEL_BLEND_7_BIODIESEL_NON_US,
+                                /** Renewable diesel R95 or greater */
+                                RENEWABLE_DIESEL_R95_OR_GREATER,
+                                /** Renewable diesel biodiesel 6% to 20% */
+                                RENEWABLE_DIESEL_BIODIESEL_6_TO_20,
+                                /** Diesel exhaust fluid pump */
+                                DIESEL_EXHAUST_FLUID_PUMP,
+                                /** Premium diesel 1 */
+                                PREMIUM_DIESEL_1,
+                                /** Regular ethanol 15% blend */
+                                REGULAR_ETHANOL_15_BLEND,
+                                /** Mid or plus ethanol 15% blend */
+                                MID_OR_PLUS_ETHANOL_15_BLEND,
+                                /** Premium or super ethanol 15% blend */
+                                PREMIUM_OR_SUPER_ETHANOL_15_BLEND,
+                                /** Premium diesel blend less than 20% biodiesel */
+                                PREMIUM_DIESEL_BLEND_LESS_THAN_20_BIODIESEL,
+                                /** Premium diesel blend 20% or more biodiesel */
+                                PREMIUM_DIESEL_BLEND_20_OR_MORE_BIODIESEL,
+                                /** B75 diesel blend 75% biodiesel */
+                                B75_DIESEL_BLEND_75_BIODIESEL,
+                                /** B99 diesel blend 99% biodiesel */
+                                B99_DIESEL_BLEND_99_BIODIESEL,
+                                /** Reserved for preauthorization use only */
+                                RESERVED_FOR_PREAUTHORIZATION_USE_ONLY,
+                                /** Undefined fuel reserved for proprietary use */
+                                UNDEFINED_FUEL_RESERVED_FOR_PROPRIETARY_USE,
+                                /** Miscellaneous fuel */
+                                MISCELLANEOUS_FUEL,
+                                /** Jet fuel */
+                                JET_FUEL,
+                                /** Aviation fuel regular */
+                                AVIATION_FUEL_REGULAR,
+                                /** Aviation fuel premium */
+                                AVIATION_FUEL_PREMIUM,
+                                /** Aviation fuel JP8 */
+                                AVIATION_FUEL_JP8,
+                                /** Aviation fuel 4 */
+                                AVIATION_FUEL_4,
+                                /** Aviation fuel 5 */
+                                AVIATION_FUEL_5,
+                                /** Biojet diesel */
+                                BIOJET_DIESEL,
+                                /** Aviation biofuel gasoline */
+                                AVIATION_BIOFUEL_GASOLINE,
+                                /** Undefined aviation fuel reserved for proprietary use */
+                                UNDEFINED_AVIATION_FUEL_RESERVED_FOR_PROPRIETARY_USE,
+                                /** Miscellaneous aviation fuel */
+                                MISCELLANEOUS_AVIATION_FUEL,
+                                /** Marine fuel 1 */
+                                MARINE_FUEL_1,
+                                /** Marine fuel 2 */
+                                MARINE_FUEL_2,
+                                /** Marine fuel 3 */
+                                MARINE_FUEL_3,
+                                /** Marine fuel 4 */
+                                MARINE_FUEL_4,
+                                /** Marine fuel 5 */
+                                MARINE_FUEL_5,
+                                /** Marine other */
+                                MARINE_OTHER,
+                                /** Marine diesel */
+                                MARINE_DIESEL,
+                                /** Miscellaneous marine fuel */
+                                MISCELLANEOUS_MARINE_FUEL,
+                                /** Kerosene low sulfur */
+                                KEROSENE_LOW_SULFUR,
+                                /** White gas */
+                                WHITE_GAS,
+                                /** Heating oil */
+                                HEATING_OIL,
+                                /** Other fuel non-taxable */
+                                OTHER_FUEL_NON_TAXABLE,
+                                /** Kerosene ultra low sulfur */
+                                KEROSENE_ULTRA_LOW_SULFUR,
+                                /** Kerosene low sulfur non-taxable */
+                                KEROSENE_LOW_SULFUR_NON_TAXABLE,
+                                /** Kerosene ultra low sulfur non-taxable */
+                                KEROSENE_ULTRA_LOW_SULFUR_NON_TAXABLE,
+                                /** Electric vehicle charging level 1 110 volt */
+                                ELECTRIC_VEHICLE_CHARGING_LEVEL_1_110_VOLT,
+                                /** Electric vehicle charging level 2 240 volt */
+                                ELECTRIC_VEHICLE_CHARGING_LEVEL_2_240_VOLT,
+                                /** Electric vehicle charging level 3 480 volt */
+                                ELECTRIC_VEHICLE_CHARGING_LEVEL_3_480_VOLT,
+                                /** Biodiesel blend 2% off-road non-taxable */
+                                BIODIESEL_BLEND_2_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 5% off-road non-taxable */
+                                BIODIESEL_BLEND_5_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 10% off-road non-taxable */
+                                BIODIESEL_BLEND_10_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 11% off-road non-taxable */
+                                BIODIESEL_BLEND_11_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 15% off-road non-taxable */
+                                BIODIESEL_BLEND_15_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 20% off-road non-taxable */
+                                BIODIESEL_BLEND_20_OFF_ROAD_NON_TAXABLE,
+                                /** Diesel 1 off-road non-taxable */
+                                DIESEL_1_OFF_ROAD_NON_TAXABLE,
+                                /** Diesel 2 off-road non-taxable */
+                                DIESEL_2_OFF_ROAD_NON_TAXABLE,
+                                /** Diesel 1 premium off-road non-taxable */
+                                DIESEL_1_PREMIUM_OFF_ROAD_NON_TAXABLE,
+                                /** Diesel 2 premium off-road non-taxable */
+                                DIESEL_2_PREMIUM_OFF_ROAD_NON_TAXABLE,
+                                /** Additive dosage */
+                                ADDITIVE_DOSAGE,
+                                /** Ethanol blends E16 to E84 */
+                                ETHANOL_BLENDS_E16_TO_E84,
+                                /** Low octane unleaded */
+                                LOW_OCTANE_UNLEADED,
+                                /** Blended diesel 1 and 2 */
+                                BLENDED_DIESEL_1_AND_2,
+                                /** Off-road regular non-taxable */
+                                OFF_ROAD_REGULAR_NON_TAXABLE,
+                                /** Off-road mid or plus non-taxable */
+                                OFF_ROAD_MID_OR_PLUS_NON_TAXABLE,
+                                /** Off-road premium or super non-taxable */
+                                OFF_ROAD_PREMIUM_OR_SUPER_NON_TAXABLE,
+                                /** Off-road mid or plus 2 non-taxable */
+                                OFF_ROAD_MID_OR_PLUS_2_NON_TAXABLE,
+                                /** Off-road premium or super 2 non-taxable */
+                                OFF_ROAD_PREMIUM_OR_SUPER_2_NON_TAXABLE,
+                                /** Recreational fuel 90 octane */
+                                RECREATIONAL_FUEL_90_OCTANE,
+                                /** Hydrogen H35 */
+                                HYDROGEN_H35,
+                                /** Hydrogen H70 */
+                                HYDROGEN_H70,
+                                /** Renewable diesel R95 or greater off-road non-taxable */
+                                RENEWABLE_DIESEL_R95_OR_GREATER_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 1% off-road non-taxable */
+                                BIODIESEL_BLEND_1_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 75% off-road non-taxable */
+                                BIODIESEL_BLEND_75_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 99% off-road non-taxable */
+                                BIODIESEL_BLEND_99_OFF_ROAD_NON_TAXABLE,
+                                /** Biodiesel blend 100% off-road non-taxable */
+                                BIODIESEL_BLEND_100_OFF_ROAD_NON_TAXABLE,
+                                /** Renewable diesel biodiesel 6% to 20% off-road non-taxable */
+                                RENEWABLE_DIESEL_BIODIESEL_6_TO_20_OFF_ROAD_NON_TAXABLE,
+                                /** Renewable diesel R25 hydrotreated vegetable oil 25% blend */
+                                RENEWABLE_DIESEL_R25_HYDROTREATED_VEGETABLE_OIL_25_BLEND,
+                                /** Electric vehicle charging level 4 800 volt */
+                                ELECTRIC_VEHICLE_CHARGING_LEVEL_4_800_VOLT,
+                                /** Electric vehicle charging level 5 megawatt */
+                                ELECTRIC_VEHICLE_CHARGING_LEVEL_5_MEGAWATT,
+                                /** Hydrotreated vegetable oil 100 */
+                                HYDROTREATED_VEGETABLE_OIL_100,
+                                /** Bio compressed natural gas */
+                                BIO_COMPRESSED_NATURAL_GAS,
+                                /** Miscellaneous other fuel */
+                                MISCELLANEOUS_OTHER_FUEL,
+                                /**
+                                 * An enum member indicating that [FuelType] was instantiated with
+                                 * an unknown value.
+                                 */
+                                _UNKNOWN,
+                            }
+
+                            /**
+                             * Returns an enum member corresponding to this class instance's value,
+                             * or [Value._UNKNOWN] if the class was instantiated with an unknown
+                             * value.
+                             *
+                             * Use the [known] method instead if you're certain the value is always
+                             * known or if you want to throw for the unknown case.
+                             */
+                            fun value(): Value =
+                                when (this) {
+                                    REGULAR -> Value.REGULAR
+                                    MID_OR_PLUS -> Value.MID_OR_PLUS
+                                    PREMIUM_OR_SUPER -> Value.PREMIUM_OR_SUPER
+                                    MID_OR_PLUS_2 -> Value.MID_OR_PLUS_2
+                                    PREMIUM_OR_SUPER_2 -> Value.PREMIUM_OR_SUPER_2
+                                    REGULAR_ETHANOL_5_BLEND_NON_US ->
+                                        Value.REGULAR_ETHANOL_5_BLEND_NON_US
+                                    MID_OR_PLUS_ETHANOL_5_BLEND_NON_US ->
+                                        Value.MID_OR_PLUS_ETHANOL_5_BLEND_NON_US
+                                    PREMIUM_OR_SUPER_ETHANOL_5_BLEND_NON_US ->
+                                        Value.PREMIUM_OR_SUPER_ETHANOL_5_BLEND_NON_US
+                                    ETHANOL_7_7_BLEND -> Value.ETHANOL_7_7_BLEND
+                                    MID_OR_PLUS_2_ETHANOL_5_BLEND_NON_US ->
+                                        Value.MID_OR_PLUS_2_ETHANOL_5_BLEND_NON_US
+                                    GREEN_GASOLINE_REGULAR -> Value.GREEN_GASOLINE_REGULAR
+                                    GREEN_GASOLINE_MID_OR_PLUS -> Value.GREEN_GASOLINE_MID_OR_PLUS
+                                    GREEN_GASOLINE_PREMIUM_OR_SUPER ->
+                                        Value.GREEN_GASOLINE_PREMIUM_OR_SUPER
+                                    REGULAR_DIESEL_2 -> Value.REGULAR_DIESEL_2
+                                    PREMIUM_DIESEL_2 -> Value.PREMIUM_DIESEL_2
+                                    REGULAR_DIESEL_1 -> Value.REGULAR_DIESEL_1
+                                    COMPRESSED_NATURAL_GAS -> Value.COMPRESSED_NATURAL_GAS
+                                    LIQUID_PROPANE_GAS -> Value.LIQUID_PROPANE_GAS
+                                    LIQUID_NATURAL_GAS -> Value.LIQUID_NATURAL_GAS
+                                    E85 -> Value.E85
+                                    REGULAR_REFORMULATED -> Value.REGULAR_REFORMULATED
+                                    MID_OR_PLUS_REFORMULATED -> Value.MID_OR_PLUS_REFORMULATED
+                                    PREMIUM_OR_SUPER_REFORMULATED ->
+                                        Value.PREMIUM_OR_SUPER_REFORMULATED
+                                    MID_OR_PLUS_2_REFORMULATED -> Value.MID_OR_PLUS_2_REFORMULATED
+                                    PREMIUM_OR_SUPER_2_REFORMULATED ->
+                                        Value.PREMIUM_OR_SUPER_2_REFORMULATED
+                                    DIESEL_OFF_ROAD_1_2_NON_TAXABLE ->
+                                        Value.DIESEL_OFF_ROAD_1_2_NON_TAXABLE
+                                    DIESEL_OFF_ROAD_NON_TAXABLE -> Value.DIESEL_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_OFF_ROAD_NON_TAXABLE
+                                    RACING_FUEL -> Value.RACING_FUEL
+                                    MID_OR_PLUS_2_ETHANOL_10_BLEND ->
+                                        Value.MID_OR_PLUS_2_ETHANOL_10_BLEND
+                                    PREMIUM_OR_SUPER_2_ETHANOL_10_BLEND ->
+                                        Value.PREMIUM_OR_SUPER_2_ETHANOL_10_BLEND
+                                    MID_OR_PLUS_ETHANOL_2_15_BLEND ->
+                                        Value.MID_OR_PLUS_ETHANOL_2_15_BLEND
+                                    PREMIUM_OR_SUPER_ETHANOL_2_15_BLEND ->
+                                        Value.PREMIUM_OR_SUPER_ETHANOL_2_15_BLEND
+                                    PREMIUM_OR_SUPER_2_ETHANOL_5_BLEND_NON_US ->
+                                        Value.PREMIUM_OR_SUPER_2_ETHANOL_5_BLEND_NON_US
+                                    REGULAR_ETHANOL_10_BLEND -> Value.REGULAR_ETHANOL_10_BLEND
+                                    MID_OR_PLUS_ETHANOL_10_BLEND ->
+                                        Value.MID_OR_PLUS_ETHANOL_10_BLEND
+                                    PREMIUM_OR_SUPER_ETHANOL_10_BLEND ->
+                                        Value.PREMIUM_OR_SUPER_ETHANOL_10_BLEND
+                                    B2_DIESEL_BLEND_2_BIODIESEL -> Value.B2_DIESEL_BLEND_2_BIODIESEL
+                                    B5_DIESEL_BLEND_5_BIODIESEL -> Value.B5_DIESEL_BLEND_5_BIODIESEL
+                                    B10_DIESEL_BLEND_10_BIODIESEL ->
+                                        Value.B10_DIESEL_BLEND_10_BIODIESEL
+                                    B11_DIESEL_BLEND_11_BIODIESEL ->
+                                        Value.B11_DIESEL_BLEND_11_BIODIESEL
+                                    B15_DIESEL_BLEND_15_BIODIESEL ->
+                                        Value.B15_DIESEL_BLEND_15_BIODIESEL
+                                    B20_DIESEL_BLEND_20_BIODIESEL ->
+                                        Value.B20_DIESEL_BLEND_20_BIODIESEL
+                                    B100_DIESEL_BLEND_100_BIODIESEL ->
+                                        Value.B100_DIESEL_BLEND_100_BIODIESEL
+                                    B1_DIESEL_BLEND_1_BIODIESEL -> Value.B1_DIESEL_BLEND_1_BIODIESEL
+                                    ADDITIZED_DIESEL_2 -> Value.ADDITIZED_DIESEL_2
+                                    ADDITIZED_DIESEL_3 -> Value.ADDITIZED_DIESEL_3
+                                    B7_DIESEL_BLEND_7_BIODIESEL_NON_US ->
+                                        Value.B7_DIESEL_BLEND_7_BIODIESEL_NON_US
+                                    B7_PREMIUM_DIESEL_BLEND_7_BIODIESEL_NON_US ->
+                                        Value.B7_PREMIUM_DIESEL_BLEND_7_BIODIESEL_NON_US
+                                    RENEWABLE_DIESEL_R95_OR_GREATER ->
+                                        Value.RENEWABLE_DIESEL_R95_OR_GREATER
+                                    RENEWABLE_DIESEL_BIODIESEL_6_TO_20 ->
+                                        Value.RENEWABLE_DIESEL_BIODIESEL_6_TO_20
+                                    DIESEL_EXHAUST_FLUID_PUMP -> Value.DIESEL_EXHAUST_FLUID_PUMP
+                                    PREMIUM_DIESEL_1 -> Value.PREMIUM_DIESEL_1
+                                    REGULAR_ETHANOL_15_BLEND -> Value.REGULAR_ETHANOL_15_BLEND
+                                    MID_OR_PLUS_ETHANOL_15_BLEND ->
+                                        Value.MID_OR_PLUS_ETHANOL_15_BLEND
+                                    PREMIUM_OR_SUPER_ETHANOL_15_BLEND ->
+                                        Value.PREMIUM_OR_SUPER_ETHANOL_15_BLEND
+                                    PREMIUM_DIESEL_BLEND_LESS_THAN_20_BIODIESEL ->
+                                        Value.PREMIUM_DIESEL_BLEND_LESS_THAN_20_BIODIESEL
+                                    PREMIUM_DIESEL_BLEND_20_OR_MORE_BIODIESEL ->
+                                        Value.PREMIUM_DIESEL_BLEND_20_OR_MORE_BIODIESEL
+                                    B75_DIESEL_BLEND_75_BIODIESEL ->
+                                        Value.B75_DIESEL_BLEND_75_BIODIESEL
+                                    B99_DIESEL_BLEND_99_BIODIESEL ->
+                                        Value.B99_DIESEL_BLEND_99_BIODIESEL
+                                    RESERVED_FOR_PREAUTHORIZATION_USE_ONLY ->
+                                        Value.RESERVED_FOR_PREAUTHORIZATION_USE_ONLY
+                                    UNDEFINED_FUEL_RESERVED_FOR_PROPRIETARY_USE ->
+                                        Value.UNDEFINED_FUEL_RESERVED_FOR_PROPRIETARY_USE
+                                    MISCELLANEOUS_FUEL -> Value.MISCELLANEOUS_FUEL
+                                    JET_FUEL -> Value.JET_FUEL
+                                    AVIATION_FUEL_REGULAR -> Value.AVIATION_FUEL_REGULAR
+                                    AVIATION_FUEL_PREMIUM -> Value.AVIATION_FUEL_PREMIUM
+                                    AVIATION_FUEL_JP8 -> Value.AVIATION_FUEL_JP8
+                                    AVIATION_FUEL_4 -> Value.AVIATION_FUEL_4
+                                    AVIATION_FUEL_5 -> Value.AVIATION_FUEL_5
+                                    BIOJET_DIESEL -> Value.BIOJET_DIESEL
+                                    AVIATION_BIOFUEL_GASOLINE -> Value.AVIATION_BIOFUEL_GASOLINE
+                                    UNDEFINED_AVIATION_FUEL_RESERVED_FOR_PROPRIETARY_USE ->
+                                        Value.UNDEFINED_AVIATION_FUEL_RESERVED_FOR_PROPRIETARY_USE
+                                    MISCELLANEOUS_AVIATION_FUEL -> Value.MISCELLANEOUS_AVIATION_FUEL
+                                    MARINE_FUEL_1 -> Value.MARINE_FUEL_1
+                                    MARINE_FUEL_2 -> Value.MARINE_FUEL_2
+                                    MARINE_FUEL_3 -> Value.MARINE_FUEL_3
+                                    MARINE_FUEL_4 -> Value.MARINE_FUEL_4
+                                    MARINE_FUEL_5 -> Value.MARINE_FUEL_5
+                                    MARINE_OTHER -> Value.MARINE_OTHER
+                                    MARINE_DIESEL -> Value.MARINE_DIESEL
+                                    MISCELLANEOUS_MARINE_FUEL -> Value.MISCELLANEOUS_MARINE_FUEL
+                                    KEROSENE_LOW_SULFUR -> Value.KEROSENE_LOW_SULFUR
+                                    WHITE_GAS -> Value.WHITE_GAS
+                                    HEATING_OIL -> Value.HEATING_OIL
+                                    OTHER_FUEL_NON_TAXABLE -> Value.OTHER_FUEL_NON_TAXABLE
+                                    KEROSENE_ULTRA_LOW_SULFUR -> Value.KEROSENE_ULTRA_LOW_SULFUR
+                                    KEROSENE_LOW_SULFUR_NON_TAXABLE ->
+                                        Value.KEROSENE_LOW_SULFUR_NON_TAXABLE
+                                    KEROSENE_ULTRA_LOW_SULFUR_NON_TAXABLE ->
+                                        Value.KEROSENE_ULTRA_LOW_SULFUR_NON_TAXABLE
+                                    ELECTRIC_VEHICLE_CHARGING_LEVEL_1_110_VOLT ->
+                                        Value.ELECTRIC_VEHICLE_CHARGING_LEVEL_1_110_VOLT
+                                    ELECTRIC_VEHICLE_CHARGING_LEVEL_2_240_VOLT ->
+                                        Value.ELECTRIC_VEHICLE_CHARGING_LEVEL_2_240_VOLT
+                                    ELECTRIC_VEHICLE_CHARGING_LEVEL_3_480_VOLT ->
+                                        Value.ELECTRIC_VEHICLE_CHARGING_LEVEL_3_480_VOLT
+                                    BIODIESEL_BLEND_2_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_2_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_5_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_5_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_10_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_10_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_11_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_11_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_15_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_15_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_20_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_20_OFF_ROAD_NON_TAXABLE
+                                    DIESEL_1_OFF_ROAD_NON_TAXABLE ->
+                                        Value.DIESEL_1_OFF_ROAD_NON_TAXABLE
+                                    DIESEL_2_OFF_ROAD_NON_TAXABLE ->
+                                        Value.DIESEL_2_OFF_ROAD_NON_TAXABLE
+                                    DIESEL_1_PREMIUM_OFF_ROAD_NON_TAXABLE ->
+                                        Value.DIESEL_1_PREMIUM_OFF_ROAD_NON_TAXABLE
+                                    DIESEL_2_PREMIUM_OFF_ROAD_NON_TAXABLE ->
+                                        Value.DIESEL_2_PREMIUM_OFF_ROAD_NON_TAXABLE
+                                    ADDITIVE_DOSAGE -> Value.ADDITIVE_DOSAGE
+                                    ETHANOL_BLENDS_E16_TO_E84 -> Value.ETHANOL_BLENDS_E16_TO_E84
+                                    LOW_OCTANE_UNLEADED -> Value.LOW_OCTANE_UNLEADED
+                                    BLENDED_DIESEL_1_AND_2 -> Value.BLENDED_DIESEL_1_AND_2
+                                    OFF_ROAD_REGULAR_NON_TAXABLE ->
+                                        Value.OFF_ROAD_REGULAR_NON_TAXABLE
+                                    OFF_ROAD_MID_OR_PLUS_NON_TAXABLE ->
+                                        Value.OFF_ROAD_MID_OR_PLUS_NON_TAXABLE
+                                    OFF_ROAD_PREMIUM_OR_SUPER_NON_TAXABLE ->
+                                        Value.OFF_ROAD_PREMIUM_OR_SUPER_NON_TAXABLE
+                                    OFF_ROAD_MID_OR_PLUS_2_NON_TAXABLE ->
+                                        Value.OFF_ROAD_MID_OR_PLUS_2_NON_TAXABLE
+                                    OFF_ROAD_PREMIUM_OR_SUPER_2_NON_TAXABLE ->
+                                        Value.OFF_ROAD_PREMIUM_OR_SUPER_2_NON_TAXABLE
+                                    RECREATIONAL_FUEL_90_OCTANE -> Value.RECREATIONAL_FUEL_90_OCTANE
+                                    HYDROGEN_H35 -> Value.HYDROGEN_H35
+                                    HYDROGEN_H70 -> Value.HYDROGEN_H70
+                                    RENEWABLE_DIESEL_R95_OR_GREATER_OFF_ROAD_NON_TAXABLE ->
+                                        Value.RENEWABLE_DIESEL_R95_OR_GREATER_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_1_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_1_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_75_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_75_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_99_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_99_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_100_OFF_ROAD_NON_TAXABLE ->
+                                        Value.BIODIESEL_BLEND_100_OFF_ROAD_NON_TAXABLE
+                                    RENEWABLE_DIESEL_BIODIESEL_6_TO_20_OFF_ROAD_NON_TAXABLE ->
+                                        Value
+                                            .RENEWABLE_DIESEL_BIODIESEL_6_TO_20_OFF_ROAD_NON_TAXABLE
+                                    RENEWABLE_DIESEL_R25_HYDROTREATED_VEGETABLE_OIL_25_BLEND ->
+                                        Value
+                                            .RENEWABLE_DIESEL_R25_HYDROTREATED_VEGETABLE_OIL_25_BLEND
+                                    ELECTRIC_VEHICLE_CHARGING_LEVEL_4_800_VOLT ->
+                                        Value.ELECTRIC_VEHICLE_CHARGING_LEVEL_4_800_VOLT
+                                    ELECTRIC_VEHICLE_CHARGING_LEVEL_5_MEGAWATT ->
+                                        Value.ELECTRIC_VEHICLE_CHARGING_LEVEL_5_MEGAWATT
+                                    HYDROTREATED_VEGETABLE_OIL_100 ->
+                                        Value.HYDROTREATED_VEGETABLE_OIL_100
+                                    BIO_COMPRESSED_NATURAL_GAS -> Value.BIO_COMPRESSED_NATURAL_GAS
+                                    MISCELLANEOUS_OTHER_FUEL -> Value.MISCELLANEOUS_OTHER_FUEL
+                                    else -> Value._UNKNOWN
+                                }
+
+                            /**
+                             * Returns an enum member corresponding to this class instance's value.
+                             *
+                             * Use the [value] method instead if you're uncertain the value is
+                             * always known and don't want to throw for the unknown case.
+                             *
+                             * @throws IncreaseInvalidDataException if this class instance's value
+                             *   is a not a known member.
+                             */
+                            fun known(): Known =
+                                when (this) {
+                                    REGULAR -> Known.REGULAR
+                                    MID_OR_PLUS -> Known.MID_OR_PLUS
+                                    PREMIUM_OR_SUPER -> Known.PREMIUM_OR_SUPER
+                                    MID_OR_PLUS_2 -> Known.MID_OR_PLUS_2
+                                    PREMIUM_OR_SUPER_2 -> Known.PREMIUM_OR_SUPER_2
+                                    REGULAR_ETHANOL_5_BLEND_NON_US ->
+                                        Known.REGULAR_ETHANOL_5_BLEND_NON_US
+                                    MID_OR_PLUS_ETHANOL_5_BLEND_NON_US ->
+                                        Known.MID_OR_PLUS_ETHANOL_5_BLEND_NON_US
+                                    PREMIUM_OR_SUPER_ETHANOL_5_BLEND_NON_US ->
+                                        Known.PREMIUM_OR_SUPER_ETHANOL_5_BLEND_NON_US
+                                    ETHANOL_7_7_BLEND -> Known.ETHANOL_7_7_BLEND
+                                    MID_OR_PLUS_2_ETHANOL_5_BLEND_NON_US ->
+                                        Known.MID_OR_PLUS_2_ETHANOL_5_BLEND_NON_US
+                                    GREEN_GASOLINE_REGULAR -> Known.GREEN_GASOLINE_REGULAR
+                                    GREEN_GASOLINE_MID_OR_PLUS -> Known.GREEN_GASOLINE_MID_OR_PLUS
+                                    GREEN_GASOLINE_PREMIUM_OR_SUPER ->
+                                        Known.GREEN_GASOLINE_PREMIUM_OR_SUPER
+                                    REGULAR_DIESEL_2 -> Known.REGULAR_DIESEL_2
+                                    PREMIUM_DIESEL_2 -> Known.PREMIUM_DIESEL_2
+                                    REGULAR_DIESEL_1 -> Known.REGULAR_DIESEL_1
+                                    COMPRESSED_NATURAL_GAS -> Known.COMPRESSED_NATURAL_GAS
+                                    LIQUID_PROPANE_GAS -> Known.LIQUID_PROPANE_GAS
+                                    LIQUID_NATURAL_GAS -> Known.LIQUID_NATURAL_GAS
+                                    E85 -> Known.E85
+                                    REGULAR_REFORMULATED -> Known.REGULAR_REFORMULATED
+                                    MID_OR_PLUS_REFORMULATED -> Known.MID_OR_PLUS_REFORMULATED
+                                    PREMIUM_OR_SUPER_REFORMULATED ->
+                                        Known.PREMIUM_OR_SUPER_REFORMULATED
+                                    MID_OR_PLUS_2_REFORMULATED -> Known.MID_OR_PLUS_2_REFORMULATED
+                                    PREMIUM_OR_SUPER_2_REFORMULATED ->
+                                        Known.PREMIUM_OR_SUPER_2_REFORMULATED
+                                    DIESEL_OFF_ROAD_1_2_NON_TAXABLE ->
+                                        Known.DIESEL_OFF_ROAD_1_2_NON_TAXABLE
+                                    DIESEL_OFF_ROAD_NON_TAXABLE -> Known.DIESEL_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_OFF_ROAD_NON_TAXABLE
+                                    RACING_FUEL -> Known.RACING_FUEL
+                                    MID_OR_PLUS_2_ETHANOL_10_BLEND ->
+                                        Known.MID_OR_PLUS_2_ETHANOL_10_BLEND
+                                    PREMIUM_OR_SUPER_2_ETHANOL_10_BLEND ->
+                                        Known.PREMIUM_OR_SUPER_2_ETHANOL_10_BLEND
+                                    MID_OR_PLUS_ETHANOL_2_15_BLEND ->
+                                        Known.MID_OR_PLUS_ETHANOL_2_15_BLEND
+                                    PREMIUM_OR_SUPER_ETHANOL_2_15_BLEND ->
+                                        Known.PREMIUM_OR_SUPER_ETHANOL_2_15_BLEND
+                                    PREMIUM_OR_SUPER_2_ETHANOL_5_BLEND_NON_US ->
+                                        Known.PREMIUM_OR_SUPER_2_ETHANOL_5_BLEND_NON_US
+                                    REGULAR_ETHANOL_10_BLEND -> Known.REGULAR_ETHANOL_10_BLEND
+                                    MID_OR_PLUS_ETHANOL_10_BLEND ->
+                                        Known.MID_OR_PLUS_ETHANOL_10_BLEND
+                                    PREMIUM_OR_SUPER_ETHANOL_10_BLEND ->
+                                        Known.PREMIUM_OR_SUPER_ETHANOL_10_BLEND
+                                    B2_DIESEL_BLEND_2_BIODIESEL -> Known.B2_DIESEL_BLEND_2_BIODIESEL
+                                    B5_DIESEL_BLEND_5_BIODIESEL -> Known.B5_DIESEL_BLEND_5_BIODIESEL
+                                    B10_DIESEL_BLEND_10_BIODIESEL ->
+                                        Known.B10_DIESEL_BLEND_10_BIODIESEL
+                                    B11_DIESEL_BLEND_11_BIODIESEL ->
+                                        Known.B11_DIESEL_BLEND_11_BIODIESEL
+                                    B15_DIESEL_BLEND_15_BIODIESEL ->
+                                        Known.B15_DIESEL_BLEND_15_BIODIESEL
+                                    B20_DIESEL_BLEND_20_BIODIESEL ->
+                                        Known.B20_DIESEL_BLEND_20_BIODIESEL
+                                    B100_DIESEL_BLEND_100_BIODIESEL ->
+                                        Known.B100_DIESEL_BLEND_100_BIODIESEL
+                                    B1_DIESEL_BLEND_1_BIODIESEL -> Known.B1_DIESEL_BLEND_1_BIODIESEL
+                                    ADDITIZED_DIESEL_2 -> Known.ADDITIZED_DIESEL_2
+                                    ADDITIZED_DIESEL_3 -> Known.ADDITIZED_DIESEL_3
+                                    B7_DIESEL_BLEND_7_BIODIESEL_NON_US ->
+                                        Known.B7_DIESEL_BLEND_7_BIODIESEL_NON_US
+                                    B7_PREMIUM_DIESEL_BLEND_7_BIODIESEL_NON_US ->
+                                        Known.B7_PREMIUM_DIESEL_BLEND_7_BIODIESEL_NON_US
+                                    RENEWABLE_DIESEL_R95_OR_GREATER ->
+                                        Known.RENEWABLE_DIESEL_R95_OR_GREATER
+                                    RENEWABLE_DIESEL_BIODIESEL_6_TO_20 ->
+                                        Known.RENEWABLE_DIESEL_BIODIESEL_6_TO_20
+                                    DIESEL_EXHAUST_FLUID_PUMP -> Known.DIESEL_EXHAUST_FLUID_PUMP
+                                    PREMIUM_DIESEL_1 -> Known.PREMIUM_DIESEL_1
+                                    REGULAR_ETHANOL_15_BLEND -> Known.REGULAR_ETHANOL_15_BLEND
+                                    MID_OR_PLUS_ETHANOL_15_BLEND ->
+                                        Known.MID_OR_PLUS_ETHANOL_15_BLEND
+                                    PREMIUM_OR_SUPER_ETHANOL_15_BLEND ->
+                                        Known.PREMIUM_OR_SUPER_ETHANOL_15_BLEND
+                                    PREMIUM_DIESEL_BLEND_LESS_THAN_20_BIODIESEL ->
+                                        Known.PREMIUM_DIESEL_BLEND_LESS_THAN_20_BIODIESEL
+                                    PREMIUM_DIESEL_BLEND_20_OR_MORE_BIODIESEL ->
+                                        Known.PREMIUM_DIESEL_BLEND_20_OR_MORE_BIODIESEL
+                                    B75_DIESEL_BLEND_75_BIODIESEL ->
+                                        Known.B75_DIESEL_BLEND_75_BIODIESEL
+                                    B99_DIESEL_BLEND_99_BIODIESEL ->
+                                        Known.B99_DIESEL_BLEND_99_BIODIESEL
+                                    RESERVED_FOR_PREAUTHORIZATION_USE_ONLY ->
+                                        Known.RESERVED_FOR_PREAUTHORIZATION_USE_ONLY
+                                    UNDEFINED_FUEL_RESERVED_FOR_PROPRIETARY_USE ->
+                                        Known.UNDEFINED_FUEL_RESERVED_FOR_PROPRIETARY_USE
+                                    MISCELLANEOUS_FUEL -> Known.MISCELLANEOUS_FUEL
+                                    JET_FUEL -> Known.JET_FUEL
+                                    AVIATION_FUEL_REGULAR -> Known.AVIATION_FUEL_REGULAR
+                                    AVIATION_FUEL_PREMIUM -> Known.AVIATION_FUEL_PREMIUM
+                                    AVIATION_FUEL_JP8 -> Known.AVIATION_FUEL_JP8
+                                    AVIATION_FUEL_4 -> Known.AVIATION_FUEL_4
+                                    AVIATION_FUEL_5 -> Known.AVIATION_FUEL_5
+                                    BIOJET_DIESEL -> Known.BIOJET_DIESEL
+                                    AVIATION_BIOFUEL_GASOLINE -> Known.AVIATION_BIOFUEL_GASOLINE
+                                    UNDEFINED_AVIATION_FUEL_RESERVED_FOR_PROPRIETARY_USE ->
+                                        Known.UNDEFINED_AVIATION_FUEL_RESERVED_FOR_PROPRIETARY_USE
+                                    MISCELLANEOUS_AVIATION_FUEL -> Known.MISCELLANEOUS_AVIATION_FUEL
+                                    MARINE_FUEL_1 -> Known.MARINE_FUEL_1
+                                    MARINE_FUEL_2 -> Known.MARINE_FUEL_2
+                                    MARINE_FUEL_3 -> Known.MARINE_FUEL_3
+                                    MARINE_FUEL_4 -> Known.MARINE_FUEL_4
+                                    MARINE_FUEL_5 -> Known.MARINE_FUEL_5
+                                    MARINE_OTHER -> Known.MARINE_OTHER
+                                    MARINE_DIESEL -> Known.MARINE_DIESEL
+                                    MISCELLANEOUS_MARINE_FUEL -> Known.MISCELLANEOUS_MARINE_FUEL
+                                    KEROSENE_LOW_SULFUR -> Known.KEROSENE_LOW_SULFUR
+                                    WHITE_GAS -> Known.WHITE_GAS
+                                    HEATING_OIL -> Known.HEATING_OIL
+                                    OTHER_FUEL_NON_TAXABLE -> Known.OTHER_FUEL_NON_TAXABLE
+                                    KEROSENE_ULTRA_LOW_SULFUR -> Known.KEROSENE_ULTRA_LOW_SULFUR
+                                    KEROSENE_LOW_SULFUR_NON_TAXABLE ->
+                                        Known.KEROSENE_LOW_SULFUR_NON_TAXABLE
+                                    KEROSENE_ULTRA_LOW_SULFUR_NON_TAXABLE ->
+                                        Known.KEROSENE_ULTRA_LOW_SULFUR_NON_TAXABLE
+                                    ELECTRIC_VEHICLE_CHARGING_LEVEL_1_110_VOLT ->
+                                        Known.ELECTRIC_VEHICLE_CHARGING_LEVEL_1_110_VOLT
+                                    ELECTRIC_VEHICLE_CHARGING_LEVEL_2_240_VOLT ->
+                                        Known.ELECTRIC_VEHICLE_CHARGING_LEVEL_2_240_VOLT
+                                    ELECTRIC_VEHICLE_CHARGING_LEVEL_3_480_VOLT ->
+                                        Known.ELECTRIC_VEHICLE_CHARGING_LEVEL_3_480_VOLT
+                                    BIODIESEL_BLEND_2_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_2_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_5_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_5_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_10_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_10_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_11_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_11_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_15_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_15_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_20_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_20_OFF_ROAD_NON_TAXABLE
+                                    DIESEL_1_OFF_ROAD_NON_TAXABLE ->
+                                        Known.DIESEL_1_OFF_ROAD_NON_TAXABLE
+                                    DIESEL_2_OFF_ROAD_NON_TAXABLE ->
+                                        Known.DIESEL_2_OFF_ROAD_NON_TAXABLE
+                                    DIESEL_1_PREMIUM_OFF_ROAD_NON_TAXABLE ->
+                                        Known.DIESEL_1_PREMIUM_OFF_ROAD_NON_TAXABLE
+                                    DIESEL_2_PREMIUM_OFF_ROAD_NON_TAXABLE ->
+                                        Known.DIESEL_2_PREMIUM_OFF_ROAD_NON_TAXABLE
+                                    ADDITIVE_DOSAGE -> Known.ADDITIVE_DOSAGE
+                                    ETHANOL_BLENDS_E16_TO_E84 -> Known.ETHANOL_BLENDS_E16_TO_E84
+                                    LOW_OCTANE_UNLEADED -> Known.LOW_OCTANE_UNLEADED
+                                    BLENDED_DIESEL_1_AND_2 -> Known.BLENDED_DIESEL_1_AND_2
+                                    OFF_ROAD_REGULAR_NON_TAXABLE ->
+                                        Known.OFF_ROAD_REGULAR_NON_TAXABLE
+                                    OFF_ROAD_MID_OR_PLUS_NON_TAXABLE ->
+                                        Known.OFF_ROAD_MID_OR_PLUS_NON_TAXABLE
+                                    OFF_ROAD_PREMIUM_OR_SUPER_NON_TAXABLE ->
+                                        Known.OFF_ROAD_PREMIUM_OR_SUPER_NON_TAXABLE
+                                    OFF_ROAD_MID_OR_PLUS_2_NON_TAXABLE ->
+                                        Known.OFF_ROAD_MID_OR_PLUS_2_NON_TAXABLE
+                                    OFF_ROAD_PREMIUM_OR_SUPER_2_NON_TAXABLE ->
+                                        Known.OFF_ROAD_PREMIUM_OR_SUPER_2_NON_TAXABLE
+                                    RECREATIONAL_FUEL_90_OCTANE -> Known.RECREATIONAL_FUEL_90_OCTANE
+                                    HYDROGEN_H35 -> Known.HYDROGEN_H35
+                                    HYDROGEN_H70 -> Known.HYDROGEN_H70
+                                    RENEWABLE_DIESEL_R95_OR_GREATER_OFF_ROAD_NON_TAXABLE ->
+                                        Known.RENEWABLE_DIESEL_R95_OR_GREATER_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_1_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_1_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_75_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_75_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_99_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_99_OFF_ROAD_NON_TAXABLE
+                                    BIODIESEL_BLEND_100_OFF_ROAD_NON_TAXABLE ->
+                                        Known.BIODIESEL_BLEND_100_OFF_ROAD_NON_TAXABLE
+                                    RENEWABLE_DIESEL_BIODIESEL_6_TO_20_OFF_ROAD_NON_TAXABLE ->
+                                        Known
+                                            .RENEWABLE_DIESEL_BIODIESEL_6_TO_20_OFF_ROAD_NON_TAXABLE
+                                    RENEWABLE_DIESEL_R25_HYDROTREATED_VEGETABLE_OIL_25_BLEND ->
+                                        Known
+                                            .RENEWABLE_DIESEL_R25_HYDROTREATED_VEGETABLE_OIL_25_BLEND
+                                    ELECTRIC_VEHICLE_CHARGING_LEVEL_4_800_VOLT ->
+                                        Known.ELECTRIC_VEHICLE_CHARGING_LEVEL_4_800_VOLT
+                                    ELECTRIC_VEHICLE_CHARGING_LEVEL_5_MEGAWATT ->
+                                        Known.ELECTRIC_VEHICLE_CHARGING_LEVEL_5_MEGAWATT
+                                    HYDROTREATED_VEGETABLE_OIL_100 ->
+                                        Known.HYDROTREATED_VEGETABLE_OIL_100
+                                    BIO_COMPRESSED_NATURAL_GAS -> Known.BIO_COMPRESSED_NATURAL_GAS
+                                    MISCELLANEOUS_OTHER_FUEL -> Known.MISCELLANEOUS_OTHER_FUEL
+                                    else ->
+                                        throw IncreaseInvalidDataException(
+                                            "Unknown FuelType: $value"
+                                        )
+                                }
+
+                            /**
+                             * Returns this class instance's primitive wire representation.
+                             *
+                             * This differs from the [toString] method because that method is
+                             * primarily for debugging and generally doesn't throw.
+                             *
+                             * @throws IncreaseInvalidDataException if this class instance's value
+                             *   does not have the expected primitive type.
+                             */
+                            fun asString(): String =
+                                _value().asString()
+                                    ?: throw IncreaseInvalidDataException("Value is not a String")
+
+                            private var validated: Boolean = false
+
+                            /**
+                             * Validates that the types of all values in this object match their
+                             * expected types recursively.
+                             *
+                             * This method is _not_ forwards compatible with new types from the API
+                             * for existing fields.
+                             *
+                             * @throws IncreaseInvalidDataException if any value type in this object
+                             *   doesn't match its expected type.
+                             */
+                            fun validate(): FuelType = apply {
+                                if (validated) {
+                                    return@apply
+                                }
+
+                                known()
+                                validated = true
+                            }
+
+                            fun isValid(): Boolean =
+                                try {
+                                    validate()
+                                    true
+                                } catch (e: IncreaseInvalidDataException) {
+                                    false
+                                }
+
+                            /**
+                             * Returns a score indicating how many valid values are contained in
+                             * this object recursively.
+                             *
+                             * Used for best match union deserialization.
+                             */
+                            internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                            override fun equals(other: Any?): Boolean {
+                                if (this === other) {
+                                    return true
+                                }
+
+                                return other is FuelType && value == other.value
+                            }
+
+                            override fun hashCode() = value.hashCode()
+
+                            override fun toString() = value.toString()
+                        }
+
+                        /** The unit of measure for the fuel quantity. */
+                        class FuelUnitOfMeasure
+                        @JsonCreator
+                        private constructor(private val value: JsonField<String>) : Enum {
+
+                            /**
+                             * Returns this class instance's raw value.
+                             *
+                             * This is usually only useful if this instance was deserialized from
+                             * data that doesn't match any known member, and you want to know that
+                             * value. For example, if the SDK is on an older version than the API,
+                             * then the API may respond with new members that the SDK is unaware of.
+                             */
+                            @com.fasterxml.jackson.annotation.JsonValue
+                            fun _value(): JsonField<String> = value
+
+                            companion object {
+
+                                /** Liter */
+                                val LITER = of("liter")
+
+                                /** US gallon */
+                                val US_GALLON = of("us_gallon")
+
+                                /** Imperial gallon */
+                                val IMPERIAL_GALLON = of("imperial_gallon")
+
+                                /** Kilogram */
+                                val KILOGRAM = of("kilogram")
+
+                                /** Pound */
+                                val POUND = of("pound")
+
+                                /** Charging minutes */
+                                val CHARGING_MINUTES = of("charging_minutes")
+
+                                /** Kilowatt hour */
+                                val KILOWATT_HOUR = of("kilowatt_hour")
+
+                                fun of(value: String) = FuelUnitOfMeasure(JsonField.of(value))
+                            }
+
+                            /** An enum containing [FuelUnitOfMeasure]'s known values. */
+                            enum class Known {
+                                /** Liter */
+                                LITER,
+                                /** US gallon */
+                                US_GALLON,
+                                /** Imperial gallon */
+                                IMPERIAL_GALLON,
+                                /** Kilogram */
+                                KILOGRAM,
+                                /** Pound */
+                                POUND,
+                                /** Charging minutes */
+                                CHARGING_MINUTES,
+                                /** Kilowatt hour */
+                                KILOWATT_HOUR,
+                            }
+
+                            /**
+                             * An enum containing [FuelUnitOfMeasure]'s known values, as well as an
+                             * [_UNKNOWN] member.
+                             *
+                             * An instance of [FuelUnitOfMeasure] can contain an unknown value in a
+                             * couple of cases:
+                             * - It was deserialized from data that doesn't match any known member.
+                             *   For example, if the SDK is on an older version than the API, then
+                             *   the API may respond with new members that the SDK is unaware of.
+                             * - It was constructed with an arbitrary value using the [of] method.
+                             */
+                            enum class Value {
+                                /** Liter */
+                                LITER,
+                                /** US gallon */
+                                US_GALLON,
+                                /** Imperial gallon */
+                                IMPERIAL_GALLON,
+                                /** Kilogram */
+                                KILOGRAM,
+                                /** Pound */
+                                POUND,
+                                /** Charging minutes */
+                                CHARGING_MINUTES,
+                                /** Kilowatt hour */
+                                KILOWATT_HOUR,
+                                /**
+                                 * An enum member indicating that [FuelUnitOfMeasure] was
+                                 * instantiated with an unknown value.
+                                 */
+                                _UNKNOWN,
+                            }
+
+                            /**
+                             * Returns an enum member corresponding to this class instance's value,
+                             * or [Value._UNKNOWN] if the class was instantiated with an unknown
+                             * value.
+                             *
+                             * Use the [known] method instead if you're certain the value is always
+                             * known or if you want to throw for the unknown case.
+                             */
+                            fun value(): Value =
+                                when (this) {
+                                    LITER -> Value.LITER
+                                    US_GALLON -> Value.US_GALLON
+                                    IMPERIAL_GALLON -> Value.IMPERIAL_GALLON
+                                    KILOGRAM -> Value.KILOGRAM
+                                    POUND -> Value.POUND
+                                    CHARGING_MINUTES -> Value.CHARGING_MINUTES
+                                    KILOWATT_HOUR -> Value.KILOWATT_HOUR
+                                    else -> Value._UNKNOWN
+                                }
+
+                            /**
+                             * Returns an enum member corresponding to this class instance's value.
+                             *
+                             * Use the [value] method instead if you're uncertain the value is
+                             * always known and don't want to throw for the unknown case.
+                             *
+                             * @throws IncreaseInvalidDataException if this class instance's value
+                             *   is a not a known member.
+                             */
+                            fun known(): Known =
+                                when (this) {
+                                    LITER -> Known.LITER
+                                    US_GALLON -> Known.US_GALLON
+                                    IMPERIAL_GALLON -> Known.IMPERIAL_GALLON
+                                    KILOGRAM -> Known.KILOGRAM
+                                    POUND -> Known.POUND
+                                    CHARGING_MINUTES -> Known.CHARGING_MINUTES
+                                    KILOWATT_HOUR -> Known.KILOWATT_HOUR
+                                    else ->
+                                        throw IncreaseInvalidDataException(
+                                            "Unknown FuelUnitOfMeasure: $value"
+                                        )
+                                }
+
+                            /**
+                             * Returns this class instance's primitive wire representation.
+                             *
+                             * This differs from the [toString] method because that method is
+                             * primarily for debugging and generally doesn't throw.
+                             *
+                             * @throws IncreaseInvalidDataException if this class instance's value
+                             *   does not have the expected primitive type.
+                             */
+                            fun asString(): String =
+                                _value().asString()
+                                    ?: throw IncreaseInvalidDataException("Value is not a String")
+
+                            private var validated: Boolean = false
+
+                            /**
+                             * Validates that the types of all values in this object match their
+                             * expected types recursively.
+                             *
+                             * This method is _not_ forwards compatible with new types from the API
+                             * for existing fields.
+                             *
+                             * @throws IncreaseInvalidDataException if any value type in this object
+                             *   doesn't match its expected type.
+                             */
+                            fun validate(): FuelUnitOfMeasure = apply {
+                                if (validated) {
+                                    return@apply
+                                }
+
+                                known()
+                                validated = true
+                            }
+
+                            fun isValid(): Boolean =
+                                try {
+                                    validate()
+                                    true
+                                } catch (e: IncreaseInvalidDataException) {
+                                    false
+                                }
+
+                            /**
+                             * Returns a score indicating how many valid values are contained in
+                             * this object recursively.
+                             *
+                             * Used for best match union deserialization.
+                             */
+                            internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                            override fun equals(other: Any?): Boolean {
+                                if (this === other) {
+                                    return true
+                                }
+
+                                return other is FuelUnitOfMeasure && value == other.value
+                            }
+
+                            override fun hashCode() = value.hashCode()
+
+                            override fun toString() = value.toString()
+                        }
+
+                        /** The type of fleet purchase. */
+                        class PurchaseType
+                        @JsonCreator
+                        private constructor(private val value: JsonField<String>) : Enum {
+
+                            /**
+                             * Returns this class instance's raw value.
+                             *
+                             * This is usually only useful if this instance was deserialized from
+                             * data that doesn't match any known member, and you want to know that
+                             * value. For example, if the SDK is on an older version than the API,
+                             * then the API may respond with new members that the SDK is unaware of.
+                             */
+                            @com.fasterxml.jackson.annotation.JsonValue
+                            fun _value(): JsonField<String> = value
+
+                            companion object {
+
+                                /** Fuel purchase */
+                                val FUEL_PURCHASE = of("fuel_purchase")
+
+                                /** Non-fuel purchase */
+                                val NON_FUEL_PURCHASE = of("non_fuel_purchase")
+
+                                /** Fuel and non-fuel purchase */
+                                val FUEL_AND_NON_FUEL_PURCHASE = of("fuel_and_non_fuel_purchase")
+
+                                /** Fuel purchase with multiple fuel types */
+                                val FUEL_PURCHASE_WITH_MULTIPLE_FUEL_TYPES =
+                                    of("fuel_purchase_with_multiple_fuel_types")
+
+                                fun of(value: String) = PurchaseType(JsonField.of(value))
+                            }
+
+                            /** An enum containing [PurchaseType]'s known values. */
+                            enum class Known {
+                                /** Fuel purchase */
+                                FUEL_PURCHASE,
+                                /** Non-fuel purchase */
+                                NON_FUEL_PURCHASE,
+                                /** Fuel and non-fuel purchase */
+                                FUEL_AND_NON_FUEL_PURCHASE,
+                                /** Fuel purchase with multiple fuel types */
+                                FUEL_PURCHASE_WITH_MULTIPLE_FUEL_TYPES,
+                            }
+
+                            /**
+                             * An enum containing [PurchaseType]'s known values, as well as an
+                             * [_UNKNOWN] member.
+                             *
+                             * An instance of [PurchaseType] can contain an unknown value in a
+                             * couple of cases:
+                             * - It was deserialized from data that doesn't match any known member.
+                             *   For example, if the SDK is on an older version than the API, then
+                             *   the API may respond with new members that the SDK is unaware of.
+                             * - It was constructed with an arbitrary value using the [of] method.
+                             */
+                            enum class Value {
+                                /** Fuel purchase */
+                                FUEL_PURCHASE,
+                                /** Non-fuel purchase */
+                                NON_FUEL_PURCHASE,
+                                /** Fuel and non-fuel purchase */
+                                FUEL_AND_NON_FUEL_PURCHASE,
+                                /** Fuel purchase with multiple fuel types */
+                                FUEL_PURCHASE_WITH_MULTIPLE_FUEL_TYPES,
+                                /**
+                                 * An enum member indicating that [PurchaseType] was instantiated
+                                 * with an unknown value.
+                                 */
+                                _UNKNOWN,
+                            }
+
+                            /**
+                             * Returns an enum member corresponding to this class instance's value,
+                             * or [Value._UNKNOWN] if the class was instantiated with an unknown
+                             * value.
+                             *
+                             * Use the [known] method instead if you're certain the value is always
+                             * known or if you want to throw for the unknown case.
+                             */
+                            fun value(): Value =
+                                when (this) {
+                                    FUEL_PURCHASE -> Value.FUEL_PURCHASE
+                                    NON_FUEL_PURCHASE -> Value.NON_FUEL_PURCHASE
+                                    FUEL_AND_NON_FUEL_PURCHASE -> Value.FUEL_AND_NON_FUEL_PURCHASE
+                                    FUEL_PURCHASE_WITH_MULTIPLE_FUEL_TYPES ->
+                                        Value.FUEL_PURCHASE_WITH_MULTIPLE_FUEL_TYPES
+                                    else -> Value._UNKNOWN
+                                }
+
+                            /**
+                             * Returns an enum member corresponding to this class instance's value.
+                             *
+                             * Use the [value] method instead if you're uncertain the value is
+                             * always known and don't want to throw for the unknown case.
+                             *
+                             * @throws IncreaseInvalidDataException if this class instance's value
+                             *   is a not a known member.
+                             */
+                            fun known(): Known =
+                                when (this) {
+                                    FUEL_PURCHASE -> Known.FUEL_PURCHASE
+                                    NON_FUEL_PURCHASE -> Known.NON_FUEL_PURCHASE
+                                    FUEL_AND_NON_FUEL_PURCHASE -> Known.FUEL_AND_NON_FUEL_PURCHASE
+                                    FUEL_PURCHASE_WITH_MULTIPLE_FUEL_TYPES ->
+                                        Known.FUEL_PURCHASE_WITH_MULTIPLE_FUEL_TYPES
+                                    else ->
+                                        throw IncreaseInvalidDataException(
+                                            "Unknown PurchaseType: $value"
+                                        )
+                                }
+
+                            /**
+                             * Returns this class instance's primitive wire representation.
+                             *
+                             * This differs from the [toString] method because that method is
+                             * primarily for debugging and generally doesn't throw.
+                             *
+                             * @throws IncreaseInvalidDataException if this class instance's value
+                             *   does not have the expected primitive type.
+                             */
+                            fun asString(): String =
+                                _value().asString()
+                                    ?: throw IncreaseInvalidDataException("Value is not a String")
+
+                            private var validated: Boolean = false
+
+                            /**
+                             * Validates that the types of all values in this object match their
+                             * expected types recursively.
+                             *
+                             * This method is _not_ forwards compatible with new types from the API
+                             * for existing fields.
+                             *
+                             * @throws IncreaseInvalidDataException if any value type in this object
+                             *   doesn't match its expected type.
+                             */
+                            fun validate(): PurchaseType = apply {
+                                if (validated) {
+                                    return@apply
+                                }
+
+                                known()
+                                validated = true
+                            }
+
+                            fun isValid(): Boolean =
+                                try {
+                                    validate()
+                                    true
+                                } catch (e: IncreaseInvalidDataException) {
+                                    false
+                                }
+
+                            /**
+                             * Returns a score indicating how many valid values are contained in
+                             * this object recursively.
+                             *
+                             * Used for best match union deserialization.
+                             */
+                            internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                            override fun equals(other: Any?): Boolean {
+                                if (this === other) {
+                                    return true
+                                }
+
+                                return other is PurchaseType && value == other.value
+                            }
+
+                            override fun hashCode() = value.hashCode()
+
+                            override fun toString() = value.toString()
+                        }
+
+                        /** The type of service provided. */
+                        class ServiceType
+                        @JsonCreator
+                        private constructor(private val value: JsonField<String>) : Enum {
+
+                            /**
+                             * Returns this class instance's raw value.
+                             *
+                             * This is usually only useful if this instance was deserialized from
+                             * data that doesn't match any known member, and you want to know that
+                             * value. For example, if the SDK is on an older version than the API,
+                             * then the API may respond with new members that the SDK is unaware of.
+                             */
+                            @com.fasterxml.jackson.annotation.JsonValue
+                            fun _value(): JsonField<String> = value
+
+                            companion object {
+
+                                /** Full service */
+                                val FULL_SERVICE = of("full_service")
+
+                                /** Self service */
+                                val SELF_SERVICE = of("self_service")
+
+                                /** High speed dispense */
+                                val HIGH_SPEED_DISPENSE = of("high_speed_dispense")
+
+                                fun of(value: String) = ServiceType(JsonField.of(value))
+                            }
+
+                            /** An enum containing [ServiceType]'s known values. */
+                            enum class Known {
+                                /** Full service */
+                                FULL_SERVICE,
+                                /** Self service */
+                                SELF_SERVICE,
+                                /** High speed dispense */
+                                HIGH_SPEED_DISPENSE,
+                            }
+
+                            /**
+                             * An enum containing [ServiceType]'s known values, as well as an
+                             * [_UNKNOWN] member.
+                             *
+                             * An instance of [ServiceType] can contain an unknown value in a couple
+                             * of cases:
+                             * - It was deserialized from data that doesn't match any known member.
+                             *   For example, if the SDK is on an older version than the API, then
+                             *   the API may respond with new members that the SDK is unaware of.
+                             * - It was constructed with an arbitrary value using the [of] method.
+                             */
+                            enum class Value {
+                                /** Full service */
+                                FULL_SERVICE,
+                                /** Self service */
+                                SELF_SERVICE,
+                                /** High speed dispense */
+                                HIGH_SPEED_DISPENSE,
+                                /**
+                                 * An enum member indicating that [ServiceType] was instantiated
+                                 * with an unknown value.
+                                 */
+                                _UNKNOWN,
+                            }
+
+                            /**
+                             * Returns an enum member corresponding to this class instance's value,
+                             * or [Value._UNKNOWN] if the class was instantiated with an unknown
+                             * value.
+                             *
+                             * Use the [known] method instead if you're certain the value is always
+                             * known or if you want to throw for the unknown case.
+                             */
+                            fun value(): Value =
+                                when (this) {
+                                    FULL_SERVICE -> Value.FULL_SERVICE
+                                    SELF_SERVICE -> Value.SELF_SERVICE
+                                    HIGH_SPEED_DISPENSE -> Value.HIGH_SPEED_DISPENSE
+                                    else -> Value._UNKNOWN
+                                }
+
+                            /**
+                             * Returns an enum member corresponding to this class instance's value.
+                             *
+                             * Use the [value] method instead if you're uncertain the value is
+                             * always known and don't want to throw for the unknown case.
+                             *
+                             * @throws IncreaseInvalidDataException if this class instance's value
+                             *   is a not a known member.
+                             */
+                            fun known(): Known =
+                                when (this) {
+                                    FULL_SERVICE -> Known.FULL_SERVICE
+                                    SELF_SERVICE -> Known.SELF_SERVICE
+                                    HIGH_SPEED_DISPENSE -> Known.HIGH_SPEED_DISPENSE
+                                    else ->
+                                        throw IncreaseInvalidDataException(
+                                            "Unknown ServiceType: $value"
+                                        )
+                                }
+
+                            /**
+                             * Returns this class instance's primitive wire representation.
+                             *
+                             * This differs from the [toString] method because that method is
+                             * primarily for debugging and generally doesn't throw.
+                             *
+                             * @throws IncreaseInvalidDataException if this class instance's value
+                             *   does not have the expected primitive type.
+                             */
+                            fun asString(): String =
+                                _value().asString()
+                                    ?: throw IncreaseInvalidDataException("Value is not a String")
+
+                            private var validated: Boolean = false
+
+                            /**
+                             * Validates that the types of all values in this object match their
+                             * expected types recursively.
+                             *
+                             * This method is _not_ forwards compatible with new types from the API
+                             * for existing fields.
+                             *
+                             * @throws IncreaseInvalidDataException if any value type in this object
+                             *   doesn't match its expected type.
+                             */
+                            fun validate(): ServiceType = apply {
+                                if (validated) {
+                                    return@apply
+                                }
+
+                                known()
+                                validated = true
+                            }
+
+                            fun isValid(): Boolean =
+                                try {
+                                    validate()
+                                    true
+                                } catch (e: IncreaseInvalidDataException) {
+                                    false
+                                }
+
+                            /**
+                             * Returns a score indicating how many valid values are contained in
+                             * this object recursively.
+                             *
+                             * Used for best match union deserialization.
+                             */
+                            internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                            override fun equals(other: Any?): Boolean {
+                                if (this === other) {
+                                    return true
+                                }
+
+                                return other is ServiceType && value == other.value
+                            }
+
+                            override fun hashCode() = value.hashCode()
+
+                            override fun toString() = value.toString()
+                        }
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is Fleet &&
+                                driverOrVehicleIdentifier == other.driverOrVehicleIdentifier &&
+                                fuelQuantity == other.fuelQuantity &&
+                                fuelType == other.fuelType &&
+                                fuelUnitCostAmount == other.fuelUnitCostAmount &&
+                                fuelUnitCostCurrency == other.fuelUnitCostCurrency &&
+                                fuelUnitOfMeasure == other.fuelUnitOfMeasure &&
+                                grossFuelPriceAmount == other.grossFuelPriceAmount &&
+                                grossFuelPriceCurrency == other.grossFuelPriceCurrency &&
+                                grossNonFuelPriceAmount == other.grossNonFuelPriceAmount &&
+                                grossNonFuelPriceCurrency == other.grossNonFuelPriceCurrency &&
+                                netNonFuelPriceAmount == other.netNonFuelPriceAmount &&
+                                netNonFuelPriceCurrency == other.netNonFuelPriceCurrency &&
+                                odometerReading == other.odometerReading &&
+                                purchaseType == other.purchaseType &&
+                                serviceType == other.serviceType &&
+                                additionalProperties == other.additionalProperties
+                        }
+
+                        private val hashCode: Int by lazy {
+                            Objects.hash(
+                                driverOrVehicleIdentifier,
+                                fuelQuantity,
+                                fuelType,
+                                fuelUnitCostAmount,
+                                fuelUnitCostCurrency,
+                                fuelUnitOfMeasure,
+                                grossFuelPriceAmount,
+                                grossFuelPriceCurrency,
+                                grossNonFuelPriceAmount,
+                                grossNonFuelPriceCurrency,
+                                netNonFuelPriceAmount,
+                                netNonFuelPriceCurrency,
+                                odometerReading,
+                                purchaseType,
+                                serviceType,
+                                additionalProperties,
+                            )
+                        }
+
+                        override fun hashCode(): Int = hashCode
+
+                        override fun toString() =
+                            "Fleet{driverOrVehicleIdentifier=$driverOrVehicleIdentifier, fuelQuantity=$fuelQuantity, fuelType=$fuelType, fuelUnitCostAmount=$fuelUnitCostAmount, fuelUnitCostCurrency=$fuelUnitCostCurrency, fuelUnitOfMeasure=$fuelUnitOfMeasure, grossFuelPriceAmount=$grossFuelPriceAmount, grossFuelPriceCurrency=$grossFuelPriceCurrency, grossNonFuelPriceAmount=$grossNonFuelPriceAmount, grossNonFuelPriceCurrency=$grossNonFuelPriceCurrency, netNonFuelPriceAmount=$netNonFuelPriceAmount, netNonFuelPriceCurrency=$netNonFuelPriceCurrency, odometerReading=$odometerReading, purchaseType=$purchaseType, serviceType=$serviceType, additionalProperties=$additionalProperties}"
+                    }
+
+                    override fun equals(other: Any?): Boolean {
+                        if (this === other) {
+                            return true
+                        }
+
+                        return other is Visa &&
+                            fleet == other.fleet &&
+                            additionalProperties == other.additionalProperties
+                    }
+
+                    private val hashCode: Int by lazy { Objects.hash(fleet, additionalProperties) }
+
+                    override fun hashCode(): Int = hashCode
+
+                    override fun toString() =
+                        "Visa{fleet=$fleet, additionalProperties=$additionalProperties}"
+                }
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is NetworkDetails &&
+                        category == other.category &&
+                        pulse == other.pulse &&
+                        visa == other.visa &&
+                        additionalProperties == other.additionalProperties
+                }
+
+                private val hashCode: Int by lazy {
+                    Objects.hash(category, pulse, visa, additionalProperties)
+                }
+
+                override fun hashCode(): Int = hashCode
+
+                override fun toString() =
+                    "NetworkDetails{category=$category, pulse=$pulse, visa=$visa, additionalProperties=$additionalProperties}"
             }
 
             /** Network-specific identifiers for a specific request or transaction. */
@@ -55101,6 +60015,7 @@ private constructor(
                     cardAuthorizationId == other.cardAuthorizationId &&
                     currency == other.currency &&
                     network == other.network &&
+                    networkDetails == other.networkDetails &&
                     networkIdentifiers == other.networkIdentifiers &&
                     pendingTransactionId == other.pendingTransactionId &&
                     schemeFees == other.schemeFees &&
@@ -55115,6 +60030,7 @@ private constructor(
                     cardAuthorizationId,
                     currency,
                     network,
+                    networkDetails,
                     networkIdentifiers,
                     pendingTransactionId,
                     schemeFees,
@@ -55127,7 +60043,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "CardFuelConfirmation{id=$id, cardAuthorizationId=$cardAuthorizationId, currency=$currency, network=$network, networkIdentifiers=$networkIdentifiers, pendingTransactionId=$pendingTransactionId, schemeFees=$schemeFees, type=$type, updatedAuthorizationAmount=$updatedAuthorizationAmount, additionalProperties=$additionalProperties}"
+                "CardFuelConfirmation{id=$id, cardAuthorizationId=$cardAuthorizationId, currency=$currency, network=$network, networkDetails=$networkDetails, networkIdentifiers=$networkIdentifiers, pendingTransactionId=$pendingTransactionId, schemeFees=$schemeFees, type=$type, updatedAuthorizationAmount=$updatedAuthorizationAmount, additionalProperties=$additionalProperties}"
         }
 
         /**
@@ -103392,6 +108308,7 @@ private constructor(
                 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
                 private constructor(
                     private val electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>,
+                    private val fleet: JsonField<Fleet>,
                     private val pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>,
                     private val standInProcessingReason: JsonField<StandInProcessingReason>,
                     private val terminalEntryCapability: JsonField<TerminalEntryCapability>,
@@ -103404,6 +108321,9 @@ private constructor(
                         @ExcludeMissing
                         electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator> =
                             JsonMissing.of(),
+                        @JsonProperty("fleet")
+                        @ExcludeMissing
+                        fleet: JsonField<Fleet> = JsonMissing.of(),
                         @JsonProperty("point_of_service_entry_mode")
                         @ExcludeMissing
                         pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode> =
@@ -103418,6 +108338,7 @@ private constructor(
                             JsonMissing.of(),
                     ) : this(
                         electronicCommerceIndicator,
+                        fleet,
                         pointOfServiceEntryMode,
                         standInProcessingReason,
                         terminalEntryCapability,
@@ -103434,6 +108355,16 @@ private constructor(
                      */
                     fun electronicCommerceIndicator(): ElectronicCommerceIndicator? =
                         electronicCommerceIndicator.getNullable("electronic_commerce_indicator")
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun fleet(): Fleet? = fleet.getNullable("fleet")
 
                     /**
                      * The method used to enter the cardholder's primary account number and card
@@ -103478,6 +108409,14 @@ private constructor(
                     @ExcludeMissing
                     fun _electronicCommerceIndicator(): JsonField<ElectronicCommerceIndicator> =
                         electronicCommerceIndicator
+
+                    /**
+                     * Returns the raw JSON value of [fleet].
+                     *
+                     * Unlike [fleet], this method doesn't throw if the JSON field has an unexpected
+                     * type.
+                     */
+                    @JsonProperty("fleet") @ExcludeMissing fun _fleet(): JsonField<Fleet> = fleet
 
                     /**
                      * Returns the raw JSON value of [pointOfServiceEntryMode].
@@ -103532,6 +108471,7 @@ private constructor(
                          * The following fields are required:
                          * ```kotlin
                          * .electronicCommerceIndicator()
+                         * .fleet()
                          * .pointOfServiceEntryMode()
                          * .standInProcessingReason()
                          * .terminalEntryCapability()
@@ -103546,6 +108486,7 @@ private constructor(
                         private var electronicCommerceIndicator:
                             JsonField<ElectronicCommerceIndicator>? =
                             null
+                        private var fleet: JsonField<Fleet>? = null
                         private var pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>? =
                             null
                         private var standInProcessingReason: JsonField<StandInProcessingReason>? =
@@ -103557,6 +108498,7 @@ private constructor(
 
                         internal fun from(visa: Visa) = apply {
                             electronicCommerceIndicator = visa.electronicCommerceIndicator
+                            fleet = visa.fleet
                             pointOfServiceEntryMode = visa.pointOfServiceEntryMode
                             standInProcessingReason = visa.standInProcessingReason
                             terminalEntryCapability = visa.terminalEntryCapability
@@ -103587,6 +108529,22 @@ private constructor(
                         fun electronicCommerceIndicator(
                             electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>
                         ) = apply { this.electronicCommerceIndicator = electronicCommerceIndicator }
+
+                        /**
+                         * Fleet details reported by the merchant with the authorization request.
+                         * The quantity and type of fuel are not known until fueling completes and
+                         * are reported on the Card Fuel Confirmation and Card Settlement.
+                         */
+                        fun fleet(fleet: Fleet?) = fleet(JsonField.ofNullable(fleet))
+
+                        /**
+                         * Sets [Builder.fleet] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.fleet] with a well-typed [Fleet] value
+                         * instead. This method is primarily for setting the field to an
+                         * undocumented or not yet supported value.
+                         */
+                        fun fleet(fleet: JsonField<Fleet>) = apply { this.fleet = fleet }
 
                         /**
                          * The method used to enter the cardholder's primary account number and card
@@ -103681,6 +108639,7 @@ private constructor(
                          * The following fields are required:
                          * ```kotlin
                          * .electronicCommerceIndicator()
+                         * .fleet()
                          * .pointOfServiceEntryMode()
                          * .standInProcessingReason()
                          * .terminalEntryCapability()
@@ -103694,6 +108653,7 @@ private constructor(
                                     "electronicCommerceIndicator",
                                     electronicCommerceIndicator,
                                 ),
+                                checkRequired("fleet", fleet),
                                 checkRequired("pointOfServiceEntryMode", pointOfServiceEntryMode),
                                 checkRequired("standInProcessingReason", standInProcessingReason),
                                 checkRequired("terminalEntryCapability", terminalEntryCapability),
@@ -103719,6 +108679,7 @@ private constructor(
                         }
 
                         electronicCommerceIndicator()?.validate()
+                        fleet()?.validate()
                         pointOfServiceEntryMode()?.validate()
                         standInProcessingReason()?.validate()
                         terminalEntryCapability()?.validate()
@@ -103741,6 +108702,7 @@ private constructor(
                      */
                     internal fun validity(): Int =
                         (electronicCommerceIndicator.asKnown()?.validity() ?: 0) +
+                            (fleet.asKnown()?.validity() ?: 0) +
                             (pointOfServiceEntryMode.asKnown()?.validity() ?: 0) +
                             (standInProcessingReason.asKnown()?.validity() ?: 0) +
                             (terminalEntryCapability.asKnown()?.validity() ?: 0)
@@ -104071,6 +109033,260 @@ private constructor(
                         override fun hashCode() = value.hashCode()
 
                         override fun toString() = value.toString()
+                    }
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     */
+                    class Fleet
+                    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                    private constructor(
+                        private val driverOrVehicleIdentifier: JsonField<String>,
+                        private val odometerReading: JsonField<Long>,
+                        private val additionalProperties: MutableMap<String, JsonValue>,
+                    ) {
+
+                        @JsonCreator
+                        private constructor(
+                            @JsonProperty("driver_or_vehicle_identifier")
+                            @ExcludeMissing
+                            driverOrVehicleIdentifier: JsonField<String> = JsonMissing.of(),
+                            @JsonProperty("odometer_reading")
+                            @ExcludeMissing
+                            odometerReading: JsonField<Long> = JsonMissing.of(),
+                        ) : this(driverOrVehicleIdentifier, odometerReading, mutableMapOf())
+
+                        /**
+                         * The driver or vehicle identifier entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun driverOrVehicleIdentifier(): String? =
+                            driverOrVehicleIdentifier.getNullable("driver_or_vehicle_identifier")
+
+                        /**
+                         * The odometer reading entered at the terminal.
+                         *
+                         * @throws IncreaseInvalidDataException if the JSON field has an unexpected
+                         *   type (e.g. if the server responded with an unexpected value).
+                         */
+                        fun odometerReading(): Long? =
+                            odometerReading.getNullable("odometer_reading")
+
+                        /**
+                         * Returns the raw JSON value of [driverOrVehicleIdentifier].
+                         *
+                         * Unlike [driverOrVehicleIdentifier], this method doesn't throw if the JSON
+                         * field has an unexpected type.
+                         */
+                        @JsonProperty("driver_or_vehicle_identifier")
+                        @ExcludeMissing
+                        fun _driverOrVehicleIdentifier(): JsonField<String> =
+                            driverOrVehicleIdentifier
+
+                        /**
+                         * Returns the raw JSON value of [odometerReading].
+                         *
+                         * Unlike [odometerReading], this method doesn't throw if the JSON field has
+                         * an unexpected type.
+                         */
+                        @JsonProperty("odometer_reading")
+                        @ExcludeMissing
+                        fun _odometerReading(): JsonField<Long> = odometerReading
+
+                        @JsonAnySetter
+                        private fun putAdditionalProperty(key: String, value: JsonValue) {
+                            additionalProperties.put(key, value)
+                        }
+
+                        @JsonAnyGetter
+                        @ExcludeMissing
+                        fun _additionalProperties(): Map<String, JsonValue> =
+                            Collections.unmodifiableMap(additionalProperties)
+
+                        fun toBuilder() = Builder().from(this)
+
+                        companion object {
+
+                            /**
+                             * Returns a mutable builder for constructing an instance of [Fleet].
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .odometerReading()
+                             * ```
+                             */
+                            fun builder() = Builder()
+                        }
+
+                        /** A builder for [Fleet]. */
+                        class Builder internal constructor() {
+
+                            private var driverOrVehicleIdentifier: JsonField<String>? = null
+                            private var odometerReading: JsonField<Long>? = null
+                            private var additionalProperties: MutableMap<String, JsonValue> =
+                                mutableMapOf()
+
+                            internal fun from(fleet: Fleet) = apply {
+                                driverOrVehicleIdentifier = fleet.driverOrVehicleIdentifier
+                                odometerReading = fleet.odometerReading
+                                additionalProperties = fleet.additionalProperties.toMutableMap()
+                            }
+
+                            /** The driver or vehicle identifier entered at the terminal. */
+                            fun driverOrVehicleIdentifier(driverOrVehicleIdentifier: String?) =
+                                driverOrVehicleIdentifier(
+                                    JsonField.ofNullable(driverOrVehicleIdentifier)
+                                )
+
+                            /**
+                             * Sets [Builder.driverOrVehicleIdentifier] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.driverOrVehicleIdentifier] with a
+                             * well-typed [String] value instead. This method is primarily for
+                             * setting the field to an undocumented or not yet supported value.
+                             */
+                            fun driverOrVehicleIdentifier(
+                                driverOrVehicleIdentifier: JsonField<String>
+                            ) = apply { this.driverOrVehicleIdentifier = driverOrVehicleIdentifier }
+
+                            /** The odometer reading entered at the terminal. */
+                            fun odometerReading(odometerReading: Long?) =
+                                odometerReading(JsonField.ofNullable(odometerReading))
+
+                            /**
+                             * Alias for [Builder.odometerReading].
+                             *
+                             * This unboxed primitive overload exists for backwards compatibility.
+                             */
+                            fun odometerReading(odometerReading: Long) =
+                                odometerReading(odometerReading as Long?)
+
+                            /**
+                             * Sets [Builder.odometerReading] to an arbitrary JSON value.
+                             *
+                             * You should usually call [Builder.odometerReading] with a well-typed
+                             * [Long] value instead. This method is primarily for setting the field
+                             * to an undocumented or not yet supported value.
+                             */
+                            fun odometerReading(odometerReading: JsonField<Long>) = apply {
+                                this.odometerReading = odometerReading
+                            }
+
+                            fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                                apply {
+                                    this.additionalProperties.clear()
+                                    putAllAdditionalProperties(additionalProperties)
+                                }
+
+                            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                                additionalProperties.put(key, value)
+                            }
+
+                            fun putAllAdditionalProperties(
+                                additionalProperties: Map<String, JsonValue>
+                            ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                            fun removeAdditionalProperty(key: String) = apply {
+                                additionalProperties.remove(key)
+                            }
+
+                            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                                keys.forEach(::removeAdditionalProperty)
+                            }
+
+                            /**
+                             * Returns an immutable instance of [Fleet].
+                             *
+                             * Further updates to this [Builder] will not mutate the returned
+                             * instance.
+                             *
+                             * The following fields are required:
+                             * ```kotlin
+                             * .driverOrVehicleIdentifier()
+                             * .odometerReading()
+                             * ```
+                             *
+                             * @throws IllegalStateException if any required field is unset.
+                             */
+                            fun build(): Fleet =
+                                Fleet(
+                                    checkRequired(
+                                        "driverOrVehicleIdentifier",
+                                        driverOrVehicleIdentifier,
+                                    ),
+                                    checkRequired("odometerReading", odometerReading),
+                                    additionalProperties.toMutableMap(),
+                                )
+                        }
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws IncreaseInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): Fleet = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            driverOrVehicleIdentifier()
+                            odometerReading()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: IncreaseInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        internal fun validity(): Int =
+                            (if (driverOrVehicleIdentifier.asKnown() == null) 0 else 1) +
+                                (if (odometerReading.asKnown() == null) 0 else 1)
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is Fleet &&
+                                driverOrVehicleIdentifier == other.driverOrVehicleIdentifier &&
+                                odometerReading == other.odometerReading &&
+                                additionalProperties == other.additionalProperties
+                        }
+
+                        private val hashCode: Int by lazy {
+                            Objects.hash(
+                                driverOrVehicleIdentifier,
+                                odometerReading,
+                                additionalProperties,
+                            )
+                        }
+
+                        override fun hashCode(): Int = hashCode
+
+                        override fun toString() =
+                            "Fleet{driverOrVehicleIdentifier=$driverOrVehicleIdentifier, odometerReading=$odometerReading, additionalProperties=$additionalProperties}"
                     }
 
                     /**
@@ -104841,6 +110057,7 @@ private constructor(
 
                         return other is Visa &&
                             electronicCommerceIndicator == other.electronicCommerceIndicator &&
+                            fleet == other.fleet &&
                             pointOfServiceEntryMode == other.pointOfServiceEntryMode &&
                             standInProcessingReason == other.standInProcessingReason &&
                             terminalEntryCapability == other.terminalEntryCapability &&
@@ -104850,6 +110067,7 @@ private constructor(
                     private val hashCode: Int by lazy {
                         Objects.hash(
                             electronicCommerceIndicator,
+                            fleet,
                             pointOfServiceEntryMode,
                             standInProcessingReason,
                             terminalEntryCapability,
@@ -104860,7 +110078,7 @@ private constructor(
                     override fun hashCode(): Int = hashCode
 
                     override fun toString() =
-                        "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
+                        "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, fleet=$fleet, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
                 }
 
                 override fun equals(other: Any?): Boolean {

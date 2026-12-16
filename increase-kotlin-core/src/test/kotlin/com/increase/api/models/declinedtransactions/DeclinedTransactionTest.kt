@@ -172,6 +172,18 @@ internal class DeclinedTransactionTest {
                                                         .ElectronicCommerceIndicator
                                                         .SECURE_ELECTRONIC_COMMERCE
                                                 )
+                                                .fleet(
+                                                    DeclinedTransaction.Source.CardDecline
+                                                        .NetworkDetails
+                                                        .Visa
+                                                        .Fleet
+                                                        .builder()
+                                                        .driverOrVehicleIdentifier(
+                                                            "driver_or_vehicle_identifier"
+                                                        )
+                                                        .odometerReading(0L)
+                                                        .build()
+                                                )
                                                 .pointOfServiceEntryMode(
                                                     DeclinedTransaction.Source.CardDecline
                                                         .NetworkDetails
@@ -511,6 +523,18 @@ internal class DeclinedTransactionTest {
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
                                             )
+                                            .fleet(
+                                                DeclinedTransaction.Source.CardDecline
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
+                                            )
                                             .pointOfServiceEntryMode(
                                                 DeclinedTransaction.Source.CardDecline
                                                     .NetworkDetails
@@ -846,6 +870,18 @@ internal class DeclinedTransactionTest {
                                                         .Visa
                                                         .ElectronicCommerceIndicator
                                                         .SECURE_ELECTRONIC_COMMERCE
+                                                )
+                                                .fleet(
+                                                    DeclinedTransaction.Source.CardDecline
+                                                        .NetworkDetails
+                                                        .Visa
+                                                        .Fleet
+                                                        .builder()
+                                                        .driverOrVehicleIdentifier(
+                                                            "driver_or_vehicle_identifier"
+                                                        )
+                                                        .odometerReading(0L)
+                                                        .build()
                                                 )
                                                 .pointOfServiceEntryMode(
                                                     DeclinedTransaction.Source.CardDecline

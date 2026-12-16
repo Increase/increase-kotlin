@@ -27,8 +27,8 @@ internal class AccountStatementTest {
                         .build()
                 )
                 .startingBalance(0L)
-                .statementPeriodEnd(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
-                .statementPeriodStart(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
+                .statementPeriodEnd(OffsetDateTime.parse("2020-01-01T00:00:00Z"))
+                .statementPeriodStart(OffsetDateTime.parse("2019-12-01T00:00:00Z"))
                 .type(AccountStatement.Type.ACCOUNT_STATEMENT)
                 .build()
 
@@ -48,9 +48,9 @@ internal class AccountStatementTest {
             )
         assertThat(accountStatement.startingBalance()).isEqualTo(0L)
         assertThat(accountStatement.statementPeriodEnd())
-            .isEqualTo(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
+            .isEqualTo(OffsetDateTime.parse("2020-01-01T00:00:00Z"))
         assertThat(accountStatement.statementPeriodStart())
-            .isEqualTo(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
+            .isEqualTo(OffsetDateTime.parse("2019-12-01T00:00:00Z"))
         assertThat(accountStatement.type()).isEqualTo(AccountStatement.Type.ACCOUNT_STATEMENT)
     }
 
@@ -72,8 +72,8 @@ internal class AccountStatementTest {
                         .build()
                 )
                 .startingBalance(0L)
-                .statementPeriodEnd(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
-                .statementPeriodStart(OffsetDateTime.parse("2020-01-31T23:59:59Z"))
+                .statementPeriodEnd(OffsetDateTime.parse("2020-01-01T00:00:00Z"))
+                .statementPeriodStart(OffsetDateTime.parse("2019-12-01T00:00:00Z"))
                 .type(AccountStatement.Type.ACCOUNT_STATEMENT)
                 .build()
 

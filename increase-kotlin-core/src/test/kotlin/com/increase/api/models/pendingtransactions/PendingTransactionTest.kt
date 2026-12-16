@@ -232,6 +232,18 @@ internal class PendingTransactionTest {
                                                         .ElectronicCommerceIndicator
                                                         .SECURE_ELECTRONIC_COMMERCE
                                                 )
+                                                .fleet(
+                                                    PendingTransaction.Source.CardAuthorization
+                                                        .NetworkDetails
+                                                        .Visa
+                                                        .Fleet
+                                                        .builder()
+                                                        .driverOrVehicleIdentifier(
+                                                            "driver_or_vehicle_identifier"
+                                                        )
+                                                        .odometerReading(0L)
+                                                        .build()
+                                                )
                                                 .pointOfServiceEntryMode(
                                                     PendingTransaction.Source.CardAuthorization
                                                         .NetworkDetails
@@ -665,6 +677,18 @@ internal class PendingTransactionTest {
                                                     .Visa
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
+                                            )
+                                            .fleet(
+                                                PendingTransaction.Source.CardAuthorization
+                                                    .NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
                                             )
                                             .pointOfServiceEntryMode(
                                                 PendingTransaction.Source.CardAuthorization
@@ -1104,6 +1128,18 @@ internal class PendingTransactionTest {
                                                         .Visa
                                                         .ElectronicCommerceIndicator
                                                         .SECURE_ELECTRONIC_COMMERCE
+                                                )
+                                                .fleet(
+                                                    PendingTransaction.Source.CardAuthorization
+                                                        .NetworkDetails
+                                                        .Visa
+                                                        .Fleet
+                                                        .builder()
+                                                        .driverOrVehicleIdentifier(
+                                                            "driver_or_vehicle_identifier"
+                                                        )
+                                                        .odometerReading(0L)
+                                                        .build()
                                                 )
                                                 .pointOfServiceEntryMode(
                                                     PendingTransaction.Source.CardAuthorization

@@ -3450,8 +3450,8 @@ private constructor(
         fun note(): String? = note.getNullable("note")
 
         /**
-         * The payee of the check. This will be printed in the Pay to the Order Of portion of the
-         * check.
+         * Identifies who the check is payable to. Each element represents a line. The lines are
+         * printed in the Pay to the Order Of section of the check.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -3459,7 +3459,8 @@ private constructor(
         fun payee(): List<Payee> = payee.getRequired("payee")
 
         /**
-         * The payer of the check. This will be printed on the top-left portion of the check.
+         * Identifies who is paying the check. Each element represents a line. The lines are printed
+         * in the top-left corner of the check.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -3776,8 +3777,8 @@ private constructor(
             fun note(note: JsonField<String>) = apply { this.note = note }
 
             /**
-             * The payee of the check. This will be printed in the Pay to the Order Of portion of
-             * the check.
+             * Identifies who the check is payable to. Each element represents a line. The lines are
+             * printed in the Pay to the Order Of section of the check.
              */
             fun payee(payee: List<Payee>) = payee(JsonField.of(payee))
 
@@ -3805,7 +3806,8 @@ private constructor(
             }
 
             /**
-             * The payer of the check. This will be printed on the top-left portion of the check.
+             * Identifies who is paying the check. Each element represents a line. The lines are
+             * printed in the top-left corner of the check.
              */
             fun payer(payer: List<Payer>) = payer(JsonField.of(payer))
 
@@ -4851,7 +4853,7 @@ private constructor(
             ) : this(city, line1, line2, name, phone, postalCode, state, mutableMapOf())
 
             /**
-             * The city of the check's destination.
+             * The city of the return address.
              *
              * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
              *   unexpectedly missing or null (e.g. if the server responded with an unexpected
@@ -4860,7 +4862,7 @@ private constructor(
             fun city(): String = city.getRequired("city")
 
             /**
-             * The street address of the check's destination.
+             * The first line of the return address.
              *
              * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
              *   unexpectedly missing or null (e.g. if the server responded with an unexpected
@@ -4869,7 +4871,7 @@ private constructor(
             fun line1(): String = line1.getRequired("line1")
 
             /**
-             * The second line of the address of the check's destination.
+             * The second line of the return address.
              *
              * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g.
              *   if the server responded with an unexpected value).
@@ -4895,7 +4897,7 @@ private constructor(
             fun phone(): String? = phone.getNullable("phone")
 
             /**
-             * The postal code of the check's destination.
+             * The postal code of the return address.
              *
              * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
              *   unexpectedly missing or null (e.g. if the server responded with an unexpected
@@ -4904,7 +4906,7 @@ private constructor(
             fun postalCode(): String = postalCode.getRequired("postal_code")
 
             /**
-             * The state of the check's destination.
+             * The state of the return address.
              *
              * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
              *   unexpectedly missing or null (e.g. if the server responded with an unexpected
@@ -5018,7 +5020,7 @@ private constructor(
                     additionalProperties = returnAddress.additionalProperties.toMutableMap()
                 }
 
-                /** The city of the check's destination. */
+                /** The city of the return address. */
                 fun city(city: String) = city(JsonField.of(city))
 
                 /**
@@ -5030,7 +5032,7 @@ private constructor(
                  */
                 fun city(city: JsonField<String>) = apply { this.city = city }
 
-                /** The street address of the check's destination. */
+                /** The first line of the return address. */
                 fun line1(line1: String) = line1(JsonField.of(line1))
 
                 /**
@@ -5042,7 +5044,7 @@ private constructor(
                  */
                 fun line1(line1: JsonField<String>) = apply { this.line1 = line1 }
 
-                /** The second line of the address of the check's destination. */
+                /** The second line of the return address. */
                 fun line2(line2: String?) = line2(JsonField.ofNullable(line2))
 
                 /**
@@ -5081,7 +5083,7 @@ private constructor(
                  */
                 fun phone(phone: JsonField<String>) = apply { this.phone = phone }
 
-                /** The postal code of the check's destination. */
+                /** The postal code of the return address. */
                 fun postalCode(postalCode: String) = postalCode(JsonField.of(postalCode))
 
                 /**
@@ -5095,7 +5097,7 @@ private constructor(
                     this.postalCode = postalCode
                 }
 
-                /** The state of the check's destination. */
+                /** The state of the return address. */
                 fun state(state: String) = state(JsonField.of(state))
 
                 /**
