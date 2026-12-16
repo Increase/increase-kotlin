@@ -270,6 +270,14 @@ internal class RealTimeDecisionTest {
                                                 .driverOrVehicleIdentifier(
                                                     "driver_or_vehicle_identifier"
                                                 )
+                                                .addNonFuelProductCode(
+                                                    RealTimeDecision.CardAuthorization
+                                                        .NetworkDetails
+                                                        .Visa
+                                                        .Fleet
+                                                        .NonFuelProductCode
+                                                        .MOTOR_OIL
+                                                )
                                                 .odometerReading(0L)
                                                 .build()
                                         )
@@ -497,6 +505,14 @@ internal class RealTimeDecisionTest {
                                                 .builder()
                                                 .driverOrVehicleIdentifier(
                                                     "driver_or_vehicle_identifier"
+                                                )
+                                                .addNonFuelProductCode(
+                                                    RealTimeDecision.CardBalanceInquiry
+                                                        .NetworkDetails
+                                                        .Visa
+                                                        .Fleet
+                                                        .NonFuelProductCode
+                                                        .MOTOR_OIL
                                                 )
                                                 .odometerReading(0L)
                                                 .build()
@@ -909,6 +925,13 @@ internal class RealTimeDecisionTest {
                                             .driverOrVehicleIdentifier(
                                                 "driver_or_vehicle_identifier"
                                             )
+                                            .addNonFuelProductCode(
+                                                RealTimeDecision.CardAuthorization.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .NonFuelProductCode
+                                                    .MOTOR_OIL
+                                            )
                                             .odometerReading(0L)
                                             .build()
                                     )
@@ -1127,6 +1150,13 @@ internal class RealTimeDecisionTest {
                                             .builder()
                                             .driverOrVehicleIdentifier(
                                                 "driver_or_vehicle_identifier"
+                                            )
+                                            .addNonFuelProductCode(
+                                                RealTimeDecision.CardBalanceInquiry.NetworkDetails
+                                                    .Visa
+                                                    .Fleet
+                                                    .NonFuelProductCode
+                                                    .MOTOR_OIL
                                             )
                                             .odometerReading(0L)
                                             .build()
@@ -1555,6 +1585,14 @@ internal class RealTimeDecisionTest {
                                                 .driverOrVehicleIdentifier(
                                                     "driver_or_vehicle_identifier"
                                                 )
+                                                .addNonFuelProductCode(
+                                                    RealTimeDecision.CardAuthorization
+                                                        .NetworkDetails
+                                                        .Visa
+                                                        .Fleet
+                                                        .NonFuelProductCode
+                                                        .MOTOR_OIL
+                                                )
                                                 .odometerReading(0L)
                                                 .build()
                                         )
@@ -1782,6 +1820,14 @@ internal class RealTimeDecisionTest {
                                                 .builder()
                                                 .driverOrVehicleIdentifier(
                                                     "driver_or_vehicle_identifier"
+                                                )
+                                                .addNonFuelProductCode(
+                                                    RealTimeDecision.CardBalanceInquiry
+                                                        .NetworkDetails
+                                                        .Visa
+                                                        .Fleet
+                                                        .NonFuelProductCode
+                                                        .MOTOR_OIL
                                                 )
                                                 .odometerReading(0L)
                                                 .build()
