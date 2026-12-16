@@ -4,7 +4,6 @@ package com.increase.api.models.accounts
 
 import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import com.increase.api.core.jsonMapper
-import java.time.LocalDate
 import java.time.OffsetDateTime
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -28,15 +27,6 @@ internal class AccountListPageResponseTest {
                         .idempotencyKey(null)
                         .informationalEntityId(null)
                         .interestRate("0.055")
-                        .loan(
-                            Account.Loan.builder()
-                                .creditLimit(0L)
-                                .gracePeriodDays(0L)
-                                .maturityDate(LocalDate.parse("2019-12-27"))
-                                .statementDayOfMonth(0L)
-                                .statementPaymentType(Account.Loan.StatementPaymentType.BALANCE)
-                                .build()
-                        )
                         .name("My first account!")
                         .programId("program_i2v2os4mwza1oetokh9i")
                         .status(Account.Status.OPEN)
@@ -60,15 +50,6 @@ internal class AccountListPageResponseTest {
                     .idempotencyKey(null)
                     .informationalEntityId(null)
                     .interestRate("0.055")
-                    .loan(
-                        Account.Loan.builder()
-                            .creditLimit(0L)
-                            .gracePeriodDays(0L)
-                            .maturityDate(LocalDate.parse("2019-12-27"))
-                            .statementDayOfMonth(0L)
-                            .statementPaymentType(Account.Loan.StatementPaymentType.BALANCE)
-                            .build()
-                    )
                     .name("My first account!")
                     .programId("program_i2v2os4mwza1oetokh9i")
                     .status(Account.Status.OPEN)
@@ -96,15 +77,6 @@ internal class AccountListPageResponseTest {
                         .idempotencyKey(null)
                         .informationalEntityId(null)
                         .interestRate("0.055")
-                        .loan(
-                            Account.Loan.builder()
-                                .creditLimit(0L)
-                                .gracePeriodDays(0L)
-                                .maturityDate(LocalDate.parse("2019-12-27"))
-                                .statementDayOfMonth(0L)
-                                .statementPaymentType(Account.Loan.StatementPaymentType.BALANCE)
-                                .build()
-                        )
                         .name("My first account!")
                         .programId("program_i2v2os4mwza1oetokh9i")
                         .status(Account.Status.OPEN)

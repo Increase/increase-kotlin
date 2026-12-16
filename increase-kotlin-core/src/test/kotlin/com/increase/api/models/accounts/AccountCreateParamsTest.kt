@@ -2,7 +2,7 @@
 
 package com.increase.api.models.accounts
 
-import java.time.LocalDate
+import com.increase.api.core.JsonValue
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -17,11 +17,7 @@ internal class AccountCreateParamsTest {
             .informationalEntityId("informational_entity_id")
             .loan(
                 AccountCreateParams.Loan.builder()
-                    .creditLimit(0L)
-                    .gracePeriodDays(0L)
-                    .maturityDate(LocalDate.parse("2019-12-27"))
-                    .statementDayOfMonth(1L)
-                    .statementPaymentType(AccountCreateParams.Loan.StatementPaymentType.BALANCE)
+                    .putAdditionalProperty("foo", JsonValue.from("bar"))
                     .build()
             )
             .programId("program_i2v2os4mwza1oetokh9i")
@@ -38,11 +34,7 @@ internal class AccountCreateParamsTest {
                 .informationalEntityId("informational_entity_id")
                 .loan(
                     AccountCreateParams.Loan.builder()
-                        .creditLimit(0L)
-                        .gracePeriodDays(0L)
-                        .maturityDate(LocalDate.parse("2019-12-27"))
-                        .statementDayOfMonth(1L)
-                        .statementPaymentType(AccountCreateParams.Loan.StatementPaymentType.BALANCE)
+                        .putAdditionalProperty("foo", JsonValue.from("bar"))
                         .build()
                 )
                 .programId("program_i2v2os4mwza1oetokh9i")
@@ -57,11 +49,7 @@ internal class AccountCreateParamsTest {
         assertThat(body.loan())
             .isEqualTo(
                 AccountCreateParams.Loan.builder()
-                    .creditLimit(0L)
-                    .gracePeriodDays(0L)
-                    .maturityDate(LocalDate.parse("2019-12-27"))
-                    .statementDayOfMonth(1L)
-                    .statementPaymentType(AccountCreateParams.Loan.StatementPaymentType.BALANCE)
+                    .putAdditionalProperty("foo", JsonValue.from("bar"))
                     .build()
             )
         assertThat(body.programId()).isEqualTo("program_i2v2os4mwza1oetokh9i")

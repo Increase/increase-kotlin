@@ -6,7 +6,6 @@ import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import com.increase.api.client.okhttp.IncreaseOkHttpClient
 import com.increase.api.core.jsonMapper
 import com.increase.api.models.accounts.Account
-import java.time.LocalDate
 import java.time.OffsetDateTime
 import kotlin.reflect.full.memberFunctions
 import kotlin.reflect.jvm.javaMethod
@@ -126,15 +125,6 @@ internal class ProGuardCompatibilityTest {
                 .idempotencyKey(null)
                 .informationalEntityId(null)
                 .interestRate("0.055")
-                .loan(
-                    Account.Loan.builder()
-                        .creditLimit(0L)
-                        .gracePeriodDays(0L)
-                        .maturityDate(LocalDate.parse("2019-12-27"))
-                        .statementDayOfMonth(0L)
-                        .statementPaymentType(Account.Loan.StatementPaymentType.BALANCE)
-                        .build()
-                )
                 .name("My first account!")
                 .programId("program_i2v2os4mwza1oetokh9i")
                 .status(Account.Status.OPEN)
