@@ -253,7 +253,7 @@ private constructor(
 
     /**
      * If the recipient fulfills the drawdown request by sending funds, then this will be the
-     * identifier of the corresponding Transaction.
+     * identifier of the corresponding Inbound Wire Transfer.
      *
      * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -819,7 +819,7 @@ private constructor(
 
         /**
          * If the recipient fulfills the drawdown request by sending funds, then this will be the
-         * identifier of the corresponding Transaction.
+         * identifier of the corresponding Inbound Wire Transfer.
          */
         fun fulfillmentInboundWireTransferId(fulfillmentInboundWireTransferId: String?) =
             fulfillmentInboundWireTransferId(JsonField.ofNullable(fulfillmentInboundWireTransferId))

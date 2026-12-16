@@ -424,6 +424,12 @@ internal class CardDisputeCreateParamsTest {
                                     .canceledAt(LocalDate.parse("2019-12-27"))
                                     .build()
                             )
+                            .neverDelivered(
+                                CardDisputeCreateParams.Visa.ConsumerMerchandiseNotReceived
+                                    .NeverDelivered
+                                    .builder()
+                                    .build()
+                            )
                             .noCancellation(
                                 CardDisputeCreateParams.Visa.ConsumerMerchandiseNotReceived
                                     .NoCancellation
@@ -1133,6 +1139,12 @@ internal class CardDisputeCreateParamsTest {
                                         .canceledAt(LocalDate.parse("2019-12-27"))
                                         .build()
                                 )
+                                .neverDelivered(
+                                    CardDisputeCreateParams.Visa.ConsumerMerchandiseNotReceived
+                                        .NeverDelivered
+                                        .builder()
+                                        .build()
+                                )
                                 .noCancellation(
                                     CardDisputeCreateParams.Visa.ConsumerMerchandiseNotReceived
                                         .NoCancellation
@@ -1818,6 +1830,12 @@ internal class CardDisputeCreateParamsTest {
                                     .MerchantCancellation
                                     .builder()
                                     .canceledAt(LocalDate.parse("2019-12-27"))
+                                    .build()
+                            )
+                            .neverDelivered(
+                                CardDisputeCreateParams.Visa.ConsumerMerchandiseNotReceived
+                                    .NeverDelivered
+                                    .builder()
                                     .build()
                             )
                             .noCancellation(

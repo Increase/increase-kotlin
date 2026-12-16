@@ -263,6 +263,16 @@ internal class RealTimeDecisionTest {
                                                 .ElectronicCommerceIndicator
                                                 .SECURE_ELECTRONIC_COMMERCE
                                         )
+                                        .fleet(
+                                            RealTimeDecision.CardAuthorization.NetworkDetails.Visa
+                                                .Fleet
+                                                .builder()
+                                                .driverOrVehicleIdentifier(
+                                                    "driver_or_vehicle_identifier"
+                                                )
+                                                .odometerReading(0L)
+                                                .build()
+                                        )
                                         .pointOfServiceEntryMode(
                                             RealTimeDecision.CardAuthorization.NetworkDetails.Visa
                                                 .PointOfServiceEntryMode
@@ -480,6 +490,16 @@ internal class RealTimeDecisionTest {
                                             RealTimeDecision.CardBalanceInquiry.NetworkDetails.Visa
                                                 .ElectronicCommerceIndicator
                                                 .MAIL_PHONE_ORDER
+                                        )
+                                        .fleet(
+                                            RealTimeDecision.CardBalanceInquiry.NetworkDetails.Visa
+                                                .Fleet
+                                                .builder()
+                                                .driverOrVehicleIdentifier(
+                                                    "driver_or_vehicle_identifier"
+                                                )
+                                                .odometerReading(0L)
+                                                .build()
                                         )
                                         .pointOfServiceEntryMode(
                                             RealTimeDecision.CardBalanceInquiry.NetworkDetails.Visa
@@ -883,6 +903,15 @@ internal class RealTimeDecisionTest {
                                             .ElectronicCommerceIndicator
                                             .SECURE_ELECTRONIC_COMMERCE
                                     )
+                                    .fleet(
+                                        RealTimeDecision.CardAuthorization.NetworkDetails.Visa.Fleet
+                                            .builder()
+                                            .driverOrVehicleIdentifier(
+                                                "driver_or_vehicle_identifier"
+                                            )
+                                            .odometerReading(0L)
+                                            .build()
+                                    )
                                     .pointOfServiceEntryMode(
                                         RealTimeDecision.CardAuthorization.NetworkDetails.Visa
                                             .PointOfServiceEntryMode
@@ -1091,6 +1120,16 @@ internal class RealTimeDecisionTest {
                                         RealTimeDecision.CardBalanceInquiry.NetworkDetails.Visa
                                             .ElectronicCommerceIndicator
                                             .MAIL_PHONE_ORDER
+                                    )
+                                    .fleet(
+                                        RealTimeDecision.CardBalanceInquiry.NetworkDetails.Visa
+                                            .Fleet
+                                            .builder()
+                                            .driverOrVehicleIdentifier(
+                                                "driver_or_vehicle_identifier"
+                                            )
+                                            .odometerReading(0L)
+                                            .build()
                                     )
                                     .pointOfServiceEntryMode(
                                         RealTimeDecision.CardBalanceInquiry.NetworkDetails.Visa
@@ -1509,6 +1548,16 @@ internal class RealTimeDecisionTest {
                                                 .ElectronicCommerceIndicator
                                                 .SECURE_ELECTRONIC_COMMERCE
                                         )
+                                        .fleet(
+                                            RealTimeDecision.CardAuthorization.NetworkDetails.Visa
+                                                .Fleet
+                                                .builder()
+                                                .driverOrVehicleIdentifier(
+                                                    "driver_or_vehicle_identifier"
+                                                )
+                                                .odometerReading(0L)
+                                                .build()
+                                        )
                                         .pointOfServiceEntryMode(
                                             RealTimeDecision.CardAuthorization.NetworkDetails.Visa
                                                 .PointOfServiceEntryMode
@@ -1726,6 +1775,16 @@ internal class RealTimeDecisionTest {
                                             RealTimeDecision.CardBalanceInquiry.NetworkDetails.Visa
                                                 .ElectronicCommerceIndicator
                                                 .MAIL_PHONE_ORDER
+                                        )
+                                        .fleet(
+                                            RealTimeDecision.CardBalanceInquiry.NetworkDetails.Visa
+                                                .Fleet
+                                                .builder()
+                                                .driverOrVehicleIdentifier(
+                                                    "driver_or_vehicle_identifier"
+                                                )
+                                                .odometerReading(0L)
+                                                .build()
                                         )
                                         .pointOfServiceEntryMode(
                                             RealTimeDecision.CardBalanceInquiry.NetworkDetails.Visa

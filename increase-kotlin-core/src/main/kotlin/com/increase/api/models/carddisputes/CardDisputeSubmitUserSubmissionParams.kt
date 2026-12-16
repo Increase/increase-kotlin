@@ -15412,6 +15412,7 @@ private constructor(
                 private val delayed: JsonField<Delayed>,
                 private val deliveredToWrongLocation: JsonField<DeliveredToWrongLocation>,
                 private val merchantCancellation: JsonField<MerchantCancellation>,
+                private val neverDelivered: JsonField<NeverDelivered>,
                 private val noCancellation: JsonField<NoCancellation>,
                 private val additionalProperties: MutableMap<String, JsonValue>,
             ) {
@@ -15449,6 +15450,9 @@ private constructor(
                     @JsonProperty("merchant_cancellation")
                     @ExcludeMissing
                     merchantCancellation: JsonField<MerchantCancellation> = JsonMissing.of(),
+                    @JsonProperty("never_delivered")
+                    @ExcludeMissing
+                    neverDelivered: JsonField<NeverDelivered> = JsonMissing.of(),
                     @JsonProperty("no_cancellation")
                     @ExcludeMissing
                     noCancellation: JsonField<NoCancellation> = JsonMissing.of(),
@@ -15462,6 +15466,7 @@ private constructor(
                     delayed,
                     deliveredToWrongLocation,
                     merchantCancellation,
+                    neverDelivered,
                     noCancellation,
                     mutableMapOf(),
                 )
@@ -15555,6 +15560,15 @@ private constructor(
                  */
                 fun merchantCancellation(): MerchantCancellation? =
                     merchantCancellation.getNullable("merchant_cancellation")
+
+                /**
+                 * Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+                 *
+                 * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                 *   (e.g. if the server responded with an unexpected value).
+                 */
+                fun neverDelivered(): NeverDelivered? =
+                    neverDelivered.getNullable("never_delivered")
 
                 /**
                  * No cancellation. Required if and only if `cancellation_outcome` is
@@ -15661,6 +15675,16 @@ private constructor(
                 fun _merchantCancellation(): JsonField<MerchantCancellation> = merchantCancellation
 
                 /**
+                 * Returns the raw JSON value of [neverDelivered].
+                 *
+                 * Unlike [neverDelivered], this method doesn't throw if the JSON field has an
+                 * unexpected type.
+                 */
+                @JsonProperty("never_delivered")
+                @ExcludeMissing
+                fun _neverDelivered(): JsonField<NeverDelivered> = neverDelivered
+
+                /**
                  * Returns the raw JSON value of [noCancellation].
                  *
                  * Unlike [noCancellation], this method doesn't throw if the JSON field has an
@@ -15718,6 +15742,7 @@ private constructor(
                         JsonMissing.of()
                     private var merchantCancellation: JsonField<MerchantCancellation> =
                         JsonMissing.of()
+                    private var neverDelivered: JsonField<NeverDelivered> = JsonMissing.of()
                     private var noCancellation: JsonField<NoCancellation> = JsonMissing.of()
                     private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
@@ -15738,6 +15763,7 @@ private constructor(
                         deliveredToWrongLocation =
                             consumerMerchandiseNotReceived.deliveredToWrongLocation
                         merchantCancellation = consumerMerchandiseNotReceived.merchantCancellation
+                        neverDelivered = consumerMerchandiseNotReceived.neverDelivered
                         noCancellation = consumerMerchandiseNotReceived.noCancellation
                         additionalProperties =
                             consumerMerchandiseNotReceived.additionalProperties.toMutableMap()
@@ -15903,6 +15929,24 @@ private constructor(
                     ) = apply { this.merchantCancellation = merchantCancellation }
 
                     /**
+                     * Never delivered. Required if and only if `delivery_issue` is
+                     * `never_delivered`.
+                     */
+                    fun neverDelivered(neverDelivered: NeverDelivered) =
+                        neverDelivered(JsonField.of(neverDelivered))
+
+                    /**
+                     * Sets [Builder.neverDelivered] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.neverDelivered] with a well-typed
+                     * [NeverDelivered] value instead. This method is primarily for setting the
+                     * field to an undocumented or not yet supported value.
+                     */
+                    fun neverDelivered(neverDelivered: JsonField<NeverDelivered>) = apply {
+                        this.neverDelivered = neverDelivered
+                    }
+
+                    /**
                      * No cancellation. Required if and only if `cancellation_outcome` is
                      * `no_cancellation`.
                      */
@@ -15972,6 +16016,7 @@ private constructor(
                             delayed,
                             deliveredToWrongLocation,
                             merchantCancellation,
+                            neverDelivered,
                             noCancellation,
                             additionalProperties.toMutableMap(),
                         )
@@ -16003,6 +16048,7 @@ private constructor(
                     delayed()?.validate()
                     deliveredToWrongLocation()?.validate()
                     merchantCancellation()?.validate()
+                    neverDelivered()?.validate()
                     noCancellation()?.validate()
                     validated = true
                 }
@@ -16031,6 +16077,7 @@ private constructor(
                         (delayed.asKnown()?.validity() ?: 0) +
                         (deliveredToWrongLocation.asKnown()?.validity() ?: 0) +
                         (merchantCancellation.asKnown()?.validity() ?: 0) +
+                        (neverDelivered.asKnown()?.validity() ?: 0) +
                         (noCancellation.asKnown()?.validity() ?: 0)
 
                 /** Cancellation outcome. */
@@ -16217,21 +16264,36 @@ private constructor(
 
                     companion object {
 
-                        /** Delayed. */
+                        /**
+                         * The merchandise was delivered, but after the last expected receipt date.
+                         */
                         val DELAYED = of("delayed")
 
-                        /** Delivered to wrong location. */
+                        /**
+                         * The merchandise was delivered to a location other than the one agreed
+                         * with the merchant.
+                         */
                         val DELIVERED_TO_WRONG_LOCATION = of("delivered_to_wrong_location")
+
+                        /** The merchandise was not delivered by the last expected receipt date. */
+                        val NEVER_DELIVERED = of("never_delivered")
 
                         fun of(value: String) = DeliveryIssue(JsonField.of(value))
                     }
 
                     /** An enum containing [DeliveryIssue]'s known values. */
                     enum class Known {
-                        /** Delayed. */
+                        /**
+                         * The merchandise was delivered, but after the last expected receipt date.
+                         */
                         DELAYED,
-                        /** Delivered to wrong location. */
+                        /**
+                         * The merchandise was delivered to a location other than the one agreed
+                         * with the merchant.
+                         */
                         DELIVERED_TO_WRONG_LOCATION,
+                        /** The merchandise was not delivered by the last expected receipt date. */
+                        NEVER_DELIVERED,
                     }
 
                     /**
@@ -16246,10 +16308,17 @@ private constructor(
                      * - It was constructed with an arbitrary value using the [of] method.
                      */
                     enum class Value {
-                        /** Delayed. */
+                        /**
+                         * The merchandise was delivered, but after the last expected receipt date.
+                         */
                         DELAYED,
-                        /** Delivered to wrong location. */
+                        /**
+                         * The merchandise was delivered to a location other than the one agreed
+                         * with the merchant.
+                         */
                         DELIVERED_TO_WRONG_LOCATION,
+                        /** The merchandise was not delivered by the last expected receipt date. */
+                        NEVER_DELIVERED,
                         /**
                          * An enum member indicating that [DeliveryIssue] was instantiated with an
                          * unknown value.
@@ -16268,6 +16337,7 @@ private constructor(
                         when (this) {
                             DELAYED -> Value.DELAYED
                             DELIVERED_TO_WRONG_LOCATION -> Value.DELIVERED_TO_WRONG_LOCATION
+                            NEVER_DELIVERED -> Value.NEVER_DELIVERED
                             else -> Value._UNKNOWN
                         }
 
@@ -16284,6 +16354,7 @@ private constructor(
                         when (this) {
                             DELAYED -> Known.DELAYED
                             DELIVERED_TO_WRONG_LOCATION -> Known.DELIVERED_TO_WRONG_LOCATION
+                            NEVER_DELIVERED -> Known.NEVER_DELIVERED
                             else ->
                                 throw IncreaseInvalidDataException("Unknown DeliveryIssue: $value")
                         }
@@ -18214,6 +18285,133 @@ private constructor(
                 }
 
                 /**
+                 * Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+                 */
+                class NeverDelivered
+                @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                private constructor(
+                    private val additionalProperties: MutableMap<String, JsonValue>
+                ) {
+
+                    @JsonCreator private constructor() : this(mutableMapOf())
+
+                    @JsonAnySetter
+                    private fun putAdditionalProperty(key: String, value: JsonValue) {
+                        additionalProperties.put(key, value)
+                    }
+
+                    @JsonAnyGetter
+                    @ExcludeMissing
+                    fun _additionalProperties(): Map<String, JsonValue> =
+                        Collections.unmodifiableMap(additionalProperties)
+
+                    fun toBuilder() = Builder().from(this)
+
+                    companion object {
+
+                        /**
+                         * Returns a mutable builder for constructing an instance of
+                         * [NeverDelivered].
+                         */
+                        fun builder() = Builder()
+                    }
+
+                    /** A builder for [NeverDelivered]. */
+                    class Builder internal constructor() {
+
+                        private var additionalProperties: MutableMap<String, JsonValue> =
+                            mutableMapOf()
+
+                        internal fun from(neverDelivered: NeverDelivered) = apply {
+                            additionalProperties =
+                                neverDelivered.additionalProperties.toMutableMap()
+                        }
+
+                        fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                            apply {
+                                this.additionalProperties.clear()
+                                putAllAdditionalProperties(additionalProperties)
+                            }
+
+                        fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                            additionalProperties.put(key, value)
+                        }
+
+                        fun putAllAdditionalProperties(
+                            additionalProperties: Map<String, JsonValue>
+                        ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                        fun removeAdditionalProperty(key: String) = apply {
+                            additionalProperties.remove(key)
+                        }
+
+                        fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                            keys.forEach(::removeAdditionalProperty)
+                        }
+
+                        /**
+                         * Returns an immutable instance of [NeverDelivered].
+                         *
+                         * Further updates to this [Builder] will not mutate the returned instance.
+                         */
+                        fun build(): NeverDelivered =
+                            NeverDelivered(additionalProperties.toMutableMap())
+                    }
+
+                    private var validated: Boolean = false
+
+                    /**
+                     * Validates that the types of all values in this object match their expected
+                     * types recursively.
+                     *
+                     * This method is _not_ forwards compatible with new types from the API for
+                     * existing fields.
+                     *
+                     * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                     *   match its expected type.
+                     */
+                    fun validate(): NeverDelivered = apply {
+                        if (validated) {
+                            return@apply
+                        }
+
+                        validated = true
+                    }
+
+                    fun isValid(): Boolean =
+                        try {
+                            validate()
+                            true
+                        } catch (e: IncreaseInvalidDataException) {
+                            false
+                        }
+
+                    /**
+                     * Returns a score indicating how many valid values are contained in this object
+                     * recursively.
+                     *
+                     * Used for best match union deserialization.
+                     */
+                    internal fun validity(): Int = 0
+
+                    override fun equals(other: Any?): Boolean {
+                        if (this === other) {
+                            return true
+                        }
+
+                        return other is NeverDelivered &&
+                            additionalProperties == other.additionalProperties
+                    }
+
+                    private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+                    override fun hashCode(): Int = hashCode
+
+                    override fun toString() =
+                        "NeverDelivered{additionalProperties=$additionalProperties}"
+                }
+
+                /**
                  * No cancellation. Required if and only if `cancellation_outcome` is
                  * `no_cancellation`.
                  */
@@ -18357,6 +18555,7 @@ private constructor(
                         delayed == other.delayed &&
                         deliveredToWrongLocation == other.deliveredToWrongLocation &&
                         merchantCancellation == other.merchantCancellation &&
+                        neverDelivered == other.neverDelivered &&
                         noCancellation == other.noCancellation &&
                         additionalProperties == other.additionalProperties
                 }
@@ -18372,6 +18571,7 @@ private constructor(
                         delayed,
                         deliveredToWrongLocation,
                         merchantCancellation,
+                        neverDelivered,
                         noCancellation,
                         additionalProperties,
                     )
@@ -18380,7 +18580,7 @@ private constructor(
                 override fun hashCode(): Int = hashCode
 
                 override fun toString() =
-                    "ConsumerMerchandiseNotReceived{cancellationOutcome=$cancellationOutcome, deliveryIssue=$deliveryIssue, lastExpectedReceiptAt=$lastExpectedReceiptAt, merchantResolutionAttempted=$merchantResolutionAttempted, purchaseInfoAndExplanation=$purchaseInfoAndExplanation, cardholderCancellationPriorToExpectedReceipt=$cardholderCancellationPriorToExpectedReceipt, delayed=$delayed, deliveredToWrongLocation=$deliveredToWrongLocation, merchantCancellation=$merchantCancellation, noCancellation=$noCancellation, additionalProperties=$additionalProperties}"
+                    "ConsumerMerchandiseNotReceived{cancellationOutcome=$cancellationOutcome, deliveryIssue=$deliveryIssue, lastExpectedReceiptAt=$lastExpectedReceiptAt, merchantResolutionAttempted=$merchantResolutionAttempted, purchaseInfoAndExplanation=$purchaseInfoAndExplanation, cardholderCancellationPriorToExpectedReceipt=$cardholderCancellationPriorToExpectedReceipt, delayed=$delayed, deliveredToWrongLocation=$deliveredToWrongLocation, merchantCancellation=$merchantCancellation, neverDelivered=$neverDelivered, noCancellation=$noCancellation, additionalProperties=$additionalProperties}"
             }
 
             /**

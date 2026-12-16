@@ -203,6 +203,18 @@ internal class CardAuthorizationCreateResponseTest {
                                                                 .ElectronicCommerceIndicator
                                                                 .SECURE_ELECTRONIC_COMMERCE
                                                         )
+                                                        .fleet(
+                                                            DeclinedTransaction.Source.CardDecline
+                                                                .NetworkDetails
+                                                                .Visa
+                                                                .Fleet
+                                                                .builder()
+                                                                .driverOrVehicleIdentifier(
+                                                                    "driver_or_vehicle_identifier"
+                                                                )
+                                                                .odometerReading(0L)
+                                                                .build()
+                                                        )
                                                         .pointOfServiceEntryMode(
                                                             DeclinedTransaction.Source.CardDecline
                                                                 .NetworkDetails
@@ -646,6 +658,19 @@ internal class CardAuthorizationCreateResponseTest {
                                                                 .Visa
                                                                 .ElectronicCommerceIndicator
                                                                 .SECURE_ELECTRONIC_COMMERCE
+                                                        )
+                                                        .fleet(
+                                                            PendingTransaction.Source
+                                                                .CardAuthorization
+                                                                .NetworkDetails
+                                                                .Visa
+                                                                .Fleet
+                                                                .builder()
+                                                                .driverOrVehicleIdentifier(
+                                                                    "driver_or_vehicle_identifier"
+                                                                )
+                                                                .odometerReading(0L)
+                                                                .build()
                                                         )
                                                         .pointOfServiceEntryMode(
                                                             PendingTransaction.Source
@@ -1096,6 +1121,18 @@ internal class CardAuthorizationCreateResponseTest {
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
                                                     )
+                                                    .fleet(
+                                                        DeclinedTransaction.Source.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
+                                                    )
                                                     .pointOfServiceEntryMode(
                                                         DeclinedTransaction.Source.CardDecline
                                                             .NetworkDetails
@@ -1523,6 +1560,18 @@ internal class CardAuthorizationCreateResponseTest {
                                                             .Visa
                                                             .ElectronicCommerceIndicator
                                                             .SECURE_ELECTRONIC_COMMERCE
+                                                    )
+                                                    .fleet(
+                                                        PendingTransaction.Source.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .builder()
+                                                            .driverOrVehicleIdentifier(
+                                                                "driver_or_vehicle_identifier"
+                                                            )
+                                                            .odometerReading(0L)
+                                                            .build()
                                                     )
                                                     .pointOfServiceEntryMode(
                                                         PendingTransaction.Source.CardAuthorization
@@ -1964,6 +2013,18 @@ internal class CardAuthorizationCreateResponseTest {
                                                                 .Visa
                                                                 .ElectronicCommerceIndicator
                                                                 .SECURE_ELECTRONIC_COMMERCE
+                                                        )
+                                                        .fleet(
+                                                            DeclinedTransaction.Source.CardDecline
+                                                                .NetworkDetails
+                                                                .Visa
+                                                                .Fleet
+                                                                .builder()
+                                                                .driverOrVehicleIdentifier(
+                                                                    "driver_or_vehicle_identifier"
+                                                                )
+                                                                .odometerReading(0L)
+                                                                .build()
                                                         )
                                                         .pointOfServiceEntryMode(
                                                             DeclinedTransaction.Source.CardDecline
@@ -2408,6 +2469,19 @@ internal class CardAuthorizationCreateResponseTest {
                                                                 .Visa
                                                                 .ElectronicCommerceIndicator
                                                                 .SECURE_ELECTRONIC_COMMERCE
+                                                        )
+                                                        .fleet(
+                                                            PendingTransaction.Source
+                                                                .CardAuthorization
+                                                                .NetworkDetails
+                                                                .Visa
+                                                                .Fleet
+                                                                .builder()
+                                                                .driverOrVehicleIdentifier(
+                                                                    "driver_or_vehicle_identifier"
+                                                                )
+                                                                .odometerReading(0L)
+                                                                .build()
                                                         )
                                                         .pointOfServiceEntryMode(
                                                             PendingTransaction.Source

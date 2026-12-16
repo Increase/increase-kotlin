@@ -36,7 +36,7 @@ private constructor(
     fun balance(): Long? = body.balance()
 
     /**
-     * The identifier of the Card to be authorized.
+     * The identifier of the Card to make the balance inquiry on.
      *
      * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -52,7 +52,7 @@ private constructor(
     fun declineReason(): DeclineReason? = body.declineReason()
 
     /**
-     * The identifier of the Digital Wallet Token to be authorized.
+     * The identifier of the Digital Wallet Token to make the balance inquiry on.
      *
      * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -138,7 +138,7 @@ private constructor(
     fun networkRiskScore(): Long? = body.networkRiskScore()
 
     /**
-     * The identifier of the Physical Card to be authorized.
+     * The identifier of the Physical Card to make the balance inquiry on.
      *
      * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -324,7 +324,7 @@ private constructor(
          */
         fun balance(balance: JsonField<Long>) = apply { body.balance(balance) }
 
-        /** The identifier of the Card to be authorized. */
+        /** The identifier of the Card to make the balance inquiry on. */
         fun cardId(cardId: String) = apply { body.cardId(cardId) }
 
         /**
@@ -351,7 +351,7 @@ private constructor(
             body.declineReason(declineReason)
         }
 
-        /** The identifier of the Digital Wallet Token to be authorized. */
+        /** The identifier of the Digital Wallet Token to make the balance inquiry on. */
         fun digitalWalletTokenId(digitalWalletTokenId: String) = apply {
             body.digitalWalletTokenId(digitalWalletTokenId)
         }
@@ -521,7 +521,7 @@ private constructor(
             body.networkRiskScore(networkRiskScore)
         }
 
-        /** The identifier of the Physical Card to be authorized. */
+        /** The identifier of the Physical Card to make the balance inquiry on. */
         fun physicalCardId(physicalCardId: String) = apply { body.physicalCardId(physicalCardId) }
 
         /**
@@ -778,7 +778,7 @@ private constructor(
         fun balance(): Long? = balance.getNullable("balance")
 
         /**
-         * The identifier of the Card to be authorized.
+         * The identifier of the Card to make the balance inquiry on.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -794,7 +794,7 @@ private constructor(
         fun declineReason(): DeclineReason? = declineReason.getNullable("decline_reason")
 
         /**
-         * The identifier of the Digital Wallet Token to be authorized.
+         * The identifier of the Digital Wallet Token to make the balance inquiry on.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -883,7 +883,7 @@ private constructor(
         fun networkRiskScore(): Long? = networkRiskScore.getNullable("network_risk_score")
 
         /**
-         * The identifier of the Physical Card to be authorized.
+         * The identifier of the Physical Card to make the balance inquiry on.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -1111,7 +1111,7 @@ private constructor(
              */
             fun balance(balance: JsonField<Long>) = apply { this.balance = balance }
 
-            /** The identifier of the Card to be authorized. */
+            /** The identifier of the Card to make the balance inquiry on. */
             fun cardId(cardId: String) = cardId(JsonField.of(cardId))
 
             /**
@@ -1138,7 +1138,7 @@ private constructor(
                 this.declineReason = declineReason
             }
 
-            /** The identifier of the Digital Wallet Token to be authorized. */
+            /** The identifier of the Digital Wallet Token to make the balance inquiry on. */
             fun digitalWalletTokenId(digitalWalletTokenId: String) =
                 digitalWalletTokenId(JsonField.of(digitalWalletTokenId))
 
@@ -1300,7 +1300,7 @@ private constructor(
                 this.networkRiskScore = networkRiskScore
             }
 
-            /** The identifier of the Physical Card to be authorized. */
+            /** The identifier of the Physical Card to make the balance inquiry on. */
             fun physicalCardId(physicalCardId: String) =
                 physicalCardId(JsonField.of(physicalCardId))
 
