@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.561.0](https://github.com/Increase/increase-kotlin/compare/v0.560.0...v0.561.0) (2026-12-16)
+
+
+### Features
+
+* **api:** api update ([#1632](https://github.com/Increase/increase-kotlin/issues/1632)) ([f01cb81](https://github.com/Increase/increase-kotlin/commit/f01cb817771a429bc903ec2321116e5623a967f9))
+
 ## [0.560.0](https://github.com/Increase/increase-kotlin/compare/v0.559.0...v0.560.0) (2026-12-15)
 
 
