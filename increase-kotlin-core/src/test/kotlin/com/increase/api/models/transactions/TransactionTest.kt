@@ -29,8 +29,8 @@ internal class TransactionTest {
                         .accountRevenuePayment(
                             Transaction.Source.AccountRevenuePayment.builder()
                                 .accruedOnAccountId("account_in71c4amph0vgo2qllky")
-                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59+00:00"))
-                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59Z"))
+                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                                 .build()
                         )
                         .accountTransferIntention(
@@ -247,6 +247,17 @@ internal class TransactionTest {
                                                         .Visa
                                                         .ElectronicCommerceIndicator
                                                         .SECURE_ELECTRONIC_COMMERCE
+                                                )
+                                                .fleet(
+                                                    Transaction.Source.CardFinancial.NetworkDetails
+                                                        .Visa
+                                                        .Fleet
+                                                        .builder()
+                                                        .driverOrVehicleIdentifier(
+                                                            "driver_or_vehicle_identifier"
+                                                        )
+                                                        .odometerReading(0L)
+                                                        .build()
                                                 )
                                                 .pointOfServiceEntryMode(
                                                     Transaction.Source.CardFinancial.NetworkDetails
@@ -659,8 +670,8 @@ internal class TransactionTest {
                             Transaction.Source.CardRevenuePayment.builder()
                                 .amount(100L)
                                 .currency(Transaction.Source.CardRevenuePayment.Currency.USD)
-                                .periodEnd(OffsetDateTime.parse("2025-07-01T00:00:00+00:00"))
-                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                                .periodEnd(OffsetDateTime.parse("2025-07-01T00:00:00Z"))
+                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                                 .transactedOnAccountId("account_in71c4amph0vgo2qllky")
                                 .build()
                         )
@@ -1002,8 +1013,8 @@ internal class TransactionTest {
                                 .accruedOnCardId("card_oubs0hwk5rn6knuecxg2")
                                 .amount(100L)
                                 .currency(Transaction.Source.CashbackPayment.Currency.USD)
-                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59+00:00"))
-                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59Z"))
+                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                                 .build()
                         )
                         .checkDepositAcceptance(
@@ -1215,8 +1226,8 @@ internal class TransactionTest {
                                 .accruedOnAccountId("account_in71c4amph0vgo2qllky")
                                 .amount(100L)
                                 .currency(Transaction.Source.InterestPayment.Currency.USD)
-                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59+00:00"))
-                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59Z"))
+                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                                 .build()
                         )
                         .internalSource(
@@ -1237,6 +1248,8 @@ internal class TransactionTest {
                                 .type(Transaction.Source.LoanDistribution.Type.LOAN_DISTRIBUTION)
                                 .build()
                         )
+                        .loanDraw(Transaction.Source.LoanDraw.builder().build())
+                        .loanPayment(Transaction.Source.LoanPayment.builder().build())
                         .loanPurchase(
                             Transaction.Source.LoanPurchase.builder()
                                 .loanPurchaseOfferId("loan_purchase_offer_b9ehmaicc1smqm5aobya")
@@ -1309,8 +1322,8 @@ internal class TransactionTest {
                     .accountRevenuePayment(
                         Transaction.Source.AccountRevenuePayment.builder()
                             .accruedOnAccountId("account_in71c4amph0vgo2qllky")
-                            .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59+00:00"))
-                            .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                            .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59Z"))
+                            .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                             .build()
                     )
                     .accountTransferIntention(
@@ -1514,6 +1527,16 @@ internal class TransactionTest {
                                                 Transaction.Source.CardFinancial.NetworkDetails.Visa
                                                     .ElectronicCommerceIndicator
                                                     .SECURE_ELECTRONIC_COMMERCE
+                                            )
+                                            .fleet(
+                                                Transaction.Source.CardFinancial.NetworkDetails.Visa
+                                                    .Fleet
+                                                    .builder()
+                                                    .driverOrVehicleIdentifier(
+                                                        "driver_or_vehicle_identifier"
+                                                    )
+                                                    .odometerReading(0L)
+                                                    .build()
                                             )
                                             .pointOfServiceEntryMode(
                                                 Transaction.Source.CardFinancial.NetworkDetails.Visa
@@ -1899,8 +1922,8 @@ internal class TransactionTest {
                         Transaction.Source.CardRevenuePayment.builder()
                             .amount(100L)
                             .currency(Transaction.Source.CardRevenuePayment.Currency.USD)
-                            .periodEnd(OffsetDateTime.parse("2025-07-01T00:00:00+00:00"))
-                            .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                            .periodEnd(OffsetDateTime.parse("2025-07-01T00:00:00Z"))
+                            .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                             .transactedOnAccountId("account_in71c4amph0vgo2qllky")
                             .build()
                     )
@@ -2214,8 +2237,8 @@ internal class TransactionTest {
                             .accruedOnCardId("card_oubs0hwk5rn6knuecxg2")
                             .amount(100L)
                             .currency(Transaction.Source.CashbackPayment.Currency.USD)
-                            .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59+00:00"))
-                            .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                            .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59Z"))
+                            .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                             .build()
                     )
                     .checkDepositAcceptance(
@@ -2419,8 +2442,8 @@ internal class TransactionTest {
                             .accruedOnAccountId("account_in71c4amph0vgo2qllky")
                             .amount(100L)
                             .currency(Transaction.Source.InterestPayment.Currency.USD)
-                            .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59+00:00"))
-                            .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                            .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59Z"))
+                            .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                             .build()
                     )
                     .internalSource(
@@ -2441,6 +2464,8 @@ internal class TransactionTest {
                             .type(Transaction.Source.LoanDistribution.Type.LOAN_DISTRIBUTION)
                             .build()
                     )
+                    .loanDraw(Transaction.Source.LoanDraw.builder().build())
+                    .loanPayment(Transaction.Source.LoanPayment.builder().build())
                     .loanPurchase(
                         Transaction.Source.LoanPurchase.builder()
                             .loanPurchaseOfferId("loan_purchase_offer_b9ehmaicc1smqm5aobya")
@@ -2517,8 +2542,8 @@ internal class TransactionTest {
                         .accountRevenuePayment(
                             Transaction.Source.AccountRevenuePayment.builder()
                                 .accruedOnAccountId("account_in71c4amph0vgo2qllky")
-                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59+00:00"))
-                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59Z"))
+                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                                 .build()
                         )
                         .accountTransferIntention(
@@ -2735,6 +2760,17 @@ internal class TransactionTest {
                                                         .Visa
                                                         .ElectronicCommerceIndicator
                                                         .SECURE_ELECTRONIC_COMMERCE
+                                                )
+                                                .fleet(
+                                                    Transaction.Source.CardFinancial.NetworkDetails
+                                                        .Visa
+                                                        .Fleet
+                                                        .builder()
+                                                        .driverOrVehicleIdentifier(
+                                                            "driver_or_vehicle_identifier"
+                                                        )
+                                                        .odometerReading(0L)
+                                                        .build()
                                                 )
                                                 .pointOfServiceEntryMode(
                                                     Transaction.Source.CardFinancial.NetworkDetails
@@ -3147,8 +3183,8 @@ internal class TransactionTest {
                             Transaction.Source.CardRevenuePayment.builder()
                                 .amount(100L)
                                 .currency(Transaction.Source.CardRevenuePayment.Currency.USD)
-                                .periodEnd(OffsetDateTime.parse("2025-07-01T00:00:00+00:00"))
-                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                                .periodEnd(OffsetDateTime.parse("2025-07-01T00:00:00Z"))
+                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                                 .transactedOnAccountId("account_in71c4amph0vgo2qllky")
                                 .build()
                         )
@@ -3490,8 +3526,8 @@ internal class TransactionTest {
                                 .accruedOnCardId("card_oubs0hwk5rn6knuecxg2")
                                 .amount(100L)
                                 .currency(Transaction.Source.CashbackPayment.Currency.USD)
-                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59+00:00"))
-                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59Z"))
+                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                                 .build()
                         )
                         .checkDepositAcceptance(
@@ -3703,8 +3739,8 @@ internal class TransactionTest {
                                 .accruedOnAccountId("account_in71c4amph0vgo2qllky")
                                 .amount(100L)
                                 .currency(Transaction.Source.InterestPayment.Currency.USD)
-                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59+00:00"))
-                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00+00:00"))
+                                .periodEnd(OffsetDateTime.parse("2025-06-30T23:59:59Z"))
+                                .periodStart(OffsetDateTime.parse("2025-06-01T00:00:00Z"))
                                 .build()
                         )
                         .internalSource(
@@ -3725,6 +3761,8 @@ internal class TransactionTest {
                                 .type(Transaction.Source.LoanDistribution.Type.LOAN_DISTRIBUTION)
                                 .build()
                         )
+                        .loanDraw(Transaction.Source.LoanDraw.builder().build())
+                        .loanPayment(Transaction.Source.LoanPayment.builder().build())
                         .loanPurchase(
                             Transaction.Source.LoanPurchase.builder()
                                 .loanPurchaseOfferId("loan_purchase_offer_b9ehmaicc1smqm5aobya")
