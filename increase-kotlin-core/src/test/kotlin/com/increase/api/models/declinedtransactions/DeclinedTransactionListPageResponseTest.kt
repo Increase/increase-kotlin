@@ -209,6 +209,15 @@ internal class DeclinedTransactionListPageResponseTest {
                                                                 .driverOrVehicleIdentifier(
                                                                     "driver_or_vehicle_identifier"
                                                                 )
+                                                                .addNonFuelProductCode(
+                                                                    DeclinedTransaction.Source
+                                                                        .CardDecline
+                                                                        .NetworkDetails
+                                                                        .Visa
+                                                                        .Fleet
+                                                                        .NonFuelProductCode
+                                                                        .MOTOR_OIL
+                                                                )
                                                                 .odometerReading(0L)
                                                                 .build()
                                                         )
@@ -615,6 +624,15 @@ internal class DeclinedTransactionListPageResponseTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                DeclinedTransaction.Source
+                                                                    .CardDecline
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -1018,6 +1036,15 @@ internal class DeclinedTransactionListPageResponseTest {
                                                                 .builder()
                                                                 .driverOrVehicleIdentifier(
                                                                     "driver_or_vehicle_identifier"
+                                                                )
+                                                                .addNonFuelProductCode(
+                                                                    DeclinedTransaction.Source
+                                                                        .CardDecline
+                                                                        .NetworkDetails
+                                                                        .Visa
+                                                                        .Fleet
+                                                                        .NonFuelProductCode
+                                                                        .MOTOR_OIL
                                                                 )
                                                                 .odometerReading(0L)
                                                                 .build()

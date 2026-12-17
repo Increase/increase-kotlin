@@ -34,6 +34,7 @@ private constructor(
     private val authorizationControls: JsonField<AuthorizationControls>,
     private val billingAddress: JsonField<BillingAddress>,
     private val bin: JsonField<String>,
+    private val cardProgram: JsonField<CardProgram>,
     private val cardholderName: JsonField<CardholderName>,
     private val createdAt: JsonField<OffsetDateTime>,
     private val description: JsonField<String>,
@@ -61,6 +62,9 @@ private constructor(
         @ExcludeMissing
         billingAddress: JsonField<BillingAddress> = JsonMissing.of(),
         @JsonProperty("bin") @ExcludeMissing bin: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("card_program")
+        @ExcludeMissing
+        cardProgram: JsonField<CardProgram> = JsonMissing.of(),
         @JsonProperty("cardholder_name")
         @ExcludeMissing
         cardholderName: JsonField<CardholderName> = JsonMissing.of(),
@@ -98,6 +102,7 @@ private constructor(
         authorizationControls,
         billingAddress,
         bin,
+        cardProgram,
         cardholderName,
         createdAt,
         description,
@@ -154,6 +159,14 @@ private constructor(
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
     fun bin(): String = bin.getRequired("bin")
+
+    /**
+     * Details about the specific type of card program the Card was created with.
+     *
+     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun cardProgram(): CardProgram = cardProgram.getRequired("card_program")
 
     /**
      * The name of the cardholder. Used to respond to Account Name Inquiry requests from acquirers
@@ -306,6 +319,15 @@ private constructor(
     @JsonProperty("bin") @ExcludeMissing fun _bin(): JsonField<String> = bin
 
     /**
+     * Returns the raw JSON value of [cardProgram].
+     *
+     * Unlike [cardProgram], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("card_program")
+    @ExcludeMissing
+    fun _cardProgram(): JsonField<CardProgram> = cardProgram
+
+    /**
      * Returns the raw JSON value of [cardholderName].
      *
      * Unlike [cardholderName], this method doesn't throw if the JSON field has an unexpected type.
@@ -434,6 +456,7 @@ private constructor(
          * .authorizationControls()
          * .billingAddress()
          * .bin()
+         * .cardProgram()
          * .cardholderName()
          * .createdAt()
          * .description()
@@ -460,6 +483,7 @@ private constructor(
         private var authorizationControls: JsonField<AuthorizationControls>? = null
         private var billingAddress: JsonField<BillingAddress>? = null
         private var bin: JsonField<String>? = null
+        private var cardProgram: JsonField<CardProgram>? = null
         private var cardholderName: JsonField<CardholderName>? = null
         private var createdAt: JsonField<OffsetDateTime>? = null
         private var description: JsonField<String>? = null
@@ -481,6 +505,7 @@ private constructor(
             authorizationControls = card.authorizationControls
             billingAddress = card.billingAddress
             bin = card.bin
+            cardProgram = card.cardProgram
             cardholderName = card.cardholderName
             createdAt = card.createdAt
             description = card.description
@@ -560,6 +585,20 @@ private constructor(
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
         fun bin(bin: JsonField<String>) = apply { this.bin = bin }
+
+        /** Details about the specific type of card program the Card was created with. */
+        fun cardProgram(cardProgram: CardProgram) = cardProgram(JsonField.of(cardProgram))
+
+        /**
+         * Sets [Builder.cardProgram] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.cardProgram] with a well-typed [CardProgram] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun cardProgram(cardProgram: JsonField<CardProgram>) = apply {
+            this.cardProgram = cardProgram
+        }
 
         /**
          * The name of the cardholder. Used to respond to Account Name Inquiry requests from
@@ -792,6 +831,7 @@ private constructor(
          * .authorizationControls()
          * .billingAddress()
          * .bin()
+         * .cardProgram()
          * .cardholderName()
          * .createdAt()
          * .description()
@@ -816,6 +856,7 @@ private constructor(
                 checkRequired("authorizationControls", authorizationControls),
                 checkRequired("billingAddress", billingAddress),
                 checkRequired("bin", bin),
+                checkRequired("cardProgram", cardProgram),
                 checkRequired("cardholderName", cardholderName),
                 checkRequired("createdAt", createdAt),
                 checkRequired("description", description),
@@ -853,6 +894,7 @@ private constructor(
         authorizationControls()?.validate()
         billingAddress().validate()
         bin()
+        cardProgram().validate()
         cardholderName()?.validate()
         createdAt()
         description()
@@ -888,6 +930,7 @@ private constructor(
             (authorizationControls.asKnown()?.validity() ?: 0) +
             (billingAddress.asKnown()?.validity() ?: 0) +
             (if (bin.asKnown() == null) 0 else 1) +
+            (cardProgram.asKnown()?.validity() ?: 0) +
             (cardholderName.asKnown()?.validity() ?: 0) +
             (if (createdAt.asKnown() == null) 0 else 1) +
             (if (description.asKnown() == null) 0 else 1) +
@@ -5255,6 +5298,2495 @@ private constructor(
             "BillingAddress{city=$city, line1=$line1, line2=$line2, postalCode=$postalCode, state=$state, additionalProperties=$additionalProperties}"
     }
 
+    /** Details about the specific type of card program the Card was created with. */
+    class CardProgram
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    private constructor(
+        private val commercialChoiceOmni: JsonField<CommercialChoiceOmni>,
+        private val fleet: JsonField<Fleet>,
+        private val programType: JsonField<ProgramType>,
+        private val additionalProperties: MutableMap<String, JsonValue>,
+    ) {
+
+        @JsonCreator
+        private constructor(
+            @JsonProperty("commercial_choice_omni")
+            @ExcludeMissing
+            commercialChoiceOmni: JsonField<CommercialChoiceOmni> = JsonMissing.of(),
+            @JsonProperty("fleet") @ExcludeMissing fleet: JsonField<Fleet> = JsonMissing.of(),
+            @JsonProperty("program_type")
+            @ExcludeMissing
+            programType: JsonField<ProgramType> = JsonMissing.of(),
+        ) : this(commercialChoiceOmni, fleet, programType, mutableMapOf())
+
+        /**
+         * Details for a Commercial Choice Omni card. Present if and only if `program_type` is equal
+         * to `commercial_choice_omni`.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun commercialChoiceOmni(): CommercialChoiceOmni? =
+            commercialChoiceOmni.getNullable("commercial_choice_omni")
+
+        /**
+         * Details for a fleet card. Present if and only if `program_type` is equal to `fleet`.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun fleet(): Fleet? = fleet.getNullable("fleet")
+
+        /**
+         * The type of card.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
+         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+         */
+        fun programType(): ProgramType = programType.getRequired("program_type")
+
+        /**
+         * Returns the raw JSON value of [commercialChoiceOmni].
+         *
+         * Unlike [commercialChoiceOmni], this method doesn't throw if the JSON field has an
+         * unexpected type.
+         */
+        @JsonProperty("commercial_choice_omni")
+        @ExcludeMissing
+        fun _commercialChoiceOmni(): JsonField<CommercialChoiceOmni> = commercialChoiceOmni
+
+        /**
+         * Returns the raw JSON value of [fleet].
+         *
+         * Unlike [fleet], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("fleet") @ExcludeMissing fun _fleet(): JsonField<Fleet> = fleet
+
+        /**
+         * Returns the raw JSON value of [programType].
+         *
+         * Unlike [programType], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("program_type")
+        @ExcludeMissing
+        fun _programType(): JsonField<ProgramType> = programType
+
+        @JsonAnySetter
+        private fun putAdditionalProperty(key: String, value: JsonValue) {
+            additionalProperties.put(key, value)
+        }
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> =
+            Collections.unmodifiableMap(additionalProperties)
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /**
+             * Returns a mutable builder for constructing an instance of [CardProgram].
+             *
+             * The following fields are required:
+             * ```kotlin
+             * .commercialChoiceOmni()
+             * .fleet()
+             * .programType()
+             * ```
+             */
+            fun builder() = Builder()
+        }
+
+        /** A builder for [CardProgram]. */
+        class Builder internal constructor() {
+
+            private var commercialChoiceOmni: JsonField<CommercialChoiceOmni>? = null
+            private var fleet: JsonField<Fleet>? = null
+            private var programType: JsonField<ProgramType>? = null
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            internal fun from(cardProgram: CardProgram) = apply {
+                commercialChoiceOmni = cardProgram.commercialChoiceOmni
+                fleet = cardProgram.fleet
+                programType = cardProgram.programType
+                additionalProperties = cardProgram.additionalProperties.toMutableMap()
+            }
+
+            /**
+             * Details for a Commercial Choice Omni card. Present if and only if `program_type` is
+             * equal to `commercial_choice_omni`.
+             */
+            fun commercialChoiceOmni(commercialChoiceOmni: CommercialChoiceOmni?) =
+                commercialChoiceOmni(JsonField.ofNullable(commercialChoiceOmni))
+
+            /**
+             * Sets [Builder.commercialChoiceOmni] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.commercialChoiceOmni] with a well-typed
+             * [CommercialChoiceOmni] value instead. This method is primarily for setting the field
+             * to an undocumented or not yet supported value.
+             */
+            fun commercialChoiceOmni(commercialChoiceOmni: JsonField<CommercialChoiceOmni>) =
+                apply {
+                    this.commercialChoiceOmni = commercialChoiceOmni
+                }
+
+            /**
+             * Details for a fleet card. Present if and only if `program_type` is equal to `fleet`.
+             */
+            fun fleet(fleet: Fleet?) = fleet(JsonField.ofNullable(fleet))
+
+            /**
+             * Sets [Builder.fleet] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.fleet] with a well-typed [Fleet] value instead. This
+             * method is primarily for setting the field to an undocumented or not yet supported
+             * value.
+             */
+            fun fleet(fleet: JsonField<Fleet>) = apply { this.fleet = fleet }
+
+            /** The type of card. */
+            fun programType(programType: ProgramType) = programType(JsonField.of(programType))
+
+            /**
+             * Sets [Builder.programType] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.programType] with a well-typed [ProgramType] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun programType(programType: JsonField<ProgramType>) = apply {
+                this.programType = programType
+            }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [CardProgram].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             *
+             * The following fields are required:
+             * ```kotlin
+             * .commercialChoiceOmni()
+             * .fleet()
+             * .programType()
+             * ```
+             *
+             * @throws IllegalStateException if any required field is unset.
+             */
+            fun build(): CardProgram =
+                CardProgram(
+                    checkRequired("commercialChoiceOmni", commercialChoiceOmni),
+                    checkRequired("fleet", fleet),
+                    checkRequired("programType", programType),
+                    additionalProperties.toMutableMap(),
+                )
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws IncreaseInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): CardProgram = apply {
+            if (validated) {
+                return@apply
+            }
+
+            commercialChoiceOmni()?.validate()
+            fleet()?.validate()
+            programType().validate()
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: IncreaseInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        internal fun validity(): Int =
+            (commercialChoiceOmni.asKnown()?.validity() ?: 0) +
+                (fleet.asKnown()?.validity() ?: 0) +
+                (programType.asKnown()?.validity() ?: 0)
+
+        /**
+         * Details for a Commercial Choice Omni card. Present if and only if `program_type` is equal
+         * to `commercial_choice_omni`.
+         */
+        class CommercialChoiceOmni
+        @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+        private constructor(
+            private val rate: JsonField<String>,
+            private val additionalProperties: MutableMap<String, JsonValue>,
+        ) {
+
+            @JsonCreator
+            private constructor(
+                @JsonProperty("rate") @ExcludeMissing rate: JsonField<String> = JsonMissing.of()
+            ) : this(rate, mutableMapOf())
+
+            /**
+             * The interchange rate for the card as a string containing a decimal number. For
+             * example, 2.5% would be represented as "0.025".
+             *
+             * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun rate(): String? = rate.getNullable("rate")
+
+            /**
+             * Returns the raw JSON value of [rate].
+             *
+             * Unlike [rate], this method doesn't throw if the JSON field has an unexpected type.
+             */
+            @JsonProperty("rate") @ExcludeMissing fun _rate(): JsonField<String> = rate
+
+            @JsonAnySetter
+            private fun putAdditionalProperty(key: String, value: JsonValue) {
+                additionalProperties.put(key, value)
+            }
+
+            @JsonAnyGetter
+            @ExcludeMissing
+            fun _additionalProperties(): Map<String, JsonValue> =
+                Collections.unmodifiableMap(additionalProperties)
+
+            fun toBuilder() = Builder().from(this)
+
+            companion object {
+
+                /**
+                 * Returns a mutable builder for constructing an instance of [CommercialChoiceOmni].
+                 *
+                 * The following fields are required:
+                 * ```kotlin
+                 * .rate()
+                 * ```
+                 */
+                fun builder() = Builder()
+            }
+
+            /** A builder for [CommercialChoiceOmni]. */
+            class Builder internal constructor() {
+
+                private var rate: JsonField<String>? = null
+                private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                internal fun from(commercialChoiceOmni: CommercialChoiceOmni) = apply {
+                    rate = commercialChoiceOmni.rate
+                    additionalProperties = commercialChoiceOmni.additionalProperties.toMutableMap()
+                }
+
+                /**
+                 * The interchange rate for the card as a string containing a decimal number. For
+                 * example, 2.5% would be represented as "0.025".
+                 */
+                fun rate(rate: String?) = rate(JsonField.ofNullable(rate))
+
+                /**
+                 * Sets [Builder.rate] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.rate] with a well-typed [String] value instead.
+                 * This method is primarily for setting the field to an undocumented or not yet
+                 * supported value.
+                 */
+                fun rate(rate: JsonField<String>) = apply { this.rate = rate }
+
+                fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                    this.additionalProperties.clear()
+                    putAllAdditionalProperties(additionalProperties)
+                }
+
+                fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                    additionalProperties.put(key, value)
+                }
+
+                fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                    apply {
+                        this.additionalProperties.putAll(additionalProperties)
+                    }
+
+                fun removeAdditionalProperty(key: String) = apply {
+                    additionalProperties.remove(key)
+                }
+
+                fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                    keys.forEach(::removeAdditionalProperty)
+                }
+
+                /**
+                 * Returns an immutable instance of [CommercialChoiceOmni].
+                 *
+                 * Further updates to this [Builder] will not mutate the returned instance.
+                 *
+                 * The following fields are required:
+                 * ```kotlin
+                 * .rate()
+                 * ```
+                 *
+                 * @throws IllegalStateException if any required field is unset.
+                 */
+                fun build(): CommercialChoiceOmni =
+                    CommercialChoiceOmni(
+                        checkRequired("rate", rate),
+                        additionalProperties.toMutableMap(),
+                    )
+            }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws IncreaseInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): CommercialChoiceOmni = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                rate()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: IncreaseInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            internal fun validity(): Int = (if (rate.asKnown() == null) 0 else 1)
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is CommercialChoiceOmni &&
+                    rate == other.rate &&
+                    additionalProperties == other.additionalProperties
+            }
+
+            private val hashCode: Int by lazy { Objects.hash(rate, additionalProperties) }
+
+            override fun hashCode(): Int = hashCode
+
+            override fun toString() =
+                "CommercialChoiceOmni{rate=$rate, additionalProperties=$additionalProperties}"
+        }
+
+        /** Details for a fleet card. Present if and only if `program_type` is equal to `fleet`. */
+        class Fleet
+        @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+        private constructor(
+            private val prompts: JsonField<List<Prompt>>,
+            private val purchaseRestrictions: JsonField<PurchaseRestrictions>,
+            private val additionalProperties: MutableMap<String, JsonValue>,
+        ) {
+
+            @JsonCreator
+            private constructor(
+                @JsonProperty("prompts")
+                @ExcludeMissing
+                prompts: JsonField<List<Prompt>> = JsonMissing.of(),
+                @JsonProperty("purchase_restrictions")
+                @ExcludeMissing
+                purchaseRestrictions: JsonField<PurchaseRestrictions> = JsonMissing.of(),
+            ) : this(prompts, purchaseRestrictions, mutableMapOf())
+
+            /**
+             * The data the terminal prompts the cardholder for when the card is used, in order. If
+             * not present, the cardholder is not prompted.
+             *
+             * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun prompts(): List<Prompt>? = prompts.getNullable("prompts")
+
+            /**
+             * Restricts what the card can be used to purchase at fuel merchants. If not present,
+             * the card is not restricted.
+             *
+             * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun purchaseRestrictions(): PurchaseRestrictions? =
+                purchaseRestrictions.getNullable("purchase_restrictions")
+
+            /**
+             * Returns the raw JSON value of [prompts].
+             *
+             * Unlike [prompts], this method doesn't throw if the JSON field has an unexpected type.
+             */
+            @JsonProperty("prompts")
+            @ExcludeMissing
+            fun _prompts(): JsonField<List<Prompt>> = prompts
+
+            /**
+             * Returns the raw JSON value of [purchaseRestrictions].
+             *
+             * Unlike [purchaseRestrictions], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("purchase_restrictions")
+            @ExcludeMissing
+            fun _purchaseRestrictions(): JsonField<PurchaseRestrictions> = purchaseRestrictions
+
+            @JsonAnySetter
+            private fun putAdditionalProperty(key: String, value: JsonValue) {
+                additionalProperties.put(key, value)
+            }
+
+            @JsonAnyGetter
+            @ExcludeMissing
+            fun _additionalProperties(): Map<String, JsonValue> =
+                Collections.unmodifiableMap(additionalProperties)
+
+            fun toBuilder() = Builder().from(this)
+
+            companion object {
+
+                /**
+                 * Returns a mutable builder for constructing an instance of [Fleet].
+                 *
+                 * The following fields are required:
+                 * ```kotlin
+                 * .prompts()
+                 * .purchaseRestrictions()
+                 * ```
+                 */
+                fun builder() = Builder()
+            }
+
+            /** A builder for [Fleet]. */
+            class Builder internal constructor() {
+
+                private var prompts: JsonField<MutableList<Prompt>>? = null
+                private var purchaseRestrictions: JsonField<PurchaseRestrictions>? = null
+                private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                internal fun from(fleet: Fleet) = apply {
+                    prompts = fleet.prompts.map { it.toMutableList() }
+                    purchaseRestrictions = fleet.purchaseRestrictions
+                    additionalProperties = fleet.additionalProperties.toMutableMap()
+                }
+
+                /**
+                 * The data the terminal prompts the cardholder for when the card is used, in order.
+                 * If not present, the cardholder is not prompted.
+                 */
+                fun prompts(prompts: List<Prompt>?) = prompts(JsonField.ofNullable(prompts))
+
+                /**
+                 * Sets [Builder.prompts] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.prompts] with a well-typed `List<Prompt>` value
+                 * instead. This method is primarily for setting the field to an undocumented or not
+                 * yet supported value.
+                 */
+                fun prompts(prompts: JsonField<List<Prompt>>) = apply {
+                    this.prompts = prompts.map { it.toMutableList() }
+                }
+
+                /**
+                 * Adds a single [Prompt] to [prompts].
+                 *
+                 * @throws IllegalStateException if the field was previously set to a non-list.
+                 */
+                fun addPrompt(prompt: Prompt) = apply {
+                    prompts =
+                        (prompts ?: JsonField.of(mutableListOf())).also {
+                            checkKnown("prompts", it).add(prompt)
+                        }
+                }
+
+                /**
+                 * Restricts what the card can be used to purchase at fuel merchants. If not
+                 * present, the card is not restricted.
+                 */
+                fun purchaseRestrictions(purchaseRestrictions: PurchaseRestrictions?) =
+                    purchaseRestrictions(JsonField.ofNullable(purchaseRestrictions))
+
+                /**
+                 * Sets [Builder.purchaseRestrictions] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.purchaseRestrictions] with a well-typed
+                 * [PurchaseRestrictions] value instead. This method is primarily for setting the
+                 * field to an undocumented or not yet supported value.
+                 */
+                fun purchaseRestrictions(purchaseRestrictions: JsonField<PurchaseRestrictions>) =
+                    apply {
+                        this.purchaseRestrictions = purchaseRestrictions
+                    }
+
+                fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                    this.additionalProperties.clear()
+                    putAllAdditionalProperties(additionalProperties)
+                }
+
+                fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                    additionalProperties.put(key, value)
+                }
+
+                fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                    apply {
+                        this.additionalProperties.putAll(additionalProperties)
+                    }
+
+                fun removeAdditionalProperty(key: String) = apply {
+                    additionalProperties.remove(key)
+                }
+
+                fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                    keys.forEach(::removeAdditionalProperty)
+                }
+
+                /**
+                 * Returns an immutable instance of [Fleet].
+                 *
+                 * Further updates to this [Builder] will not mutate the returned instance.
+                 *
+                 * The following fields are required:
+                 * ```kotlin
+                 * .prompts()
+                 * .purchaseRestrictions()
+                 * ```
+                 *
+                 * @throws IllegalStateException if any required field is unset.
+                 */
+                fun build(): Fleet =
+                    Fleet(
+                        checkRequired("prompts", prompts).map { it.toImmutable() },
+                        checkRequired("purchaseRestrictions", purchaseRestrictions),
+                        additionalProperties.toMutableMap(),
+                    )
+            }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws IncreaseInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): Fleet = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                prompts()?.forEach { it.validate() }
+                purchaseRestrictions()?.validate()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: IncreaseInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            internal fun validity(): Int =
+                (prompts.asKnown()?.sumOf { it.validity().toInt() } ?: 0) +
+                    (purchaseRestrictions.asKnown()?.validity() ?: 0)
+
+            class Prompt
+            @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+            private constructor(
+                private val category: JsonField<Category>,
+                private val additionalProperties: MutableMap<String, JsonValue>,
+            ) {
+
+                @JsonCreator
+                private constructor(
+                    @JsonProperty("category")
+                    @ExcludeMissing
+                    category: JsonField<Category> = JsonMissing.of()
+                ) : this(category, mutableMapOf())
+
+                /**
+                 * The data to prompt for.
+                 *
+                 * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or
+                 *   is unexpectedly missing or null (e.g. if the server responded with an
+                 *   unexpected value).
+                 */
+                fun category(): Category = category.getRequired("category")
+
+                /**
+                 * Returns the raw JSON value of [category].
+                 *
+                 * Unlike [category], this method doesn't throw if the JSON field has an unexpected
+                 * type.
+                 */
+                @JsonProperty("category")
+                @ExcludeMissing
+                fun _category(): JsonField<Category> = category
+
+                @JsonAnySetter
+                private fun putAdditionalProperty(key: String, value: JsonValue) {
+                    additionalProperties.put(key, value)
+                }
+
+                @JsonAnyGetter
+                @ExcludeMissing
+                fun _additionalProperties(): Map<String, JsonValue> =
+                    Collections.unmodifiableMap(additionalProperties)
+
+                fun toBuilder() = Builder().from(this)
+
+                companion object {
+
+                    /**
+                     * Returns a mutable builder for constructing an instance of [Prompt].
+                     *
+                     * The following fields are required:
+                     * ```kotlin
+                     * .category()
+                     * ```
+                     */
+                    fun builder() = Builder()
+                }
+
+                /** A builder for [Prompt]. */
+                class Builder internal constructor() {
+
+                    private var category: JsonField<Category>? = null
+                    private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                    internal fun from(prompt: Prompt) = apply {
+                        category = prompt.category
+                        additionalProperties = prompt.additionalProperties.toMutableMap()
+                    }
+
+                    /** The data to prompt for. */
+                    fun category(category: Category) = category(JsonField.of(category))
+
+                    /**
+                     * Sets [Builder.category] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.category] with a well-typed [Category] value
+                     * instead. This method is primarily for setting the field to an undocumented or
+                     * not yet supported value.
+                     */
+                    fun category(category: JsonField<Category>) = apply { this.category = category }
+
+                    fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                        this.additionalProperties.clear()
+                        putAllAdditionalProperties(additionalProperties)
+                    }
+
+                    fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                        additionalProperties.put(key, value)
+                    }
+
+                    fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                        apply {
+                            this.additionalProperties.putAll(additionalProperties)
+                        }
+
+                    fun removeAdditionalProperty(key: String) = apply {
+                        additionalProperties.remove(key)
+                    }
+
+                    fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                        keys.forEach(::removeAdditionalProperty)
+                    }
+
+                    /**
+                     * Returns an immutable instance of [Prompt].
+                     *
+                     * Further updates to this [Builder] will not mutate the returned instance.
+                     *
+                     * The following fields are required:
+                     * ```kotlin
+                     * .category()
+                     * ```
+                     *
+                     * @throws IllegalStateException if any required field is unset.
+                     */
+                    fun build(): Prompt =
+                        Prompt(
+                            checkRequired("category", category),
+                            additionalProperties.toMutableMap(),
+                        )
+                }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                 *   match its expected type.
+                 */
+                fun validate(): Prompt = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    category().validate()
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: IncreaseInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                internal fun validity(): Int = (category.asKnown()?.validity() ?: 0)
+
+                /** The data to prompt for. */
+                class Category
+                @JsonCreator
+                private constructor(private val value: JsonField<String>) : Enum {
+
+                    /**
+                     * Returns this class instance's raw value.
+                     *
+                     * This is usually only useful if this instance was deserialized from data that
+                     * doesn't match any known member, and you want to know that value. For example,
+                     * if the SDK is on an older version than the API, then the API may respond with
+                     * new members that the SDK is unaware of.
+                     */
+                    @com.fasterxml.jackson.annotation.JsonValue
+                    fun _value(): JsonField<String> = value
+
+                    companion object {
+
+                        /** A generic identifier. The terminal prompts for "User ID". */
+                        val GENERIC_IDENTIFIER = of("generic_identifier")
+
+                        /** The identifier of the vehicle. */
+                        val VEHICLE_IDENTIFIER = of("vehicle_identifier")
+
+                        /** The identifier of the driver. */
+                        val DRIVER_IDENTIFIER = of("driver_identifier")
+
+                        /** The odometer reading of the vehicle. */
+                        val ODOMETER_READING = of("odometer_reading")
+
+                        /** The trailer number. */
+                        val TRAILER_NUMBER = of("trailer_number")
+
+                        /** The employee number. */
+                        val EMPLOYEE_NUMBER = of("employee_number")
+
+                        /**
+                         * The work order or purchase order number. Do not use this for cards that
+                         * are also stored on file with merchants.
+                         */
+                        val WORK_ORDER_OR_PURCHASE_ORDER_NUMBER =
+                            of("work_order_or_purchase_order_number")
+
+                        fun of(value: String) = Category(JsonField.of(value))
+                    }
+
+                    /** An enum containing [Category]'s known values. */
+                    enum class Known {
+                        /** A generic identifier. The terminal prompts for "User ID". */
+                        GENERIC_IDENTIFIER,
+                        /** The identifier of the vehicle. */
+                        VEHICLE_IDENTIFIER,
+                        /** The identifier of the driver. */
+                        DRIVER_IDENTIFIER,
+                        /** The odometer reading of the vehicle. */
+                        ODOMETER_READING,
+                        /** The trailer number. */
+                        TRAILER_NUMBER,
+                        /** The employee number. */
+                        EMPLOYEE_NUMBER,
+                        /**
+                         * The work order or purchase order number. Do not use this for cards that
+                         * are also stored on file with merchants.
+                         */
+                        WORK_ORDER_OR_PURCHASE_ORDER_NUMBER,
+                    }
+
+                    /**
+                     * An enum containing [Category]'s known values, as well as an [_UNKNOWN]
+                     * member.
+                     *
+                     * An instance of [Category] can contain an unknown value in a couple of cases:
+                     * - It was deserialized from data that doesn't match any known member. For
+                     *   example, if the SDK is on an older version than the API, then the API may
+                     *   respond with new members that the SDK is unaware of.
+                     * - It was constructed with an arbitrary value using the [of] method.
+                     */
+                    enum class Value {
+                        /** A generic identifier. The terminal prompts for "User ID". */
+                        GENERIC_IDENTIFIER,
+                        /** The identifier of the vehicle. */
+                        VEHICLE_IDENTIFIER,
+                        /** The identifier of the driver. */
+                        DRIVER_IDENTIFIER,
+                        /** The odometer reading of the vehicle. */
+                        ODOMETER_READING,
+                        /** The trailer number. */
+                        TRAILER_NUMBER,
+                        /** The employee number. */
+                        EMPLOYEE_NUMBER,
+                        /**
+                         * The work order or purchase order number. Do not use this for cards that
+                         * are also stored on file with merchants.
+                         */
+                        WORK_ORDER_OR_PURCHASE_ORDER_NUMBER,
+                        /**
+                         * An enum member indicating that [Category] was instantiated with an
+                         * unknown value.
+                         */
+                        _UNKNOWN,
+                    }
+
+                    /**
+                     * Returns an enum member corresponding to this class instance's value, or
+                     * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                     *
+                     * Use the [known] method instead if you're certain the value is always known or
+                     * if you want to throw for the unknown case.
+                     */
+                    fun value(): Value =
+                        when (this) {
+                            GENERIC_IDENTIFIER -> Value.GENERIC_IDENTIFIER
+                            VEHICLE_IDENTIFIER -> Value.VEHICLE_IDENTIFIER
+                            DRIVER_IDENTIFIER -> Value.DRIVER_IDENTIFIER
+                            ODOMETER_READING -> Value.ODOMETER_READING
+                            TRAILER_NUMBER -> Value.TRAILER_NUMBER
+                            EMPLOYEE_NUMBER -> Value.EMPLOYEE_NUMBER
+                            WORK_ORDER_OR_PURCHASE_ORDER_NUMBER ->
+                                Value.WORK_ORDER_OR_PURCHASE_ORDER_NUMBER
+                            else -> Value._UNKNOWN
+                        }
+
+                    /**
+                     * Returns an enum member corresponding to this class instance's value.
+                     *
+                     * Use the [value] method instead if you're uncertain the value is always known
+                     * and don't want to throw for the unknown case.
+                     *
+                     * @throws IncreaseInvalidDataException if this class instance's value is a not
+                     *   a known member.
+                     */
+                    fun known(): Known =
+                        when (this) {
+                            GENERIC_IDENTIFIER -> Known.GENERIC_IDENTIFIER
+                            VEHICLE_IDENTIFIER -> Known.VEHICLE_IDENTIFIER
+                            DRIVER_IDENTIFIER -> Known.DRIVER_IDENTIFIER
+                            ODOMETER_READING -> Known.ODOMETER_READING
+                            TRAILER_NUMBER -> Known.TRAILER_NUMBER
+                            EMPLOYEE_NUMBER -> Known.EMPLOYEE_NUMBER
+                            WORK_ORDER_OR_PURCHASE_ORDER_NUMBER ->
+                                Known.WORK_ORDER_OR_PURCHASE_ORDER_NUMBER
+                            else -> throw IncreaseInvalidDataException("Unknown Category: $value")
+                        }
+
+                    /**
+                     * Returns this class instance's primitive wire representation.
+                     *
+                     * This differs from the [toString] method because that method is primarily for
+                     * debugging and generally doesn't throw.
+                     *
+                     * @throws IncreaseInvalidDataException if this class instance's value does not
+                     *   have the expected primitive type.
+                     */
+                    fun asString(): String =
+                        _value().asString()
+                            ?: throw IncreaseInvalidDataException("Value is not a String")
+
+                    private var validated: Boolean = false
+
+                    /**
+                     * Validates that the types of all values in this object match their expected
+                     * types recursively.
+                     *
+                     * This method is _not_ forwards compatible with new types from the API for
+                     * existing fields.
+                     *
+                     * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                     *   match its expected type.
+                     */
+                    fun validate(): Category = apply {
+                        if (validated) {
+                            return@apply
+                        }
+
+                        known()
+                        validated = true
+                    }
+
+                    fun isValid(): Boolean =
+                        try {
+                            validate()
+                            true
+                        } catch (e: IncreaseInvalidDataException) {
+                            false
+                        }
+
+                    /**
+                     * Returns a score indicating how many valid values are contained in this object
+                     * recursively.
+                     *
+                     * Used for best match union deserialization.
+                     */
+                    internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                    override fun equals(other: Any?): Boolean {
+                        if (this === other) {
+                            return true
+                        }
+
+                        return other is Category && value == other.value
+                    }
+
+                    override fun hashCode() = value.hashCode()
+
+                    override fun toString() = value.toString()
+                }
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is Prompt &&
+                        category == other.category &&
+                        additionalProperties == other.additionalProperties
+                }
+
+                private val hashCode: Int by lazy { Objects.hash(category, additionalProperties) }
+
+                override fun hashCode(): Int = hashCode
+
+                override fun toString() =
+                    "Prompt{category=$category, additionalProperties=$additionalProperties}"
+            }
+
+            /**
+             * Restricts what the card can be used to purchase at fuel merchants. If not present,
+             * the card is not restricted.
+             */
+            class PurchaseRestrictions
+            @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+            private constructor(
+                private val allowedCategories: JsonField<List<AllowedCategory>>,
+                private val allowedGasolineGrades: JsonField<List<AllowedGasolineGrade>>,
+                private val additionalProperties: MutableMap<String, JsonValue>,
+            ) {
+
+                @JsonCreator
+                private constructor(
+                    @JsonProperty("allowed_categories")
+                    @ExcludeMissing
+                    allowedCategories: JsonField<List<AllowedCategory>> = JsonMissing.of(),
+                    @JsonProperty("allowed_gasoline_grades")
+                    @ExcludeMissing
+                    allowedGasolineGrades: JsonField<List<AllowedGasolineGrade>> = JsonMissing.of(),
+                ) : this(allowedCategories, allowedGasolineGrades, mutableMapOf())
+
+                /**
+                 * The categories of products and services the card can be used to purchase.
+                 * Purchases in every other category are restricted.
+                 *
+                 * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or
+                 *   is unexpectedly missing or null (e.g. if the server responded with an
+                 *   unexpected value).
+                 */
+                fun allowedCategories(): List<AllowedCategory> =
+                    allowedCategories.getRequired("allowed_categories")
+
+                /**
+                 * The grades of gasoline the card can be used to purchase. If not present, every
+                 * grade is allowed.
+                 *
+                 * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                 *   (e.g. if the server responded with an unexpected value).
+                 */
+                fun allowedGasolineGrades(): List<AllowedGasolineGrade>? =
+                    allowedGasolineGrades.getNullable("allowed_gasoline_grades")
+
+                /**
+                 * Returns the raw JSON value of [allowedCategories].
+                 *
+                 * Unlike [allowedCategories], this method doesn't throw if the JSON field has an
+                 * unexpected type.
+                 */
+                @JsonProperty("allowed_categories")
+                @ExcludeMissing
+                fun _allowedCategories(): JsonField<List<AllowedCategory>> = allowedCategories
+
+                /**
+                 * Returns the raw JSON value of [allowedGasolineGrades].
+                 *
+                 * Unlike [allowedGasolineGrades], this method doesn't throw if the JSON field has
+                 * an unexpected type.
+                 */
+                @JsonProperty("allowed_gasoline_grades")
+                @ExcludeMissing
+                fun _allowedGasolineGrades(): JsonField<List<AllowedGasolineGrade>> =
+                    allowedGasolineGrades
+
+                @JsonAnySetter
+                private fun putAdditionalProperty(key: String, value: JsonValue) {
+                    additionalProperties.put(key, value)
+                }
+
+                @JsonAnyGetter
+                @ExcludeMissing
+                fun _additionalProperties(): Map<String, JsonValue> =
+                    Collections.unmodifiableMap(additionalProperties)
+
+                fun toBuilder() = Builder().from(this)
+
+                companion object {
+
+                    /**
+                     * Returns a mutable builder for constructing an instance of
+                     * [PurchaseRestrictions].
+                     *
+                     * The following fields are required:
+                     * ```kotlin
+                     * .allowedCategories()
+                     * .allowedGasolineGrades()
+                     * ```
+                     */
+                    fun builder() = Builder()
+                }
+
+                /** A builder for [PurchaseRestrictions]. */
+                class Builder internal constructor() {
+
+                    private var allowedCategories: JsonField<MutableList<AllowedCategory>>? = null
+                    private var allowedGasolineGrades:
+                        JsonField<MutableList<AllowedGasolineGrade>>? =
+                        null
+                    private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                    internal fun from(purchaseRestrictions: PurchaseRestrictions) = apply {
+                        allowedCategories =
+                            purchaseRestrictions.allowedCategories.map { it.toMutableList() }
+                        allowedGasolineGrades =
+                            purchaseRestrictions.allowedGasolineGrades.map { it.toMutableList() }
+                        additionalProperties =
+                            purchaseRestrictions.additionalProperties.toMutableMap()
+                    }
+
+                    /**
+                     * The categories of products and services the card can be used to purchase.
+                     * Purchases in every other category are restricted.
+                     */
+                    fun allowedCategories(allowedCategories: List<AllowedCategory>) =
+                        allowedCategories(JsonField.of(allowedCategories))
+
+                    /**
+                     * Sets [Builder.allowedCategories] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.allowedCategories] with a well-typed
+                     * `List<AllowedCategory>` value instead. This method is primarily for setting
+                     * the field to an undocumented or not yet supported value.
+                     */
+                    fun allowedCategories(allowedCategories: JsonField<List<AllowedCategory>>) =
+                        apply {
+                            this.allowedCategories = allowedCategories.map { it.toMutableList() }
+                        }
+
+                    /**
+                     * Adds a single [AllowedCategory] to [allowedCategories].
+                     *
+                     * @throws IllegalStateException if the field was previously set to a non-list.
+                     */
+                    fun addAllowedCategory(allowedCategory: AllowedCategory) = apply {
+                        allowedCategories =
+                            (allowedCategories ?: JsonField.of(mutableListOf())).also {
+                                checkKnown("allowedCategories", it).add(allowedCategory)
+                            }
+                    }
+
+                    /**
+                     * The grades of gasoline the card can be used to purchase. If not present,
+                     * every grade is allowed.
+                     */
+                    fun allowedGasolineGrades(allowedGasolineGrades: List<AllowedGasolineGrade>?) =
+                        allowedGasolineGrades(JsonField.ofNullable(allowedGasolineGrades))
+
+                    /**
+                     * Sets [Builder.allowedGasolineGrades] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.allowedGasolineGrades] with a well-typed
+                     * `List<AllowedGasolineGrade>` value instead. This method is primarily for
+                     * setting the field to an undocumented or not yet supported value.
+                     */
+                    fun allowedGasolineGrades(
+                        allowedGasolineGrades: JsonField<List<AllowedGasolineGrade>>
+                    ) = apply {
+                        this.allowedGasolineGrades =
+                            allowedGasolineGrades.map { it.toMutableList() }
+                    }
+
+                    /**
+                     * Adds a single [AllowedGasolineGrade] to [allowedGasolineGrades].
+                     *
+                     * @throws IllegalStateException if the field was previously set to a non-list.
+                     */
+                    fun addAllowedGasolineGrade(allowedGasolineGrade: AllowedGasolineGrade) =
+                        apply {
+                            allowedGasolineGrades =
+                                (allowedGasolineGrades ?: JsonField.of(mutableListOf())).also {
+                                    checkKnown("allowedGasolineGrades", it)
+                                        .add(allowedGasolineGrade)
+                                }
+                        }
+
+                    fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                        this.additionalProperties.clear()
+                        putAllAdditionalProperties(additionalProperties)
+                    }
+
+                    fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                        additionalProperties.put(key, value)
+                    }
+
+                    fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                        apply {
+                            this.additionalProperties.putAll(additionalProperties)
+                        }
+
+                    fun removeAdditionalProperty(key: String) = apply {
+                        additionalProperties.remove(key)
+                    }
+
+                    fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                        keys.forEach(::removeAdditionalProperty)
+                    }
+
+                    /**
+                     * Returns an immutable instance of [PurchaseRestrictions].
+                     *
+                     * Further updates to this [Builder] will not mutate the returned instance.
+                     *
+                     * The following fields are required:
+                     * ```kotlin
+                     * .allowedCategories()
+                     * .allowedGasolineGrades()
+                     * ```
+                     *
+                     * @throws IllegalStateException if any required field is unset.
+                     */
+                    fun build(): PurchaseRestrictions =
+                        PurchaseRestrictions(
+                            checkRequired("allowedCategories", allowedCategories).map {
+                                it.toImmutable()
+                            },
+                            checkRequired("allowedGasolineGrades", allowedGasolineGrades).map {
+                                it.toImmutable()
+                            },
+                            additionalProperties.toMutableMap(),
+                        )
+                }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                 *   match its expected type.
+                 */
+                fun validate(): PurchaseRestrictions = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    allowedCategories().forEach { it.validate() }
+                    allowedGasolineGrades()?.forEach { it.validate() }
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: IncreaseInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                internal fun validity(): Int =
+                    (allowedCategories.asKnown()?.sumOf { it.validity().toInt() } ?: 0) +
+                        (allowedGasolineGrades.asKnown()?.sumOf { it.validity().toInt() } ?: 0)
+
+                class AllowedCategory
+                @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                private constructor(
+                    private val category: JsonField<Category>,
+                    private val additionalProperties: MutableMap<String, JsonValue>,
+                ) {
+
+                    @JsonCreator
+                    private constructor(
+                        @JsonProperty("category")
+                        @ExcludeMissing
+                        category: JsonField<Category> = JsonMissing.of()
+                    ) : this(category, mutableMapOf())
+
+                    /**
+                     * The category that is allowed.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   or is unexpectedly missing or null (e.g. if the server responded with an
+                     *   unexpected value).
+                     */
+                    fun category(): Category = category.getRequired("category")
+
+                    /**
+                     * Returns the raw JSON value of [category].
+                     *
+                     * Unlike [category], this method doesn't throw if the JSON field has an
+                     * unexpected type.
+                     */
+                    @JsonProperty("category")
+                    @ExcludeMissing
+                    fun _category(): JsonField<Category> = category
+
+                    @JsonAnySetter
+                    private fun putAdditionalProperty(key: String, value: JsonValue) {
+                        additionalProperties.put(key, value)
+                    }
+
+                    @JsonAnyGetter
+                    @ExcludeMissing
+                    fun _additionalProperties(): Map<String, JsonValue> =
+                        Collections.unmodifiableMap(additionalProperties)
+
+                    fun toBuilder() = Builder().from(this)
+
+                    companion object {
+
+                        /**
+                         * Returns a mutable builder for constructing an instance of
+                         * [AllowedCategory].
+                         *
+                         * The following fields are required:
+                         * ```kotlin
+                         * .category()
+                         * ```
+                         */
+                        fun builder() = Builder()
+                    }
+
+                    /** A builder for [AllowedCategory]. */
+                    class Builder internal constructor() {
+
+                        private var category: JsonField<Category>? = null
+                        private var additionalProperties: MutableMap<String, JsonValue> =
+                            mutableMapOf()
+
+                        internal fun from(allowedCategory: AllowedCategory) = apply {
+                            category = allowedCategory.category
+                            additionalProperties =
+                                allowedCategory.additionalProperties.toMutableMap()
+                        }
+
+                        /** The category that is allowed. */
+                        fun category(category: Category) = category(JsonField.of(category))
+
+                        /**
+                         * Sets [Builder.category] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.category] with a well-typed [Category]
+                         * value instead. This method is primarily for setting the field to an
+                         * undocumented or not yet supported value.
+                         */
+                        fun category(category: JsonField<Category>) = apply {
+                            this.category = category
+                        }
+
+                        fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                            apply {
+                                this.additionalProperties.clear()
+                                putAllAdditionalProperties(additionalProperties)
+                            }
+
+                        fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                            additionalProperties.put(key, value)
+                        }
+
+                        fun putAllAdditionalProperties(
+                            additionalProperties: Map<String, JsonValue>
+                        ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                        fun removeAdditionalProperty(key: String) = apply {
+                            additionalProperties.remove(key)
+                        }
+
+                        fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                            keys.forEach(::removeAdditionalProperty)
+                        }
+
+                        /**
+                         * Returns an immutable instance of [AllowedCategory].
+                         *
+                         * Further updates to this [Builder] will not mutate the returned instance.
+                         *
+                         * The following fields are required:
+                         * ```kotlin
+                         * .category()
+                         * ```
+                         *
+                         * @throws IllegalStateException if any required field is unset.
+                         */
+                        fun build(): AllowedCategory =
+                            AllowedCategory(
+                                checkRequired("category", category),
+                                additionalProperties.toMutableMap(),
+                            )
+                    }
+
+                    private var validated: Boolean = false
+
+                    /**
+                     * Validates that the types of all values in this object match their expected
+                     * types recursively.
+                     *
+                     * This method is _not_ forwards compatible with new types from the API for
+                     * existing fields.
+                     *
+                     * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                     *   match its expected type.
+                     */
+                    fun validate(): AllowedCategory = apply {
+                        if (validated) {
+                            return@apply
+                        }
+
+                        category().validate()
+                        validated = true
+                    }
+
+                    fun isValid(): Boolean =
+                        try {
+                            validate()
+                            true
+                        } catch (e: IncreaseInvalidDataException) {
+                            false
+                        }
+
+                    /**
+                     * Returns a score indicating how many valid values are contained in this object
+                     * recursively.
+                     *
+                     * Used for best match union deserialization.
+                     */
+                    internal fun validity(): Int = (category.asKnown()?.validity() ?: 0)
+
+                    /** The category that is allowed. */
+                    class Category
+                    @JsonCreator
+                    private constructor(private val value: JsonField<String>) : Enum {
+
+                        /**
+                         * Returns this class instance's raw value.
+                         *
+                         * This is usually only useful if this instance was deserialized from data
+                         * that doesn't match any known member, and you want to know that value. For
+                         * example, if the SDK is on an older version than the API, then the API may
+                         * respond with new members that the SDK is unaware of.
+                         */
+                        @com.fasterxml.jackson.annotation.JsonValue
+                        fun _value(): JsonField<String> = value
+
+                        companion object {
+
+                            /** Dispensed gasoline, including ethanol blends. */
+                            val GASOLINE = of("gasoline")
+
+                            /**
+                             * Dispensed diesel, including biodiesel, diesel exhaust fluid, and
+                             * heating oil.
+                             */
+                            val DIESEL = of("diesel")
+
+                            /**
+                             * Dispensed off-road fuels, such as non-taxable gasoline and diesel and
+                             * reefer fuel.
+                             */
+                            val OFF_ROAD_FUEL = of("off_road_fuel")
+
+                            /** Electric vehicle charging. */
+                            val ELECTRIC_VEHICLE_CHARGING = of("electric_vehicle_charging")
+
+                            /**
+                             * Dispensed compressed or liquefied natural gas, including hydrogen
+                             * blends.
+                             */
+                            val NATURAL_GAS = of("natural_gas")
+
+                            /** Dispensed kerosene. */
+                            val KEROSENE = of("kerosene")
+
+                            /** Aviation fuels. */
+                            val AVIATION_FUEL = of("aviation_fuel")
+
+                            /** Marine fuels. */
+                            val MARINE_FUEL = of("marine_fuel")
+
+                            /**
+                             * Packaged fuels sold in bulk, including containers of diesel exhaust
+                             * fluid.
+                             */
+                            val PACKAGED_FUEL = of("packaged_fuel")
+
+                            /**
+                             * Vehicle products and services, such as motor oil, car washes, and
+                             * repairs.
+                             */
+                            val VEHICLE_PRODUCTS_AND_SERVICES = of("vehicle_products_and_services")
+
+                            /** Aviation products and services. */
+                            val AVIATION_PRODUCTS_AND_SERVICES =
+                                of("aviation_products_and_services")
+
+                            /** Marine products and services. */
+                            val MARINE_PRODUCTS_AND_SERVICES = of("marine_products_and_services")
+
+                            /** General merchandise. */
+                            val MERCHANDISE = of("merchandise")
+
+                            /** Store services. */
+                            val STORE_SERVICES = of("store_services")
+
+                            /** Tobacco products. */
+                            val TOBACCO = of("tobacco")
+
+                            /** Alcohol. */
+                            val ALCOHOL = of("alcohol")
+
+                            /** Food and non-alcoholic beverages. */
+                            val FOOD = of("food")
+
+                            /** Lottery tickets. */
+                            val LOTTERY = of("lottery")
+
+                            /** Money orders. */
+                            val MONEY_ORDERS = of("money_orders")
+
+                            /** Health and beauty care products. */
+                            val HEALTH_AND_BEAUTY = of("health_and_beauty")
+
+                            /** General publications, such as newspapers and magazines. */
+                            val GENERAL_PUBLICATIONS = of("general_publications")
+
+                            /** Prepaid cards and bill payments. */
+                            val PREPAID_AND_BILL_PAY = of("prepaid_and_bill_pay")
+
+                            /** Cannabinoid products. */
+                            val CANNABINOIDS = of("cannabinoids")
+
+                            fun of(value: String) = Category(JsonField.of(value))
+                        }
+
+                        /** An enum containing [Category]'s known values. */
+                        enum class Known {
+                            /** Dispensed gasoline, including ethanol blends. */
+                            GASOLINE,
+                            /**
+                             * Dispensed diesel, including biodiesel, diesel exhaust fluid, and
+                             * heating oil.
+                             */
+                            DIESEL,
+                            /**
+                             * Dispensed off-road fuels, such as non-taxable gasoline and diesel and
+                             * reefer fuel.
+                             */
+                            OFF_ROAD_FUEL,
+                            /** Electric vehicle charging. */
+                            ELECTRIC_VEHICLE_CHARGING,
+                            /**
+                             * Dispensed compressed or liquefied natural gas, including hydrogen
+                             * blends.
+                             */
+                            NATURAL_GAS,
+                            /** Dispensed kerosene. */
+                            KEROSENE,
+                            /** Aviation fuels. */
+                            AVIATION_FUEL,
+                            /** Marine fuels. */
+                            MARINE_FUEL,
+                            /**
+                             * Packaged fuels sold in bulk, including containers of diesel exhaust
+                             * fluid.
+                             */
+                            PACKAGED_FUEL,
+                            /**
+                             * Vehicle products and services, such as motor oil, car washes, and
+                             * repairs.
+                             */
+                            VEHICLE_PRODUCTS_AND_SERVICES,
+                            /** Aviation products and services. */
+                            AVIATION_PRODUCTS_AND_SERVICES,
+                            /** Marine products and services. */
+                            MARINE_PRODUCTS_AND_SERVICES,
+                            /** General merchandise. */
+                            MERCHANDISE,
+                            /** Store services. */
+                            STORE_SERVICES,
+                            /** Tobacco products. */
+                            TOBACCO,
+                            /** Alcohol. */
+                            ALCOHOL,
+                            /** Food and non-alcoholic beverages. */
+                            FOOD,
+                            /** Lottery tickets. */
+                            LOTTERY,
+                            /** Money orders. */
+                            MONEY_ORDERS,
+                            /** Health and beauty care products. */
+                            HEALTH_AND_BEAUTY,
+                            /** General publications, such as newspapers and magazines. */
+                            GENERAL_PUBLICATIONS,
+                            /** Prepaid cards and bill payments. */
+                            PREPAID_AND_BILL_PAY,
+                            /** Cannabinoid products. */
+                            CANNABINOIDS,
+                        }
+
+                        /**
+                         * An enum containing [Category]'s known values, as well as an [_UNKNOWN]
+                         * member.
+                         *
+                         * An instance of [Category] can contain an unknown value in a couple of
+                         * cases:
+                         * - It was deserialized from data that doesn't match any known member. For
+                         *   example, if the SDK is on an older version than the API, then the API
+                         *   may respond with new members that the SDK is unaware of.
+                         * - It was constructed with an arbitrary value using the [of] method.
+                         */
+                        enum class Value {
+                            /** Dispensed gasoline, including ethanol blends. */
+                            GASOLINE,
+                            /**
+                             * Dispensed diesel, including biodiesel, diesel exhaust fluid, and
+                             * heating oil.
+                             */
+                            DIESEL,
+                            /**
+                             * Dispensed off-road fuels, such as non-taxable gasoline and diesel and
+                             * reefer fuel.
+                             */
+                            OFF_ROAD_FUEL,
+                            /** Electric vehicle charging. */
+                            ELECTRIC_VEHICLE_CHARGING,
+                            /**
+                             * Dispensed compressed or liquefied natural gas, including hydrogen
+                             * blends.
+                             */
+                            NATURAL_GAS,
+                            /** Dispensed kerosene. */
+                            KEROSENE,
+                            /** Aviation fuels. */
+                            AVIATION_FUEL,
+                            /** Marine fuels. */
+                            MARINE_FUEL,
+                            /**
+                             * Packaged fuels sold in bulk, including containers of diesel exhaust
+                             * fluid.
+                             */
+                            PACKAGED_FUEL,
+                            /**
+                             * Vehicle products and services, such as motor oil, car washes, and
+                             * repairs.
+                             */
+                            VEHICLE_PRODUCTS_AND_SERVICES,
+                            /** Aviation products and services. */
+                            AVIATION_PRODUCTS_AND_SERVICES,
+                            /** Marine products and services. */
+                            MARINE_PRODUCTS_AND_SERVICES,
+                            /** General merchandise. */
+                            MERCHANDISE,
+                            /** Store services. */
+                            STORE_SERVICES,
+                            /** Tobacco products. */
+                            TOBACCO,
+                            /** Alcohol. */
+                            ALCOHOL,
+                            /** Food and non-alcoholic beverages. */
+                            FOOD,
+                            /** Lottery tickets. */
+                            LOTTERY,
+                            /** Money orders. */
+                            MONEY_ORDERS,
+                            /** Health and beauty care products. */
+                            HEALTH_AND_BEAUTY,
+                            /** General publications, such as newspapers and magazines. */
+                            GENERAL_PUBLICATIONS,
+                            /** Prepaid cards and bill payments. */
+                            PREPAID_AND_BILL_PAY,
+                            /** Cannabinoid products. */
+                            CANNABINOIDS,
+                            /**
+                             * An enum member indicating that [Category] was instantiated with an
+                             * unknown value.
+                             */
+                            _UNKNOWN,
+                        }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value, or
+                         * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                         *
+                         * Use the [known] method instead if you're certain the value is always
+                         * known or if you want to throw for the unknown case.
+                         */
+                        fun value(): Value =
+                            when (this) {
+                                GASOLINE -> Value.GASOLINE
+                                DIESEL -> Value.DIESEL
+                                OFF_ROAD_FUEL -> Value.OFF_ROAD_FUEL
+                                ELECTRIC_VEHICLE_CHARGING -> Value.ELECTRIC_VEHICLE_CHARGING
+                                NATURAL_GAS -> Value.NATURAL_GAS
+                                KEROSENE -> Value.KEROSENE
+                                AVIATION_FUEL -> Value.AVIATION_FUEL
+                                MARINE_FUEL -> Value.MARINE_FUEL
+                                PACKAGED_FUEL -> Value.PACKAGED_FUEL
+                                VEHICLE_PRODUCTS_AND_SERVICES -> Value.VEHICLE_PRODUCTS_AND_SERVICES
+                                AVIATION_PRODUCTS_AND_SERVICES ->
+                                    Value.AVIATION_PRODUCTS_AND_SERVICES
+                                MARINE_PRODUCTS_AND_SERVICES -> Value.MARINE_PRODUCTS_AND_SERVICES
+                                MERCHANDISE -> Value.MERCHANDISE
+                                STORE_SERVICES -> Value.STORE_SERVICES
+                                TOBACCO -> Value.TOBACCO
+                                ALCOHOL -> Value.ALCOHOL
+                                FOOD -> Value.FOOD
+                                LOTTERY -> Value.LOTTERY
+                                MONEY_ORDERS -> Value.MONEY_ORDERS
+                                HEALTH_AND_BEAUTY -> Value.HEALTH_AND_BEAUTY
+                                GENERAL_PUBLICATIONS -> Value.GENERAL_PUBLICATIONS
+                                PREPAID_AND_BILL_PAY -> Value.PREPAID_AND_BILL_PAY
+                                CANNABINOIDS -> Value.CANNABINOIDS
+                                else -> Value._UNKNOWN
+                            }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value.
+                         *
+                         * Use the [value] method instead if you're uncertain the value is always
+                         * known and don't want to throw for the unknown case.
+                         *
+                         * @throws IncreaseInvalidDataException if this class instance's value is a
+                         *   not a known member.
+                         */
+                        fun known(): Known =
+                            when (this) {
+                                GASOLINE -> Known.GASOLINE
+                                DIESEL -> Known.DIESEL
+                                OFF_ROAD_FUEL -> Known.OFF_ROAD_FUEL
+                                ELECTRIC_VEHICLE_CHARGING -> Known.ELECTRIC_VEHICLE_CHARGING
+                                NATURAL_GAS -> Known.NATURAL_GAS
+                                KEROSENE -> Known.KEROSENE
+                                AVIATION_FUEL -> Known.AVIATION_FUEL
+                                MARINE_FUEL -> Known.MARINE_FUEL
+                                PACKAGED_FUEL -> Known.PACKAGED_FUEL
+                                VEHICLE_PRODUCTS_AND_SERVICES -> Known.VEHICLE_PRODUCTS_AND_SERVICES
+                                AVIATION_PRODUCTS_AND_SERVICES ->
+                                    Known.AVIATION_PRODUCTS_AND_SERVICES
+                                MARINE_PRODUCTS_AND_SERVICES -> Known.MARINE_PRODUCTS_AND_SERVICES
+                                MERCHANDISE -> Known.MERCHANDISE
+                                STORE_SERVICES -> Known.STORE_SERVICES
+                                TOBACCO -> Known.TOBACCO
+                                ALCOHOL -> Known.ALCOHOL
+                                FOOD -> Known.FOOD
+                                LOTTERY -> Known.LOTTERY
+                                MONEY_ORDERS -> Known.MONEY_ORDERS
+                                HEALTH_AND_BEAUTY -> Known.HEALTH_AND_BEAUTY
+                                GENERAL_PUBLICATIONS -> Known.GENERAL_PUBLICATIONS
+                                PREPAID_AND_BILL_PAY -> Known.PREPAID_AND_BILL_PAY
+                                CANNABINOIDS -> Known.CANNABINOIDS
+                                else ->
+                                    throw IncreaseInvalidDataException("Unknown Category: $value")
+                            }
+
+                        /**
+                         * Returns this class instance's primitive wire representation.
+                         *
+                         * This differs from the [toString] method because that method is primarily
+                         * for debugging and generally doesn't throw.
+                         *
+                         * @throws IncreaseInvalidDataException if this class instance's value does
+                         *   not have the expected primitive type.
+                         */
+                        fun asString(): String =
+                            _value().asString()
+                                ?: throw IncreaseInvalidDataException("Value is not a String")
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws IncreaseInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): Category = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            known()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: IncreaseInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is Category && value == other.value
+                        }
+
+                        override fun hashCode() = value.hashCode()
+
+                        override fun toString() = value.toString()
+                    }
+
+                    override fun equals(other: Any?): Boolean {
+                        if (this === other) {
+                            return true
+                        }
+
+                        return other is AllowedCategory &&
+                            category == other.category &&
+                            additionalProperties == other.additionalProperties
+                    }
+
+                    private val hashCode: Int by lazy {
+                        Objects.hash(category, additionalProperties)
+                    }
+
+                    override fun hashCode(): Int = hashCode
+
+                    override fun toString() =
+                        "AllowedCategory{category=$category, additionalProperties=$additionalProperties}"
+                }
+
+                class AllowedGasolineGrade
+                @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                private constructor(
+                    private val grade: JsonField<Grade>,
+                    private val additionalProperties: MutableMap<String, JsonValue>,
+                ) {
+
+                    @JsonCreator
+                    private constructor(
+                        @JsonProperty("grade")
+                        @ExcludeMissing
+                        grade: JsonField<Grade> = JsonMissing.of()
+                    ) : this(grade, mutableMapOf())
+
+                    /**
+                     * The grade of gasoline that is allowed.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   or is unexpectedly missing or null (e.g. if the server responded with an
+                     *   unexpected value).
+                     */
+                    fun grade(): Grade = grade.getRequired("grade")
+
+                    /**
+                     * Returns the raw JSON value of [grade].
+                     *
+                     * Unlike [grade], this method doesn't throw if the JSON field has an unexpected
+                     * type.
+                     */
+                    @JsonProperty("grade") @ExcludeMissing fun _grade(): JsonField<Grade> = grade
+
+                    @JsonAnySetter
+                    private fun putAdditionalProperty(key: String, value: JsonValue) {
+                        additionalProperties.put(key, value)
+                    }
+
+                    @JsonAnyGetter
+                    @ExcludeMissing
+                    fun _additionalProperties(): Map<String, JsonValue> =
+                        Collections.unmodifiableMap(additionalProperties)
+
+                    fun toBuilder() = Builder().from(this)
+
+                    companion object {
+
+                        /**
+                         * Returns a mutable builder for constructing an instance of
+                         * [AllowedGasolineGrade].
+                         *
+                         * The following fields are required:
+                         * ```kotlin
+                         * .grade()
+                         * ```
+                         */
+                        fun builder() = Builder()
+                    }
+
+                    /** A builder for [AllowedGasolineGrade]. */
+                    class Builder internal constructor() {
+
+                        private var grade: JsonField<Grade>? = null
+                        private var additionalProperties: MutableMap<String, JsonValue> =
+                            mutableMapOf()
+
+                        internal fun from(allowedGasolineGrade: AllowedGasolineGrade) = apply {
+                            grade = allowedGasolineGrade.grade
+                            additionalProperties =
+                                allowedGasolineGrade.additionalProperties.toMutableMap()
+                        }
+
+                        /** The grade of gasoline that is allowed. */
+                        fun grade(grade: Grade) = grade(JsonField.of(grade))
+
+                        /**
+                         * Sets [Builder.grade] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.grade] with a well-typed [Grade] value
+                         * instead. This method is primarily for setting the field to an
+                         * undocumented or not yet supported value.
+                         */
+                        fun grade(grade: JsonField<Grade>) = apply { this.grade = grade }
+
+                        fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                            apply {
+                                this.additionalProperties.clear()
+                                putAllAdditionalProperties(additionalProperties)
+                            }
+
+                        fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                            additionalProperties.put(key, value)
+                        }
+
+                        fun putAllAdditionalProperties(
+                            additionalProperties: Map<String, JsonValue>
+                        ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                        fun removeAdditionalProperty(key: String) = apply {
+                            additionalProperties.remove(key)
+                        }
+
+                        fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                            keys.forEach(::removeAdditionalProperty)
+                        }
+
+                        /**
+                         * Returns an immutable instance of [AllowedGasolineGrade].
+                         *
+                         * Further updates to this [Builder] will not mutate the returned instance.
+                         *
+                         * The following fields are required:
+                         * ```kotlin
+                         * .grade()
+                         * ```
+                         *
+                         * @throws IllegalStateException if any required field is unset.
+                         */
+                        fun build(): AllowedGasolineGrade =
+                            AllowedGasolineGrade(
+                                checkRequired("grade", grade),
+                                additionalProperties.toMutableMap(),
+                            )
+                    }
+
+                    private var validated: Boolean = false
+
+                    /**
+                     * Validates that the types of all values in this object match their expected
+                     * types recursively.
+                     *
+                     * This method is _not_ forwards compatible with new types from the API for
+                     * existing fields.
+                     *
+                     * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                     *   match its expected type.
+                     */
+                    fun validate(): AllowedGasolineGrade = apply {
+                        if (validated) {
+                            return@apply
+                        }
+
+                        grade().validate()
+                        validated = true
+                    }
+
+                    fun isValid(): Boolean =
+                        try {
+                            validate()
+                            true
+                        } catch (e: IncreaseInvalidDataException) {
+                            false
+                        }
+
+                    /**
+                     * Returns a score indicating how many valid values are contained in this object
+                     * recursively.
+                     *
+                     * Used for best match union deserialization.
+                     */
+                    internal fun validity(): Int = (grade.asKnown()?.validity() ?: 0)
+
+                    /** The grade of gasoline that is allowed. */
+                    class Grade
+                    @JsonCreator
+                    private constructor(private val value: JsonField<String>) : Enum {
+
+                        /**
+                         * Returns this class instance's raw value.
+                         *
+                         * This is usually only useful if this instance was deserialized from data
+                         * that doesn't match any known member, and you want to know that value. For
+                         * example, if the SDK is on an older version than the API, then the API may
+                         * respond with new members that the SDK is unaware of.
+                         */
+                        @com.fasterxml.jackson.annotation.JsonValue
+                        fun _value(): JsonField<String> = value
+
+                        companion object {
+
+                            /** Regular gasoline, including blends. */
+                            val REGULAR = of("regular")
+
+                            /** Mid-grade or plus gasoline, including blends. */
+                            val MID_OR_PLUS = of("mid_or_plus")
+
+                            /** Premium or super gasoline, including blends. */
+                            val PREMIUM_OR_SUPER = of("premium_or_super")
+
+                            fun of(value: String) = Grade(JsonField.of(value))
+                        }
+
+                        /** An enum containing [Grade]'s known values. */
+                        enum class Known {
+                            /** Regular gasoline, including blends. */
+                            REGULAR,
+                            /** Mid-grade or plus gasoline, including blends. */
+                            MID_OR_PLUS,
+                            /** Premium or super gasoline, including blends. */
+                            PREMIUM_OR_SUPER,
+                        }
+
+                        /**
+                         * An enum containing [Grade]'s known values, as well as an [_UNKNOWN]
+                         * member.
+                         *
+                         * An instance of [Grade] can contain an unknown value in a couple of cases:
+                         * - It was deserialized from data that doesn't match any known member. For
+                         *   example, if the SDK is on an older version than the API, then the API
+                         *   may respond with new members that the SDK is unaware of.
+                         * - It was constructed with an arbitrary value using the [of] method.
+                         */
+                        enum class Value {
+                            /** Regular gasoline, including blends. */
+                            REGULAR,
+                            /** Mid-grade or plus gasoline, including blends. */
+                            MID_OR_PLUS,
+                            /** Premium or super gasoline, including blends. */
+                            PREMIUM_OR_SUPER,
+                            /**
+                             * An enum member indicating that [Grade] was instantiated with an
+                             * unknown value.
+                             */
+                            _UNKNOWN,
+                        }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value, or
+                         * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                         *
+                         * Use the [known] method instead if you're certain the value is always
+                         * known or if you want to throw for the unknown case.
+                         */
+                        fun value(): Value =
+                            when (this) {
+                                REGULAR -> Value.REGULAR
+                                MID_OR_PLUS -> Value.MID_OR_PLUS
+                                PREMIUM_OR_SUPER -> Value.PREMIUM_OR_SUPER
+                                else -> Value._UNKNOWN
+                            }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value.
+                         *
+                         * Use the [value] method instead if you're uncertain the value is always
+                         * known and don't want to throw for the unknown case.
+                         *
+                         * @throws IncreaseInvalidDataException if this class instance's value is a
+                         *   not a known member.
+                         */
+                        fun known(): Known =
+                            when (this) {
+                                REGULAR -> Known.REGULAR
+                                MID_OR_PLUS -> Known.MID_OR_PLUS
+                                PREMIUM_OR_SUPER -> Known.PREMIUM_OR_SUPER
+                                else -> throw IncreaseInvalidDataException("Unknown Grade: $value")
+                            }
+
+                        /**
+                         * Returns this class instance's primitive wire representation.
+                         *
+                         * This differs from the [toString] method because that method is primarily
+                         * for debugging and generally doesn't throw.
+                         *
+                         * @throws IncreaseInvalidDataException if this class instance's value does
+                         *   not have the expected primitive type.
+                         */
+                        fun asString(): String =
+                            _value().asString()
+                                ?: throw IncreaseInvalidDataException("Value is not a String")
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws IncreaseInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): Grade = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            known()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: IncreaseInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is Grade && value == other.value
+                        }
+
+                        override fun hashCode() = value.hashCode()
+
+                        override fun toString() = value.toString()
+                    }
+
+                    override fun equals(other: Any?): Boolean {
+                        if (this === other) {
+                            return true
+                        }
+
+                        return other is AllowedGasolineGrade &&
+                            grade == other.grade &&
+                            additionalProperties == other.additionalProperties
+                    }
+
+                    private val hashCode: Int by lazy { Objects.hash(grade, additionalProperties) }
+
+                    override fun hashCode(): Int = hashCode
+
+                    override fun toString() =
+                        "AllowedGasolineGrade{grade=$grade, additionalProperties=$additionalProperties}"
+                }
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is PurchaseRestrictions &&
+                        allowedCategories == other.allowedCategories &&
+                        allowedGasolineGrades == other.allowedGasolineGrades &&
+                        additionalProperties == other.additionalProperties
+                }
+
+                private val hashCode: Int by lazy {
+                    Objects.hash(allowedCategories, allowedGasolineGrades, additionalProperties)
+                }
+
+                override fun hashCode(): Int = hashCode
+
+                override fun toString() =
+                    "PurchaseRestrictions{allowedCategories=$allowedCategories, allowedGasolineGrades=$allowedGasolineGrades, additionalProperties=$additionalProperties}"
+            }
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is Fleet &&
+                    prompts == other.prompts &&
+                    purchaseRestrictions == other.purchaseRestrictions &&
+                    additionalProperties == other.additionalProperties
+            }
+
+            private val hashCode: Int by lazy {
+                Objects.hash(prompts, purchaseRestrictions, additionalProperties)
+            }
+
+            override fun hashCode(): Int = hashCode
+
+            override fun toString() =
+                "Fleet{prompts=$prompts, purchaseRestrictions=$purchaseRestrictions, additionalProperties=$additionalProperties}"
+        }
+
+        /** The type of card. */
+        class ProgramType @JsonCreator private constructor(private val value: JsonField<String>) :
+            Enum {
+
+            /**
+             * Returns this class instance's raw value.
+             *
+             * This is usually only useful if this instance was deserialized from data that doesn't
+             * match any known member, and you want to know that value. For example, if the SDK is
+             * on an older version than the API, then the API may respond with new members that the
+             * SDK is unaware of.
+             */
+            @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+            companion object {
+
+                /** A corporate credit card. */
+                val CORPORATE_CREDIT = of("corporate_credit")
+
+                /** A corporate prepaid card. */
+                val CORPORATE_PREPAID = of("corporate_prepaid")
+
+                /** A business credit card. */
+                val BUSINESS_CREDIT = of("business_credit")
+
+                /** A business debit card. */
+                val BUSINESS_DEBIT = of("business_debit")
+
+                /** A consumer credit card. */
+                val CONSUMER_CREDIT = of("consumer_credit")
+
+                /** A consumer debit card. */
+                val CONSUMER_DEBIT = of("consumer_debit")
+
+                /** A prepaid card for workplace benefits (FSA/HRA). */
+                val WORKPLACE_BENEFITS_PREPAID = of("workplace_benefits_prepaid")
+
+                /** A fleet card for managing fuel and vehicle expenses. */
+                val FLEET = of("fleet")
+
+                /** A virtual-only commercial card product for custom interchange agreements. */
+                val COMMERCIAL_CHOICE_OMNI = of("commercial_choice_omni")
+
+                /** A prepaid card for employee benefits, such as a health savings account (HSA). */
+                val EMPLOYEE_BENEFITS_PREPAID = of("employee_benefits_prepaid")
+
+                fun of(value: String) = ProgramType(JsonField.of(value))
+            }
+
+            /** An enum containing [ProgramType]'s known values. */
+            enum class Known {
+                /** A corporate credit card. */
+                CORPORATE_CREDIT,
+                /** A corporate prepaid card. */
+                CORPORATE_PREPAID,
+                /** A business credit card. */
+                BUSINESS_CREDIT,
+                /** A business debit card. */
+                BUSINESS_DEBIT,
+                /** A consumer credit card. */
+                CONSUMER_CREDIT,
+                /** A consumer debit card. */
+                CONSUMER_DEBIT,
+                /** A prepaid card for workplace benefits (FSA/HRA). */
+                WORKPLACE_BENEFITS_PREPAID,
+                /** A fleet card for managing fuel and vehicle expenses. */
+                FLEET,
+                /** A virtual-only commercial card product for custom interchange agreements. */
+                COMMERCIAL_CHOICE_OMNI,
+                /** A prepaid card for employee benefits, such as a health savings account (HSA). */
+                EMPLOYEE_BENEFITS_PREPAID,
+            }
+
+            /**
+             * An enum containing [ProgramType]'s known values, as well as an [_UNKNOWN] member.
+             *
+             * An instance of [ProgramType] can contain an unknown value in a couple of cases:
+             * - It was deserialized from data that doesn't match any known member. For example, if
+             *   the SDK is on an older version than the API, then the API may respond with new
+             *   members that the SDK is unaware of.
+             * - It was constructed with an arbitrary value using the [of] method.
+             */
+            enum class Value {
+                /** A corporate credit card. */
+                CORPORATE_CREDIT,
+                /** A corporate prepaid card. */
+                CORPORATE_PREPAID,
+                /** A business credit card. */
+                BUSINESS_CREDIT,
+                /** A business debit card. */
+                BUSINESS_DEBIT,
+                /** A consumer credit card. */
+                CONSUMER_CREDIT,
+                /** A consumer debit card. */
+                CONSUMER_DEBIT,
+                /** A prepaid card for workplace benefits (FSA/HRA). */
+                WORKPLACE_BENEFITS_PREPAID,
+                /** A fleet card for managing fuel and vehicle expenses. */
+                FLEET,
+                /** A virtual-only commercial card product for custom interchange agreements. */
+                COMMERCIAL_CHOICE_OMNI,
+                /** A prepaid card for employee benefits, such as a health savings account (HSA). */
+                EMPLOYEE_BENEFITS_PREPAID,
+                /**
+                 * An enum member indicating that [ProgramType] was instantiated with an unknown
+                 * value.
+                 */
+                _UNKNOWN,
+            }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value, or
+             * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+             *
+             * Use the [known] method instead if you're certain the value is always known or if you
+             * want to throw for the unknown case.
+             */
+            fun value(): Value =
+                when (this) {
+                    CORPORATE_CREDIT -> Value.CORPORATE_CREDIT
+                    CORPORATE_PREPAID -> Value.CORPORATE_PREPAID
+                    BUSINESS_CREDIT -> Value.BUSINESS_CREDIT
+                    BUSINESS_DEBIT -> Value.BUSINESS_DEBIT
+                    CONSUMER_CREDIT -> Value.CONSUMER_CREDIT
+                    CONSUMER_DEBIT -> Value.CONSUMER_DEBIT
+                    WORKPLACE_BENEFITS_PREPAID -> Value.WORKPLACE_BENEFITS_PREPAID
+                    FLEET -> Value.FLEET
+                    COMMERCIAL_CHOICE_OMNI -> Value.COMMERCIAL_CHOICE_OMNI
+                    EMPLOYEE_BENEFITS_PREPAID -> Value.EMPLOYEE_BENEFITS_PREPAID
+                    else -> Value._UNKNOWN
+                }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value.
+             *
+             * Use the [value] method instead if you're uncertain the value is always known and
+             * don't want to throw for the unknown case.
+             *
+             * @throws IncreaseInvalidDataException if this class instance's value is a not a known
+             *   member.
+             */
+            fun known(): Known =
+                when (this) {
+                    CORPORATE_CREDIT -> Known.CORPORATE_CREDIT
+                    CORPORATE_PREPAID -> Known.CORPORATE_PREPAID
+                    BUSINESS_CREDIT -> Known.BUSINESS_CREDIT
+                    BUSINESS_DEBIT -> Known.BUSINESS_DEBIT
+                    CONSUMER_CREDIT -> Known.CONSUMER_CREDIT
+                    CONSUMER_DEBIT -> Known.CONSUMER_DEBIT
+                    WORKPLACE_BENEFITS_PREPAID -> Known.WORKPLACE_BENEFITS_PREPAID
+                    FLEET -> Known.FLEET
+                    COMMERCIAL_CHOICE_OMNI -> Known.COMMERCIAL_CHOICE_OMNI
+                    EMPLOYEE_BENEFITS_PREPAID -> Known.EMPLOYEE_BENEFITS_PREPAID
+                    else -> throw IncreaseInvalidDataException("Unknown ProgramType: $value")
+                }
+
+            /**
+             * Returns this class instance's primitive wire representation.
+             *
+             * This differs from the [toString] method because that method is primarily for
+             * debugging and generally doesn't throw.
+             *
+             * @throws IncreaseInvalidDataException if this class instance's value does not have the
+             *   expected primitive type.
+             */
+            fun asString(): String =
+                _value().asString() ?: throw IncreaseInvalidDataException("Value is not a String")
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws IncreaseInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): ProgramType = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                known()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: IncreaseInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is ProgramType && value == other.value
+            }
+
+            override fun hashCode() = value.hashCode()
+
+            override fun toString() = value.toString()
+        }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is CardProgram &&
+                commercialChoiceOmni == other.commercialChoiceOmni &&
+                fleet == other.fleet &&
+                programType == other.programType &&
+                additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy {
+            Objects.hash(commercialChoiceOmni, fleet, programType, additionalProperties)
+        }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() =
+            "CardProgram{commercialChoiceOmni=$commercialChoiceOmni, fleet=$fleet, programType=$programType, additionalProperties=$additionalProperties}"
+    }
+
     /**
      * The name of the cardholder. Used to respond to Account Name Inquiry requests from acquirers
      * in Card Validations.
@@ -6741,6 +9273,7 @@ private constructor(
             authorizationControls == other.authorizationControls &&
             billingAddress == other.billingAddress &&
             bin == other.bin &&
+            cardProgram == other.cardProgram &&
             cardholderName == other.cardholderName &&
             createdAt == other.createdAt &&
             description == other.description &&
@@ -6764,6 +9297,7 @@ private constructor(
             authorizationControls,
             billingAddress,
             bin,
+            cardProgram,
             cardholderName,
             createdAt,
             description,
@@ -6784,5 +9318,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "Card{id=$id, accountId=$accountId, authorizationControls=$authorizationControls, billingAddress=$billingAddress, bin=$bin, cardholderName=$cardholderName, createdAt=$createdAt, description=$description, digitalWallet=$digitalWallet, entityId=$entityId, expirationMonth=$expirationMonth, expirationYear=$expirationYear, idempotencyKey=$idempotencyKey, last4=$last4, renewals=$renewals, replacementFor=$replacementFor, status=$status, type=$type, additionalProperties=$additionalProperties}"
+        "Card{id=$id, accountId=$accountId, authorizationControls=$authorizationControls, billingAddress=$billingAddress, bin=$bin, cardProgram=$cardProgram, cardholderName=$cardholderName, createdAt=$createdAt, description=$description, digitalWallet=$digitalWallet, entityId=$entityId, expirationMonth=$expirationMonth, expirationYear=$expirationYear, idempotencyKey=$idempotencyKey, last4=$last4, renewals=$renewals, replacementFor=$replacementFor, status=$status, type=$type, additionalProperties=$additionalProperties}"
 }
