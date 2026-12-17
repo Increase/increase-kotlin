@@ -56,6 +56,7 @@ import com.increase.api.services.async.RealTimeDecisionServiceAsync
 import com.increase.api.services.async.RealTimePaymentsRequestsForPaymentServiceAsync
 import com.increase.api.services.async.RealTimePaymentsTransferServiceAsync
 import com.increase.api.services.async.RoutingNumberServiceAsync
+import com.increase.api.services.async.SecurityAuditLogServiceAsync
 import com.increase.api.services.async.SimulationServiceAsync
 import com.increase.api.services.async.SupplementalDocumentServiceAsync
 import com.increase.api.services.async.SwiftTransferServiceAsync
@@ -201,6 +202,8 @@ interface IncreaseClientAsync {
     fun eventSubscriptions(): EventSubscriptionServiceAsync
 
     fun realTimeDecisions(): RealTimeDecisionServiceAsync
+
+    fun securityAuditLogs(): SecurityAuditLogServiceAsync
 
     fun intrafiAccountEnrollments(): IntrafiAccountEnrollmentServiceAsync
 
@@ -349,6 +352,8 @@ interface IncreaseClientAsync {
         fun eventSubscriptions(): EventSubscriptionServiceAsync.WithRawResponse
 
         fun realTimeDecisions(): RealTimeDecisionServiceAsync.WithRawResponse
+
+        fun securityAuditLogs(): SecurityAuditLogServiceAsync.WithRawResponse
 
         fun intrafiAccountEnrollments(): IntrafiAccountEnrollmentServiceAsync.WithRawResponse
 

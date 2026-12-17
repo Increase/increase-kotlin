@@ -256,6 +256,14 @@ internal class TransactionTest {
                                                         .driverOrVehicleIdentifier(
                                                             "driver_or_vehicle_identifier"
                                                         )
+                                                        .addNonFuelProductCode(
+                                                            Transaction.Source.CardFinancial
+                                                                .NetworkDetails
+                                                                .Visa
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
+                                                        )
                                                         .odometerReading(0L)
                                                         .build()
                                                 )
@@ -1535,6 +1543,14 @@ internal class TransactionTest {
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
                                                     )
+                                                    .addNonFuelProductCode(
+                                                        Transaction.Source.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
+                                                    )
                                                     .odometerReading(0L)
                                                     .build()
                                             )
@@ -2768,6 +2784,14 @@ internal class TransactionTest {
                                                         .builder()
                                                         .driverOrVehicleIdentifier(
                                                             "driver_or_vehicle_identifier"
+                                                        )
+                                                        .addNonFuelProductCode(
+                                                            Transaction.Source.CardFinancial
+                                                                .NetworkDetails
+                                                                .Visa
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
                                                         )
                                                         .odometerReading(0L)
                                                         .build()
