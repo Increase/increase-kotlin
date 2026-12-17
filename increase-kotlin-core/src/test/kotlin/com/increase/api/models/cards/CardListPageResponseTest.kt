@@ -134,6 +134,58 @@ internal class CardListPageResponseTest {
                                 .build()
                         )
                         .bin("42424242")
+                        .cardProgram(
+                            Card.CardProgram.builder()
+                                .commercialChoiceOmni(
+                                    Card.CardProgram.CommercialChoiceOmni.builder()
+                                        .rate("-16699")
+                                        .build()
+                                )
+                                .fleet(
+                                    Card.CardProgram.Fleet.builder()
+                                        .addPrompt(
+                                            Card.CardProgram.Fleet.Prompt.builder()
+                                                .category(
+                                                    Card.CardProgram.Fleet.Prompt.Category
+                                                        .GENERIC_IDENTIFIER
+                                                )
+                                                .build()
+                                        )
+                                        .purchaseRestrictions(
+                                            Card.CardProgram.Fleet.PurchaseRestrictions.builder()
+                                                .addAllowedCategory(
+                                                    Card.CardProgram.Fleet.PurchaseRestrictions
+                                                        .AllowedCategory
+                                                        .builder()
+                                                        .category(
+                                                            Card.CardProgram.Fleet
+                                                                .PurchaseRestrictions
+                                                                .AllowedCategory
+                                                                .Category
+                                                                .GASOLINE
+                                                        )
+                                                        .build()
+                                                )
+                                                .addAllowedGasolineGrade(
+                                                    Card.CardProgram.Fleet.PurchaseRestrictions
+                                                        .AllowedGasolineGrade
+                                                        .builder()
+                                                        .grade(
+                                                            Card.CardProgram.Fleet
+                                                                .PurchaseRestrictions
+                                                                .AllowedGasolineGrade
+                                                                .Grade
+                                                                .REGULAR
+                                                        )
+                                                        .build()
+                                                )
+                                                .build()
+                                        )
+                                        .build()
+                                )
+                                .programType(Card.CardProgram.ProgramType.CORPORATE_CREDIT)
+                                .build()
+                        )
                         .cardholderName(
                             Card.CardholderName.builder()
                                 .first("Ian")
@@ -289,6 +341,56 @@ internal class CardListPageResponseTest {
                             .build()
                     )
                     .bin("42424242")
+                    .cardProgram(
+                        Card.CardProgram.builder()
+                            .commercialChoiceOmni(
+                                Card.CardProgram.CommercialChoiceOmni.builder()
+                                    .rate("-16699")
+                                    .build()
+                            )
+                            .fleet(
+                                Card.CardProgram.Fleet.builder()
+                                    .addPrompt(
+                                        Card.CardProgram.Fleet.Prompt.builder()
+                                            .category(
+                                                Card.CardProgram.Fleet.Prompt.Category
+                                                    .GENERIC_IDENTIFIER
+                                            )
+                                            .build()
+                                    )
+                                    .purchaseRestrictions(
+                                        Card.CardProgram.Fleet.PurchaseRestrictions.builder()
+                                            .addAllowedCategory(
+                                                Card.CardProgram.Fleet.PurchaseRestrictions
+                                                    .AllowedCategory
+                                                    .builder()
+                                                    .category(
+                                                        Card.CardProgram.Fleet.PurchaseRestrictions
+                                                            .AllowedCategory
+                                                            .Category
+                                                            .GASOLINE
+                                                    )
+                                                    .build()
+                                            )
+                                            .addAllowedGasolineGrade(
+                                                Card.CardProgram.Fleet.PurchaseRestrictions
+                                                    .AllowedGasolineGrade
+                                                    .builder()
+                                                    .grade(
+                                                        Card.CardProgram.Fleet.PurchaseRestrictions
+                                                            .AllowedGasolineGrade
+                                                            .Grade
+                                                            .REGULAR
+                                                    )
+                                                    .build()
+                                            )
+                                            .build()
+                                    )
+                                    .build()
+                            )
+                            .programType(Card.CardProgram.ProgramType.CORPORATE_CREDIT)
+                            .build()
+                    )
                     .cardholderName(
                         Card.CardholderName.builder()
                             .first("Ian")
@@ -455,6 +557,58 @@ internal class CardListPageResponseTest {
                                 .build()
                         )
                         .bin("42424242")
+                        .cardProgram(
+                            Card.CardProgram.builder()
+                                .commercialChoiceOmni(
+                                    Card.CardProgram.CommercialChoiceOmni.builder()
+                                        .rate("-16699")
+                                        .build()
+                                )
+                                .fleet(
+                                    Card.CardProgram.Fleet.builder()
+                                        .addPrompt(
+                                            Card.CardProgram.Fleet.Prompt.builder()
+                                                .category(
+                                                    Card.CardProgram.Fleet.Prompt.Category
+                                                        .GENERIC_IDENTIFIER
+                                                )
+                                                .build()
+                                        )
+                                        .purchaseRestrictions(
+                                            Card.CardProgram.Fleet.PurchaseRestrictions.builder()
+                                                .addAllowedCategory(
+                                                    Card.CardProgram.Fleet.PurchaseRestrictions
+                                                        .AllowedCategory
+                                                        .builder()
+                                                        .category(
+                                                            Card.CardProgram.Fleet
+                                                                .PurchaseRestrictions
+                                                                .AllowedCategory
+                                                                .Category
+                                                                .GASOLINE
+                                                        )
+                                                        .build()
+                                                )
+                                                .addAllowedGasolineGrade(
+                                                    Card.CardProgram.Fleet.PurchaseRestrictions
+                                                        .AllowedGasolineGrade
+                                                        .builder()
+                                                        .grade(
+                                                            Card.CardProgram.Fleet
+                                                                .PurchaseRestrictions
+                                                                .AllowedGasolineGrade
+                                                                .Grade
+                                                                .REGULAR
+                                                        )
+                                                        .build()
+                                                )
+                                                .build()
+                                        )
+                                        .build()
+                                )
+                                .programType(Card.CardProgram.ProgramType.CORPORATE_CREDIT)
+                                .build()
+                        )
                         .cardholderName(
                             Card.CardholderName.builder()
                                 .first("Ian")

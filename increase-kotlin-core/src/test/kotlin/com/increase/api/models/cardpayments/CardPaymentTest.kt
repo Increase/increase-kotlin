@@ -350,6 +350,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardAuthorization
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -623,6 +632,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardBalanceInquiry
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -861,6 +879,14 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardDecline
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -1098,6 +1124,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardFinancial
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -2317,6 +2351,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardValidation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -2749,6 +2791,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardAuthorization
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -3022,6 +3073,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardBalanceInquiry
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -3260,6 +3320,14 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardDecline
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -3497,6 +3565,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardFinancial
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -4716,6 +4792,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardValidation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -5148,6 +5232,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardAuthorization
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -5421,6 +5514,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardBalanceInquiry
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -5659,6 +5761,14 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardDecline
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -5896,6 +6006,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardFinancial
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -7115,6 +7233,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardValidation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -7547,6 +7673,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardAuthorization
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -7820,6 +7955,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardBalanceInquiry
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -8058,6 +8202,14 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardDecline
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -8295,6 +8447,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardFinancial
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -9515,6 +9675,14 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardValidation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -9931,6 +10099,14 @@ internal class CardPaymentTest {
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
                                                     )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
+                                                    )
                                                     .odometerReading(0L)
                                                     .build()
                                             )
@@ -10171,6 +10347,14 @@ internal class CardPaymentTest {
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
                                                     )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
+                                                    )
                                                     .odometerReading(0L)
                                                     .build()
                                             )
@@ -10384,6 +10568,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -10600,6 +10792,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -11687,6 +11887,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -12070,6 +12278,14 @@ internal class CardPaymentTest {
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
                                                     )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
+                                                    )
                                                     .odometerReading(0L)
                                                     .build()
                                             )
@@ -12310,6 +12526,14 @@ internal class CardPaymentTest {
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
                                                     )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
+                                                    )
                                                     .odometerReading(0L)
                                                     .build()
                                             )
@@ -12523,6 +12747,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -12739,6 +12971,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -13826,6 +14066,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -14209,6 +14457,14 @@ internal class CardPaymentTest {
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
                                                     )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
+                                                    )
                                                     .odometerReading(0L)
                                                     .build()
                                             )
@@ -14449,6 +14705,14 @@ internal class CardPaymentTest {
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
                                                     )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
+                                                    )
                                                     .odometerReading(0L)
                                                     .build()
                                             )
@@ -14662,6 +14926,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -14878,6 +15150,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -15965,6 +16245,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -16348,6 +16636,14 @@ internal class CardPaymentTest {
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
                                                     )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
+                                                    )
                                                     .odometerReading(0L)
                                                     .build()
                                             )
@@ -16588,6 +16884,14 @@ internal class CardPaymentTest {
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
                                                     )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardBalanceInquiry
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
+                                                    )
                                                     .odometerReading(0L)
                                                     .build()
                                             )
@@ -16801,6 +17105,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardDecline
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -17017,6 +17329,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardFinancial
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -18104,6 +18424,14 @@ internal class CardPaymentTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        CardPayment.Element.CardValidation
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -18555,6 +18883,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardAuthorization
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -18828,6 +19165,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardBalanceInquiry
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -19066,6 +19412,14 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardDecline
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -19303,6 +19657,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardFinancial
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -20522,6 +20884,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardValidation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -20954,6 +21324,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardAuthorization
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -21227,6 +21606,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardBalanceInquiry
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -21465,6 +21853,14 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardDecline
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -21702,6 +22098,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardFinancial
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -22921,6 +23325,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardValidation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -23353,6 +23765,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardAuthorization
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -23626,6 +24047,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardBalanceInquiry
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -23864,6 +24294,14 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardDecline
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -24101,6 +24539,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardFinancial
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -25320,6 +25766,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardValidation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -25752,6 +26206,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardAuthorization
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -26025,6 +26488,15 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element
+                                                                    .CardBalanceInquiry
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -26263,6 +26735,14 @@ internal class CardPaymentTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardDecline
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -26500,6 +26980,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardFinancial
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()
@@ -27719,6 +28207,14 @@ internal class CardPaymentTest {
                                                             .builder()
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
+                                                            )
+                                                            .addNonFuelProductCode(
+                                                                CardPayment.Element.CardValidation
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
                                                             )
                                                             .odometerReading(0L)
                                                             .build()

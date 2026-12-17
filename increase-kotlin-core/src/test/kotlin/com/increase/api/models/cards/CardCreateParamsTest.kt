@@ -126,6 +126,58 @@ internal class CardCreateParamsTest {
                     .line2("x")
                     .build()
             )
+            .cardProgram(
+                CardCreateParams.CardProgram.builder()
+                    .programType(CardCreateParams.CardProgram.ProgramType.CORPORATE_CREDIT)
+                    .commercialChoiceOmni(
+                        CardCreateParams.CardProgram.CommercialChoiceOmni.builder()
+                            .rate("-16699")
+                            .build()
+                    )
+                    .fleet(
+                        CardCreateParams.CardProgram.Fleet.builder()
+                            .addPrompt(
+                                CardCreateParams.CardProgram.Fleet.Prompt.builder()
+                                    .category(
+                                        CardCreateParams.CardProgram.Fleet.Prompt.Category
+                                            .GENERIC_IDENTIFIER
+                                    )
+                                    .build()
+                            )
+                            .purchaseRestrictions(
+                                CardCreateParams.CardProgram.Fleet.PurchaseRestrictions.builder()
+                                    .addAllowedCategory(
+                                        CardCreateParams.CardProgram.Fleet.PurchaseRestrictions
+                                            .AllowedCategory
+                                            .builder()
+                                            .category(
+                                                CardCreateParams.CardProgram.Fleet
+                                                    .PurchaseRestrictions
+                                                    .AllowedCategory
+                                                    .Category
+                                                    .GASOLINE
+                                            )
+                                            .build()
+                                    )
+                                    .addAllowedGasolineGrade(
+                                        CardCreateParams.CardProgram.Fleet.PurchaseRestrictions
+                                            .AllowedGasolineGrade
+                                            .builder()
+                                            .grade(
+                                                CardCreateParams.CardProgram.Fleet
+                                                    .PurchaseRestrictions
+                                                    .AllowedGasolineGrade
+                                                    .Grade
+                                                    .REGULAR
+                                            )
+                                            .build()
+                                    )
+                                    .build()
+                            )
+                            .build()
+                    )
+                    .build()
+            )
             .cardholderName(
                 CardCreateParams.CardholderName.builder().first("x").last("x").middle("x").build()
             )
@@ -272,6 +324,59 @@ internal class CardCreateParamsTest {
                         .line2("x")
                         .build()
                 )
+                .cardProgram(
+                    CardCreateParams.CardProgram.builder()
+                        .programType(CardCreateParams.CardProgram.ProgramType.CORPORATE_CREDIT)
+                        .commercialChoiceOmni(
+                            CardCreateParams.CardProgram.CommercialChoiceOmni.builder()
+                                .rate("-16699")
+                                .build()
+                        )
+                        .fleet(
+                            CardCreateParams.CardProgram.Fleet.builder()
+                                .addPrompt(
+                                    CardCreateParams.CardProgram.Fleet.Prompt.builder()
+                                        .category(
+                                            CardCreateParams.CardProgram.Fleet.Prompt.Category
+                                                .GENERIC_IDENTIFIER
+                                        )
+                                        .build()
+                                )
+                                .purchaseRestrictions(
+                                    CardCreateParams.CardProgram.Fleet.PurchaseRestrictions
+                                        .builder()
+                                        .addAllowedCategory(
+                                            CardCreateParams.CardProgram.Fleet.PurchaseRestrictions
+                                                .AllowedCategory
+                                                .builder()
+                                                .category(
+                                                    CardCreateParams.CardProgram.Fleet
+                                                        .PurchaseRestrictions
+                                                        .AllowedCategory
+                                                        .Category
+                                                        .GASOLINE
+                                                )
+                                                .build()
+                                        )
+                                        .addAllowedGasolineGrade(
+                                            CardCreateParams.CardProgram.Fleet.PurchaseRestrictions
+                                                .AllowedGasolineGrade
+                                                .builder()
+                                                .grade(
+                                                    CardCreateParams.CardProgram.Fleet
+                                                        .PurchaseRestrictions
+                                                        .AllowedGasolineGrade
+                                                        .Grade
+                                                        .REGULAR
+                                                )
+                                                .build()
+                                        )
+                                        .build()
+                                )
+                                .build()
+                        )
+                        .build()
+                )
                 .cardholderName(
                     CardCreateParams.CardholderName.builder()
                         .first("x")
@@ -414,6 +519,59 @@ internal class CardCreateParamsTest {
                     .postalCode("x")
                     .state("x")
                     .line2("x")
+                    .build()
+            )
+        assertThat(body.cardProgram())
+            .isEqualTo(
+                CardCreateParams.CardProgram.builder()
+                    .programType(CardCreateParams.CardProgram.ProgramType.CORPORATE_CREDIT)
+                    .commercialChoiceOmni(
+                        CardCreateParams.CardProgram.CommercialChoiceOmni.builder()
+                            .rate("-16699")
+                            .build()
+                    )
+                    .fleet(
+                        CardCreateParams.CardProgram.Fleet.builder()
+                            .addPrompt(
+                                CardCreateParams.CardProgram.Fleet.Prompt.builder()
+                                    .category(
+                                        CardCreateParams.CardProgram.Fleet.Prompt.Category
+                                            .GENERIC_IDENTIFIER
+                                    )
+                                    .build()
+                            )
+                            .purchaseRestrictions(
+                                CardCreateParams.CardProgram.Fleet.PurchaseRestrictions.builder()
+                                    .addAllowedCategory(
+                                        CardCreateParams.CardProgram.Fleet.PurchaseRestrictions
+                                            .AllowedCategory
+                                            .builder()
+                                            .category(
+                                                CardCreateParams.CardProgram.Fleet
+                                                    .PurchaseRestrictions
+                                                    .AllowedCategory
+                                                    .Category
+                                                    .GASOLINE
+                                            )
+                                            .build()
+                                    )
+                                    .addAllowedGasolineGrade(
+                                        CardCreateParams.CardProgram.Fleet.PurchaseRestrictions
+                                            .AllowedGasolineGrade
+                                            .builder()
+                                            .grade(
+                                                CardCreateParams.CardProgram.Fleet
+                                                    .PurchaseRestrictions
+                                                    .AllowedGasolineGrade
+                                                    .Grade
+                                                    .REGULAR
+                                            )
+                                            .build()
+                                    )
+                                    .build()
+                            )
+                            .build()
+                    )
                     .build()
             )
         assertThat(body.cardholderName())

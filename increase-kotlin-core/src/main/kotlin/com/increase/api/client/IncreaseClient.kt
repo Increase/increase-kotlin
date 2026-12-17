@@ -56,6 +56,7 @@ import com.increase.api.services.blocking.RealTimeDecisionService
 import com.increase.api.services.blocking.RealTimePaymentsRequestsForPaymentService
 import com.increase.api.services.blocking.RealTimePaymentsTransferService
 import com.increase.api.services.blocking.RoutingNumberService
+import com.increase.api.services.blocking.SecurityAuditLogService
 import com.increase.api.services.blocking.SimulationService
 import com.increase.api.services.blocking.SupplementalDocumentService
 import com.increase.api.services.blocking.SwiftTransferService
@@ -202,6 +203,8 @@ interface IncreaseClient {
 
     fun realTimeDecisions(): RealTimeDecisionService
 
+    fun securityAuditLogs(): SecurityAuditLogService
+
     fun intrafiAccountEnrollments(): IntrafiAccountEnrollmentService
 
     fun intrafiBalances(): IntrafiBalanceService
@@ -345,6 +348,8 @@ interface IncreaseClient {
         fun eventSubscriptions(): EventSubscriptionService.WithRawResponse
 
         fun realTimeDecisions(): RealTimeDecisionService.WithRawResponse
+
+        fun securityAuditLogs(): SecurityAuditLogService.WithRawResponse
 
         fun intrafiAccountEnrollments(): IntrafiAccountEnrollmentService.WithRawResponse
 
