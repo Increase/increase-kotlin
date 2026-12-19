@@ -241,6 +241,15 @@ internal class PendingTransactionTest {
                                                         .driverOrVehicleIdentifier(
                                                             "driver_or_vehicle_identifier"
                                                         )
+                                                        .addNonFuelProductCode(
+                                                            PendingTransaction.Source
+                                                                .CardAuthorization
+                                                                .NetworkDetails
+                                                                .Visa
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
+                                                        )
                                                         .odometerReading(0L)
                                                         .build()
                                                 )
@@ -686,6 +695,14 @@ internal class PendingTransactionTest {
                                                     .builder()
                                                     .driverOrVehicleIdentifier(
                                                         "driver_or_vehicle_identifier"
+                                                    )
+                                                    .addNonFuelProductCode(
+                                                        PendingTransaction.Source.CardAuthorization
+                                                            .NetworkDetails
+                                                            .Visa
+                                                            .Fleet
+                                                            .NonFuelProductCode
+                                                            .MOTOR_OIL
                                                     )
                                                     .odometerReading(0L)
                                                     .build()
@@ -1137,6 +1154,15 @@ internal class PendingTransactionTest {
                                                         .builder()
                                                         .driverOrVehicleIdentifier(
                                                             "driver_or_vehicle_identifier"
+                                                        )
+                                                        .addNonFuelProductCode(
+                                                            PendingTransaction.Source
+                                                                .CardAuthorization
+                                                                .NetworkDetails
+                                                                .Visa
+                                                                .Fleet
+                                                                .NonFuelProductCode
+                                                                .MOTOR_OIL
                                                         )
                                                         .odometerReading(0L)
                                                         .build()

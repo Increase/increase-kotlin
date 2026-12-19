@@ -83,6 +83,7 @@ internal class EntityListPageResponseTest {
                                             Entity.Corporation.LegalIdentifier.Category
                                                 .US_EMPLOYER_IDENTIFICATION_NUMBER
                                         )
+                                        .issuedOn(null)
                                         .value("602214076")
                                         .build()
                                 )
@@ -444,6 +445,7 @@ internal class EntityListPageResponseTest {
                                         Entity.Corporation.LegalIdentifier.Category
                                             .US_EMPLOYER_IDENTIFICATION_NUMBER
                                     )
+                                    .issuedOn(null)
                                     .value("602214076")
                                     .build()
                             )
@@ -808,6 +810,7 @@ internal class EntityListPageResponseTest {
                                             Entity.Corporation.LegalIdentifier.Category
                                                 .US_EMPLOYER_IDENTIFICATION_NUMBER
                                         )
+                                        .issuedOn(null)
                                         .value("602214076")
                                         .build()
                                 )

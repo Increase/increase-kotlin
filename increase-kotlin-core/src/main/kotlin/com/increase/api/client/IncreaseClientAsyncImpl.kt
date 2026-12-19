@@ -110,6 +110,8 @@ import com.increase.api.services.async.RealTimePaymentsTransferServiceAsync
 import com.increase.api.services.async.RealTimePaymentsTransferServiceAsyncImpl
 import com.increase.api.services.async.RoutingNumberServiceAsync
 import com.increase.api.services.async.RoutingNumberServiceAsyncImpl
+import com.increase.api.services.async.SecurityAuditLogServiceAsync
+import com.increase.api.services.async.SecurityAuditLogServiceAsyncImpl
 import com.increase.api.services.async.SimulationServiceAsync
 import com.increase.api.services.async.SimulationServiceAsyncImpl
 import com.increase.api.services.async.SupplementalDocumentServiceAsync
@@ -343,6 +345,10 @@ class IncreaseClientAsyncImpl(private val clientOptions: ClientOptions) : Increa
         RealTimeDecisionServiceAsyncImpl(clientOptionsWithUserAgent)
     }
 
+    private val securityAuditLogs: SecurityAuditLogServiceAsync by lazy {
+        SecurityAuditLogServiceAsyncImpl(clientOptionsWithUserAgent)
+    }
+
     private val intrafiAccountEnrollments: IntrafiAccountEnrollmentServiceAsync by lazy {
         IntrafiAccountEnrollmentServiceAsyncImpl(clientOptionsWithUserAgent)
     }
@@ -493,6 +499,8 @@ class IncreaseClientAsyncImpl(private val clientOptions: ClientOptions) : Increa
     override fun eventSubscriptions(): EventSubscriptionServiceAsync = eventSubscriptions
 
     override fun realTimeDecisions(): RealTimeDecisionServiceAsync = realTimeDecisions
+
+    override fun securityAuditLogs(): SecurityAuditLogServiceAsync = securityAuditLogs
 
     override fun intrafiAccountEnrollments(): IntrafiAccountEnrollmentServiceAsync =
         intrafiAccountEnrollments
@@ -732,6 +740,10 @@ class IncreaseClientAsyncImpl(private val clientOptions: ClientOptions) : Increa
             RealTimeDecisionServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
+        private val securityAuditLogs: SecurityAuditLogServiceAsync.WithRawResponse by lazy {
+            SecurityAuditLogServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
         private val intrafiAccountEnrollments:
             IntrafiAccountEnrollmentServiceAsync.WithRawResponse by lazy {
             IntrafiAccountEnrollmentServiceAsyncImpl.WithRawResponseImpl(clientOptions)
@@ -905,6 +917,9 @@ class IncreaseClientAsyncImpl(private val clientOptions: ClientOptions) : Increa
 
         override fun realTimeDecisions(): RealTimeDecisionServiceAsync.WithRawResponse =
             realTimeDecisions
+
+        override fun securityAuditLogs(): SecurityAuditLogServiceAsync.WithRawResponse =
+            securityAuditLogs
 
         override fun intrafiAccountEnrollments():
             IntrafiAccountEnrollmentServiceAsync.WithRawResponse = intrafiAccountEnrollments

@@ -292,6 +292,14 @@ internal class TransactionListPageResponseTest {
                                                                 .driverOrVehicleIdentifier(
                                                                     "driver_or_vehicle_identifier"
                                                                 )
+                                                                .addNonFuelProductCode(
+                                                                    Transaction.Source.CardFinancial
+                                                                        .NetworkDetails
+                                                                        .Visa
+                                                                        .Fleet
+                                                                        .NonFuelProductCode
+                                                                        .MOTOR_OIL
+                                                                )
                                                                 .odometerReading(0L)
                                                                 .build()
                                                         )
@@ -1729,6 +1737,14 @@ internal class TransactionListPageResponseTest {
                                                             .driverOrVehicleIdentifier(
                                                                 "driver_or_vehicle_identifier"
                                                             )
+                                                            .addNonFuelProductCode(
+                                                                Transaction.Source.CardFinancial
+                                                                    .NetworkDetails
+                                                                    .Visa
+                                                                    .Fleet
+                                                                    .NonFuelProductCode
+                                                                    .MOTOR_OIL
+                                                            )
                                                             .odometerReading(0L)
                                                             .build()
                                                     )
@@ -3126,6 +3142,14 @@ internal class TransactionListPageResponseTest {
                                                                 .builder()
                                                                 .driverOrVehicleIdentifier(
                                                                     "driver_or_vehicle_identifier"
+                                                                )
+                                                                .addNonFuelProductCode(
+                                                                    Transaction.Source.CardFinancial
+                                                                        .NetworkDetails
+                                                                        .Visa
+                                                                        .Fleet
+                                                                        .NonFuelProductCode
+                                                                        .MOTOR_OIL
                                                                 )
                                                                 .odometerReading(0L)
                                                                 .build()
