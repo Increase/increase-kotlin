@@ -1465,6 +1465,14 @@ internal class TransactionListPageResponseTest {
                                         .settlementAmount(0L)
                                         .build()
                                 )
+                                .ukFasterPaymentSystemTransferReturn(
+                                    Transaction.Source.UkFasterPaymentSystemTransferReturn.builder()
+                                        .returnedAt(
+                                            OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .settlementAmount(0L)
+                                        .build()
+                                )
                                 .wireTransferIntention(
                                     Transaction.Source.WireTransferIntention.builder()
                                         .accountNumber("987654321")
@@ -2841,6 +2849,12 @@ internal class TransactionListPageResponseTest {
                             .ukFasterPaymentSystemTransferAcceptance(
                                 Transaction.Source.UkFasterPaymentSystemTransferAcceptance.builder()
                                     .acceptedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                                    .settlementAmount(0L)
+                                    .build()
+                            )
+                            .ukFasterPaymentSystemTransferReturn(
+                                Transaction.Source.UkFasterPaymentSystemTransferReturn.builder()
+                                    .returnedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                     .settlementAmount(0L)
                                     .build()
                             )
@@ -4311,6 +4325,14 @@ internal class TransactionListPageResponseTest {
                                     Transaction.Source.UkFasterPaymentSystemTransferAcceptance
                                         .builder()
                                         .acceptedAt(
+                                            OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .settlementAmount(0L)
+                                        .build()
+                                )
+                                .ukFasterPaymentSystemTransferReturn(
+                                    Transaction.Source.UkFasterPaymentSystemTransferReturn.builder()
+                                        .returnedAt(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
                                         )
                                         .settlementAmount(0L)
