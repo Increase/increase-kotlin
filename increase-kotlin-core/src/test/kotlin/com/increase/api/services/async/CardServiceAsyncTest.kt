@@ -6,6 +6,7 @@ import com.increase.api.TestServerExtension
 import com.increase.api.client.okhttp.IncreaseOkHttpClientAsync
 import com.increase.api.models.cards.CardCreateDetailsIframeParams
 import com.increase.api.models.cards.CardCreateParams
+import com.increase.api.models.cards.CardUpdateEncryptedPinParams
 import com.increase.api.models.cards.CardUpdateParams
 import com.increase.api.models.cards.CardUpdatePinParams
 import org.junit.jupiter.api.Test
@@ -481,6 +482,26 @@ internal class CardServiceAsyncTest {
         val cardServiceAsync = client.cards()
 
         val card = cardServiceAsync.renew("card_oubs0hwk5rn6knuecxg2")
+
+        card.validate()
+    }
+
+    @Test
+    suspend fun updateEncryptedPin() {
+        val client =
+            IncreaseOkHttpClientAsync.builder()
+                .baseUrl(TestServerExtension.BASE_URL)
+                .apiKey("My API Key")
+                .build()
+        val cardServiceAsync = client.cards()
+
+        val card =
+            cardServiceAsync.updateEncryptedPin(
+                CardUpdateEncryptedPinParams.builder()
+                    .cardId("card_oubs0hwk5rn6knuecxg2")
+                    .encryptedPin("gV6PRtNPz0DTU0PPQrPnPQ==")
+                    .build()
+            )
 
         card.validate()
     }
