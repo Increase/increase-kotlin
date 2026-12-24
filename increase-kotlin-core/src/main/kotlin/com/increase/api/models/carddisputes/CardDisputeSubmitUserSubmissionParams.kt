@@ -54,7 +54,7 @@ private constructor(
     fun amount(): Long? = body.amount()
 
     /**
-     * The files to be attached to the user submission.
+     * The files to be attached to the user submission. Up to 10 files can be provided.
      *
      * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -201,7 +201,7 @@ private constructor(
          */
         fun amount(amount: JsonField<Long>) = apply { body.amount(amount) }
 
-        /** The files to be attached to the user submission. */
+        /** The files to be attached to the user submission. Up to 10 files can be provided. */
         fun attachmentFiles(attachmentFiles: List<AttachmentFile>) = apply {
             body.attachmentFiles(attachmentFiles)
         }
@@ -449,7 +449,7 @@ private constructor(
         fun amount(): Long? = amount.getNullable("amount")
 
         /**
-         * The files to be attached to the user submission.
+         * The files to be attached to the user submission. Up to 10 files can be provided.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -590,7 +590,7 @@ private constructor(
              */
             fun amount(amount: JsonField<Long>) = apply { this.amount = amount }
 
-            /** The files to be attached to the user submission. */
+            /** The files to be attached to the user submission. Up to 10 files can be provided. */
             fun attachmentFiles(attachmentFiles: List<AttachmentFile>) =
                 attachmentFiles(JsonField.of(attachmentFiles))
 
