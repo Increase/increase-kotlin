@@ -29,6 +29,7 @@ import com.increase.api.models.cards.CardListPageResponse
 import com.increase.api.models.cards.CardListParams
 import com.increase.api.models.cards.CardRenewParams
 import com.increase.api.models.cards.CardRetrieveParams
+import com.increase.api.models.cards.CardUpdateEncryptedPinParams
 import com.increase.api.models.cards.CardUpdateParams
 import com.increase.api.models.cards.CardUpdatePinParams
 
@@ -80,6 +81,13 @@ class CardServiceImpl internal constructor(private val clientOptions: ClientOpti
     override fun renew(params: CardRenewParams, requestOptions: RequestOptions): Card =
         // post /cards/{card_id}/renew
         withRawResponse().renew(params, requestOptions).parse()
+
+    override fun updateEncryptedPin(
+        params: CardUpdateEncryptedPinParams,
+        requestOptions: RequestOptions,
+    ): Card =
+        // post /cards/{card_id}/update_encrypted_pin
+        withRawResponse().updateEncryptedPin(params, requestOptions).parse()
 
     override fun updatePin(
         params: CardUpdatePinParams,
@@ -333,6 +341,37 @@ class CardServiceImpl internal constructor(private val clientOptions: ClientOpti
             return errorHandler.handle(response).parseable {
                 response
                     .use { renewHandler.handle(it) }
+                    .also {
+                        if (requestOptions.responseValidation!!) {
+                            it.validate()
+                        }
+                    }
+            }
+        }
+
+        private val updateEncryptedPinHandler: Handler<Card> =
+            jsonHandler<Card>(clientOptions.jsonMapper)
+
+        override fun updateEncryptedPin(
+            params: CardUpdateEncryptedPinParams,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<Card> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("cardId", params.cardId())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.POST)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments("cards", params._pathParam(0), "update_encrypted_pin")
+                    .body(json(clientOptions.jsonMapper, params._body()))
+                    .build()
+                    .prepare(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            val response = clientOptions.httpClient.execute(request, requestOptions)
+            return errorHandler.handle(response).parseable {
+                response
+                    .use { updateEncryptedPinHandler.handle(it) }
                     .also {
                         if (requestOptions.responseValidation!!) {
                             it.validate()
