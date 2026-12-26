@@ -18,7 +18,13 @@ import com.increase.api.errors.IncreaseInvalidDataException
 import java.util.Collections
 import java.util.Objects
 
-/** Update a Card's PIN */
+/**
+ * This endpoint is deprecated. Use
+ * [Update a Card's PIN from an encrypted PIN](/documentation/api/cards#update-a-card-s-pin-from-an-encrypted-pin)
+ * instead, which accepts a PIN encrypted in your end user's browser with the
+ * [Card PIN encryption library](/documentation/card-pin-encryption), so the plaintext PIN never
+ * passes through your systems.
+ */
 class CardUpdatePinParams
 private constructor(
     private val cardId: String?,
