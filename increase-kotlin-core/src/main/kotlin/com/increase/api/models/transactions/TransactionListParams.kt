@@ -628,6 +628,13 @@ private constructor(
                 val SEPA_INSTANT_TRANSFER_ACCEPTANCE = of("sepa_instant_transfer_acceptance")
 
                 /**
+                 * UK Faster Payment System Transfer Return: details will be under the
+                 * `uk_faster_payment_system_transfer_return` object.
+                 */
+                val UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN =
+                    of("uk_faster_payment_system_transfer_return")
+
+                /**
                  * Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
                  */
                 val LOAN_PURCHASE = of("loan_purchase")
@@ -829,6 +836,11 @@ private constructor(
                  * `sepa_instant_transfer_acceptance` object.
                  */
                 SEPA_INSTANT_TRANSFER_ACCEPTANCE,
+                /**
+                 * UK Faster Payment System Transfer Return: details will be under the
+                 * `uk_faster_payment_system_transfer_return` object.
+                 */
+                UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN,
                 /**
                  * Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
                  */
@@ -1034,6 +1046,11 @@ private constructor(
                  */
                 SEPA_INSTANT_TRANSFER_ACCEPTANCE,
                 /**
+                 * UK Faster Payment System Transfer Return: details will be under the
+                 * `uk_faster_payment_system_transfer_return` object.
+                 */
+                UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN,
+                /**
                  * Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
                  */
                 LOAN_PURCHASE,
@@ -1111,6 +1128,8 @@ private constructor(
                     UK_FASTER_PAYMENT_SYSTEM_TRANSFER_ACCEPTANCE ->
                         Value.UK_FASTER_PAYMENT_SYSTEM_TRANSFER_ACCEPTANCE
                     SEPA_INSTANT_TRANSFER_ACCEPTANCE -> Value.SEPA_INSTANT_TRANSFER_ACCEPTANCE
+                    UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN ->
+                        Value.UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN
                     LOAN_PURCHASE -> Value.LOAN_PURCHASE
                     LOAN_DISTRIBUTION -> Value.LOAN_DISTRIBUTION
                     LOAN_DRAW -> Value.LOAN_DRAW
@@ -1181,6 +1200,8 @@ private constructor(
                     UK_FASTER_PAYMENT_SYSTEM_TRANSFER_ACCEPTANCE ->
                         Known.UK_FASTER_PAYMENT_SYSTEM_TRANSFER_ACCEPTANCE
                     SEPA_INSTANT_TRANSFER_ACCEPTANCE -> Known.SEPA_INSTANT_TRANSFER_ACCEPTANCE
+                    UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN ->
+                        Known.UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN
                     LOAN_PURCHASE -> Known.LOAN_PURCHASE
                     LOAN_DISTRIBUTION -> Known.LOAN_DISTRIBUTION
                     LOAN_DRAW -> Known.LOAN_DRAW

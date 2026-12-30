@@ -40,6 +40,7 @@ import com.increase.api.services.async.simulations.PendingTransactionServiceAsyn
 import com.increase.api.services.async.simulations.PhysicalCardServiceAsync
 import com.increase.api.services.async.simulations.ProgramServiceAsync
 import com.increase.api.services.async.simulations.RealTimePaymentsTransferServiceAsync
+import com.increase.api.services.async.simulations.SecurityAuditLogServiceAsync
 import com.increase.api.services.async.simulations.WireDrawdownRequestServiceAsync
 import com.increase.api.services.async.simulations.WireTransferServiceAsync
 
@@ -132,6 +133,8 @@ interface SimulationServiceAsync {
     fun accountStatements(): AccountStatementServiceAsync
 
     fun exports(): ExportServiceAsync
+
+    fun securityAuditLogs(): SecurityAuditLogServiceAsync
 
     fun cardTokens(): CardTokenServiceAsync
 
@@ -226,6 +229,8 @@ interface SimulationServiceAsync {
         fun accountStatements(): AccountStatementServiceAsync.WithRawResponse
 
         fun exports(): ExportServiceAsync.WithRawResponse
+
+        fun securityAuditLogs(): SecurityAuditLogServiceAsync.WithRawResponse
 
         fun cardTokens(): CardTokenServiceAsync.WithRawResponse
     }

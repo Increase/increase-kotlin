@@ -77,6 +77,8 @@ import com.increase.api.services.async.simulations.ProgramServiceAsync
 import com.increase.api.services.async.simulations.ProgramServiceAsyncImpl
 import com.increase.api.services.async.simulations.RealTimePaymentsTransferServiceAsync
 import com.increase.api.services.async.simulations.RealTimePaymentsTransferServiceAsyncImpl
+import com.increase.api.services.async.simulations.SecurityAuditLogServiceAsync
+import com.increase.api.services.async.simulations.SecurityAuditLogServiceAsyncImpl
 import com.increase.api.services.async.simulations.WireDrawdownRequestServiceAsync
 import com.increase.api.services.async.simulations.WireDrawdownRequestServiceAsyncImpl
 import com.increase.api.services.async.simulations.WireTransferServiceAsync
@@ -236,6 +238,10 @@ class SimulationServiceAsyncImpl internal constructor(private val clientOptions:
 
     private val exports: ExportServiceAsync by lazy { ExportServiceAsyncImpl(clientOptions) }
 
+    private val securityAuditLogs: SecurityAuditLogServiceAsync by lazy {
+        SecurityAuditLogServiceAsyncImpl(clientOptions)
+    }
+
     private val cardTokens: CardTokenServiceAsync by lazy {
         CardTokenServiceAsyncImpl(clientOptions)
     }
@@ -329,6 +335,8 @@ class SimulationServiceAsyncImpl internal constructor(private val clientOptions:
     override fun accountStatements(): AccountStatementServiceAsync = accountStatements
 
     override fun exports(): ExportServiceAsync = exports
+
+    override fun securityAuditLogs(): SecurityAuditLogServiceAsync = securityAuditLogs
 
     override fun cardTokens(): CardTokenServiceAsync = cardTokens
 
@@ -497,6 +505,10 @@ class SimulationServiceAsyncImpl internal constructor(private val clientOptions:
             ExportServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
+        private val securityAuditLogs: SecurityAuditLogServiceAsync.WithRawResponse by lazy {
+            SecurityAuditLogServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
         private val cardTokens: CardTokenServiceAsync.WithRawResponse by lazy {
             CardTokenServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
@@ -605,6 +617,9 @@ class SimulationServiceAsyncImpl internal constructor(private val clientOptions:
             accountStatements
 
         override fun exports(): ExportServiceAsync.WithRawResponse = exports
+
+        override fun securityAuditLogs(): SecurityAuditLogServiceAsync.WithRawResponse =
+            securityAuditLogs
 
         override fun cardTokens(): CardTokenServiceAsync.WithRawResponse = cardTokens
     }
