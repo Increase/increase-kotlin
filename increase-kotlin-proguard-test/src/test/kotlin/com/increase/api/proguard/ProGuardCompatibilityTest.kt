@@ -128,6 +128,12 @@ internal class ProGuardCompatibilityTest {
                 .interestRate("0.055")
                 .name("My first account!")
                 .programId("program_i2v2os4mwza1oetokh9i")
+                .restrictions(
+                    Account.Restrictions.builder()
+                        .category(Account.Restrictions.Category.NO_WITHDRAWALS)
+                        .restrictedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                        .build()
+                )
                 .status(Account.Status.OPEN)
                 .type(Account.Type.ACCOUNT)
                 .build()

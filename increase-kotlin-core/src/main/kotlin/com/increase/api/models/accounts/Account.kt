@@ -37,6 +37,7 @@ private constructor(
     private val interestRate: JsonField<String>,
     private val name: JsonField<String>,
     private val programId: JsonField<String>,
+    private val restrictions: JsonField<Restrictions>,
     private val status: JsonField<Status>,
     private val type: JsonField<Type>,
     private val additionalProperties: MutableMap<String, JsonValue>,
@@ -69,6 +70,9 @@ private constructor(
         interestRate: JsonField<String> = JsonMissing.of(),
         @JsonProperty("name") @ExcludeMissing name: JsonField<String> = JsonMissing.of(),
         @JsonProperty("program_id") @ExcludeMissing programId: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("restrictions")
+        @ExcludeMissing
+        restrictions: JsonField<Restrictions> = JsonMissing.of(),
         @JsonProperty("status") @ExcludeMissing status: JsonField<Status> = JsonMissing.of(),
         @JsonProperty("type") @ExcludeMissing type: JsonField<Type> = JsonMissing.of(),
     ) : this(
@@ -85,6 +89,7 @@ private constructor(
         interestRate,
         name,
         programId,
+        restrictions,
         status,
         type,
         mutableMapOf(),
@@ -201,6 +206,14 @@ private constructor(
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
     fun programId(): String = programId.getRequired("program_id")
+
+    /**
+     * Restrictions on money movement for the Account.
+     *
+     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun restrictions(): Restrictions? = restrictions.getNullable("restrictions")
 
     /**
      * The status of the Account.
@@ -322,6 +335,15 @@ private constructor(
     @JsonProperty("program_id") @ExcludeMissing fun _programId(): JsonField<String> = programId
 
     /**
+     * Returns the raw JSON value of [restrictions].
+     *
+     * Unlike [restrictions], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("restrictions")
+    @ExcludeMissing
+    fun _restrictions(): JsonField<Restrictions> = restrictions
+
+    /**
      * Returns the raw JSON value of [status].
      *
      * Unlike [status], this method doesn't throw if the JSON field has an unexpected type.
@@ -367,6 +389,7 @@ private constructor(
          * .interestRate()
          * .name()
          * .programId()
+         * .restrictions()
          * .status()
          * .type()
          * ```
@@ -390,6 +413,7 @@ private constructor(
         private var interestRate: JsonField<String>? = null
         private var name: JsonField<String>? = null
         private var programId: JsonField<String>? = null
+        private var restrictions: JsonField<Restrictions>? = null
         private var status: JsonField<Status>? = null
         private var type: JsonField<Type>? = null
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -408,6 +432,7 @@ private constructor(
             interestRate = account.interestRate
             name = account.name
             programId = account.programId
+            restrictions = account.restrictions
             status = account.status
             type = account.type
             additionalProperties = account.additionalProperties.toMutableMap()
@@ -598,6 +623,21 @@ private constructor(
          */
         fun programId(programId: JsonField<String>) = apply { this.programId = programId }
 
+        /** Restrictions on money movement for the Account. */
+        fun restrictions(restrictions: Restrictions?) =
+            restrictions(JsonField.ofNullable(restrictions))
+
+        /**
+         * Sets [Builder.restrictions] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.restrictions] with a well-typed [Restrictions] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun restrictions(restrictions: JsonField<Restrictions>) = apply {
+            this.restrictions = restrictions
+        }
+
         /** The status of the Account. */
         fun status(status: Status) = status(JsonField.of(status))
 
@@ -661,6 +701,7 @@ private constructor(
          * .interestRate()
          * .name()
          * .programId()
+         * .restrictions()
          * .status()
          * .type()
          * ```
@@ -682,6 +723,7 @@ private constructor(
                 checkRequired("interestRate", interestRate),
                 checkRequired("name", name),
                 checkRequired("programId", programId),
+                checkRequired("restrictions", restrictions),
                 checkRequired("status", status),
                 checkRequired("type", type),
                 additionalProperties.toMutableMap(),
@@ -716,6 +758,7 @@ private constructor(
         interestRate()
         name()
         programId()
+        restrictions()?.validate()
         status().validate()
         type().validate()
         validated = true
@@ -748,6 +791,7 @@ private constructor(
             (if (interestRate.asKnown() == null) 0 else 1) +
             (if (name.asKnown() == null) 0 else 1) +
             (if (programId.asKnown() == null) 0 else 1) +
+            (restrictions.asKnown()?.validity() ?: 0) +
             (status.asKnown()?.validity() ?: 0) +
             (type.asKnown()?.validity() ?: 0)
 
@@ -1192,6 +1236,381 @@ private constructor(
         override fun toString() = value.toString()
     }
 
+    /** Restrictions on money movement for the Account. */
+    class Restrictions
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    private constructor(
+        private val category: JsonField<Category>,
+        private val restrictedAt: JsonField<OffsetDateTime>,
+        private val additionalProperties: MutableMap<String, JsonValue>,
+    ) {
+
+        @JsonCreator
+        private constructor(
+            @JsonProperty("category")
+            @ExcludeMissing
+            category: JsonField<Category> = JsonMissing.of(),
+            @JsonProperty("restricted_at")
+            @ExcludeMissing
+            restrictedAt: JsonField<OffsetDateTime> = JsonMissing.of(),
+        ) : this(category, restrictedAt, mutableMapOf())
+
+        /**
+         * The kind of money movement restricted.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
+         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+         */
+        fun category(): Category = category.getRequired("category")
+
+        /**
+         * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the restriction was
+         * put in place.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
+         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+         */
+        fun restrictedAt(): OffsetDateTime = restrictedAt.getRequired("restricted_at")
+
+        /**
+         * Returns the raw JSON value of [category].
+         *
+         * Unlike [category], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("category") @ExcludeMissing fun _category(): JsonField<Category> = category
+
+        /**
+         * Returns the raw JSON value of [restrictedAt].
+         *
+         * Unlike [restrictedAt], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("restricted_at")
+        @ExcludeMissing
+        fun _restrictedAt(): JsonField<OffsetDateTime> = restrictedAt
+
+        @JsonAnySetter
+        private fun putAdditionalProperty(key: String, value: JsonValue) {
+            additionalProperties.put(key, value)
+        }
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> =
+            Collections.unmodifiableMap(additionalProperties)
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /**
+             * Returns a mutable builder for constructing an instance of [Restrictions].
+             *
+             * The following fields are required:
+             * ```kotlin
+             * .category()
+             * .restrictedAt()
+             * ```
+             */
+            fun builder() = Builder()
+        }
+
+        /** A builder for [Restrictions]. */
+        class Builder internal constructor() {
+
+            private var category: JsonField<Category>? = null
+            private var restrictedAt: JsonField<OffsetDateTime>? = null
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            internal fun from(restrictions: Restrictions) = apply {
+                category = restrictions.category
+                restrictedAt = restrictions.restrictedAt
+                additionalProperties = restrictions.additionalProperties.toMutableMap()
+            }
+
+            /** The kind of money movement restricted. */
+            fun category(category: Category) = category(JsonField.of(category))
+
+            /**
+             * Sets [Builder.category] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.category] with a well-typed [Category] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun category(category: JsonField<Category>) = apply { this.category = category }
+
+            /**
+             * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the restriction
+             * was put in place.
+             */
+            fun restrictedAt(restrictedAt: OffsetDateTime) =
+                restrictedAt(JsonField.of(restrictedAt))
+
+            /**
+             * Sets [Builder.restrictedAt] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.restrictedAt] with a well-typed [OffsetDateTime]
+             * value instead. This method is primarily for setting the field to an undocumented or
+             * not yet supported value.
+             */
+            fun restrictedAt(restrictedAt: JsonField<OffsetDateTime>) = apply {
+                this.restrictedAt = restrictedAt
+            }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [Restrictions].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             *
+             * The following fields are required:
+             * ```kotlin
+             * .category()
+             * .restrictedAt()
+             * ```
+             *
+             * @throws IllegalStateException if any required field is unset.
+             */
+            fun build(): Restrictions =
+                Restrictions(
+                    checkRequired("category", category),
+                    checkRequired("restrictedAt", restrictedAt),
+                    additionalProperties.toMutableMap(),
+                )
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws IncreaseInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): Restrictions = apply {
+            if (validated) {
+                return@apply
+            }
+
+            category().validate()
+            restrictedAt()
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: IncreaseInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        internal fun validity(): Int =
+            (category.asKnown()?.validity() ?: 0) + (if (restrictedAt.asKnown() == null) 0 else 1)
+
+        /** The kind of money movement restricted. */
+        class Category @JsonCreator private constructor(private val value: JsonField<String>) :
+            Enum {
+
+            /**
+             * Returns this class instance's raw value.
+             *
+             * This is usually only useful if this instance was deserialized from data that doesn't
+             * match any known member, and you want to know that value. For example, if the SDK is
+             * on an older version than the API, then the API may respond with new members that the
+             * SDK is unaware of.
+             */
+            @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+            companion object {
+
+                /** Money cannot be withdrawn from the Account. */
+                val NO_WITHDRAWALS = of("no_withdrawals")
+
+                /**
+                 * New transfers and card authorizations cannot be created. Reversals, returns, and
+                 * previously authorized transactions may still be posted.
+                 */
+                val NO_ACTIVITY = of("no_activity")
+
+                fun of(value: String) = Category(JsonField.of(value))
+            }
+
+            /** An enum containing [Category]'s known values. */
+            enum class Known {
+                /** Money cannot be withdrawn from the Account. */
+                NO_WITHDRAWALS,
+                /**
+                 * New transfers and card authorizations cannot be created. Reversals, returns, and
+                 * previously authorized transactions may still be posted.
+                 */
+                NO_ACTIVITY,
+            }
+
+            /**
+             * An enum containing [Category]'s known values, as well as an [_UNKNOWN] member.
+             *
+             * An instance of [Category] can contain an unknown value in a couple of cases:
+             * - It was deserialized from data that doesn't match any known member. For example, if
+             *   the SDK is on an older version than the API, then the API may respond with new
+             *   members that the SDK is unaware of.
+             * - It was constructed with an arbitrary value using the [of] method.
+             */
+            enum class Value {
+                /** Money cannot be withdrawn from the Account. */
+                NO_WITHDRAWALS,
+                /**
+                 * New transfers and card authorizations cannot be created. Reversals, returns, and
+                 * previously authorized transactions may still be posted.
+                 */
+                NO_ACTIVITY,
+                /**
+                 * An enum member indicating that [Category] was instantiated with an unknown value.
+                 */
+                _UNKNOWN,
+            }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value, or
+             * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+             *
+             * Use the [known] method instead if you're certain the value is always known or if you
+             * want to throw for the unknown case.
+             */
+            fun value(): Value =
+                when (this) {
+                    NO_WITHDRAWALS -> Value.NO_WITHDRAWALS
+                    NO_ACTIVITY -> Value.NO_ACTIVITY
+                    else -> Value._UNKNOWN
+                }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value.
+             *
+             * Use the [value] method instead if you're uncertain the value is always known and
+             * don't want to throw for the unknown case.
+             *
+             * @throws IncreaseInvalidDataException if this class instance's value is a not a known
+             *   member.
+             */
+            fun known(): Known =
+                when (this) {
+                    NO_WITHDRAWALS -> Known.NO_WITHDRAWALS
+                    NO_ACTIVITY -> Known.NO_ACTIVITY
+                    else -> throw IncreaseInvalidDataException("Unknown Category: $value")
+                }
+
+            /**
+             * Returns this class instance's primitive wire representation.
+             *
+             * This differs from the [toString] method because that method is primarily for
+             * debugging and generally doesn't throw.
+             *
+             * @throws IncreaseInvalidDataException if this class instance's value does not have the
+             *   expected primitive type.
+             */
+            fun asString(): String =
+                _value().asString() ?: throw IncreaseInvalidDataException("Value is not a String")
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws IncreaseInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): Category = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                known()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: IncreaseInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is Category && value == other.value
+            }
+
+            override fun hashCode() = value.hashCode()
+
+            override fun toString() = value.toString()
+        }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is Restrictions &&
+                category == other.category &&
+                restrictedAt == other.restrictedAt &&
+                additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy {
+            Objects.hash(category, restrictedAt, additionalProperties)
+        }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() =
+            "Restrictions{category=$category, restrictedAt=$restrictedAt, additionalProperties=$additionalProperties}"
+    }
+
     /** The status of the Account. */
     class Status @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
 
@@ -1481,6 +1900,7 @@ private constructor(
             interestRate == other.interestRate &&
             name == other.name &&
             programId == other.programId &&
+            restrictions == other.restrictions &&
             status == other.status &&
             type == other.type &&
             additionalProperties == other.additionalProperties
@@ -1501,6 +1921,7 @@ private constructor(
             interestRate,
             name,
             programId,
+            restrictions,
             status,
             type,
             additionalProperties,
@@ -1510,5 +1931,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "Account{id=$id, accountRevenueRate=$accountRevenueRate, bank=$bank, closedAt=$closedAt, createdAt=$createdAt, currency=$currency, entityId=$entityId, funding=$funding, idempotencyKey=$idempotencyKey, informationalEntityId=$informationalEntityId, interestRate=$interestRate, name=$name, programId=$programId, status=$status, type=$type, additionalProperties=$additionalProperties}"
+        "Account{id=$id, accountRevenueRate=$accountRevenueRate, bank=$bank, closedAt=$closedAt, createdAt=$createdAt, currency=$currency, entityId=$entityId, funding=$funding, idempotencyKey=$idempotencyKey, informationalEntityId=$informationalEntityId, interestRate=$interestRate, name=$name, programId=$programId, restrictions=$restrictions, status=$status, type=$type, additionalProperties=$additionalProperties}"
 }
