@@ -1355,6 +1355,9 @@ private constructor(
                 /** Occurs whenever a SEPA Instant Transfer is updated. */
                 val SEPA_INSTANT_TRANSFER_UPDATED = of("sepa_instant_transfer.updated")
 
+                /** Occurs whenever a Security Audit Log is created. */
+                val SECURITY_AUDIT_LOG_CREATED = of("security_audit_log.created")
+
                 /** Occurs whenever a Swift Transfer is created. */
                 val SWIFT_TRANSFER_CREATED = of("swift_transfer.created")
 
@@ -1660,6 +1663,8 @@ private constructor(
                 SEPA_INSTANT_TRANSFER_CREATED,
                 /** Occurs whenever a SEPA Instant Transfer is updated. */
                 SEPA_INSTANT_TRANSFER_UPDATED,
+                /** Occurs whenever a Security Audit Log is created. */
+                SECURITY_AUDIT_LOG_CREATED,
                 /** Occurs whenever a Swift Transfer is created. */
                 SWIFT_TRANSFER_CREATED,
                 /** Occurs whenever a Swift Transfer is updated. */
@@ -1961,6 +1966,8 @@ private constructor(
                 SEPA_INSTANT_TRANSFER_CREATED,
                 /** Occurs whenever a SEPA Instant Transfer is updated. */
                 SEPA_INSTANT_TRANSFER_UPDATED,
+                /** Occurs whenever a Security Audit Log is created. */
+                SECURITY_AUDIT_LOG_CREATED,
                 /** Occurs whenever a Swift Transfer is created. */
                 SWIFT_TRANSFER_CREATED,
                 /** Occurs whenever a Swift Transfer is updated. */
@@ -2136,6 +2143,7 @@ private constructor(
                         Value.REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_UPDATED
                     SEPA_INSTANT_TRANSFER_CREATED -> Value.SEPA_INSTANT_TRANSFER_CREATED
                     SEPA_INSTANT_TRANSFER_UPDATED -> Value.SEPA_INSTANT_TRANSFER_UPDATED
+                    SECURITY_AUDIT_LOG_CREATED -> Value.SECURITY_AUDIT_LOG_CREATED
                     SWIFT_TRANSFER_CREATED -> Value.SWIFT_TRANSFER_CREATED
                     SWIFT_TRANSFER_UPDATED -> Value.SWIFT_TRANSFER_UPDATED
                     TRANSACTION_CREATED -> Value.TRANSACTION_CREATED
@@ -2302,6 +2310,7 @@ private constructor(
                         Known.REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_UPDATED
                     SEPA_INSTANT_TRANSFER_CREATED -> Known.SEPA_INSTANT_TRANSFER_CREATED
                     SEPA_INSTANT_TRANSFER_UPDATED -> Known.SEPA_INSTANT_TRANSFER_UPDATED
+                    SECURITY_AUDIT_LOG_CREATED -> Known.SECURITY_AUDIT_LOG_CREATED
                     SWIFT_TRANSFER_CREATED -> Known.SWIFT_TRANSFER_CREATED
                     SWIFT_TRANSFER_UPDATED -> Known.SWIFT_TRANSFER_UPDATED
                     TRANSACTION_CREATED -> Known.TRANSACTION_CREATED
